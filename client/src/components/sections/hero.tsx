@@ -1,6 +1,13 @@
 import { Button } from "@/components/ui/button";
 
 export default function Hero() {
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <div className="relative overflow-hidden">
       <div
@@ -19,8 +26,19 @@ export default function Hero() {
             create, and excel in Science, Technology, Engineering, Arts, and Mathematics.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="text-lg">Explore Programs</Button>
-            <Button size="lg" variant="outline" className="text-lg">
+            <Button 
+              size="lg" 
+              className="text-lg"
+              onClick={() => scrollToSection("#programs")}
+            >
+              Explore Programs
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="text-lg"
+              onClick={() => scrollToSection("#contact")}
+            >
               Support Our Mission
             </Button>
           </div>
