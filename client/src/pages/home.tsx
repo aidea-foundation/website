@@ -120,7 +120,7 @@ export default function Home() {
                     <Mail className="h-5 w-5 text-primary" />
                     <div>
                       <h3 className="font-semibold">Email</h3>
-                      <p className="text-muted-foreground">info@aideafoundation.org</p>
+                      <p className="text-muted-foreground">connect@aideafoundation.org</p>
                     </div>
                   </div>
                 </CardContent>
@@ -131,7 +131,8 @@ export default function Home() {
                     <Phone className="h-5 w-5 text-primary" />
                     <div>
                       <h3 className="font-semibold">Phone</h3>
-                      <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                      <p className="text-muted-foreground">858-833-2993</p>
+                      <p className="text-muted-foreground">858-997-6669</p>
                     </div>
                   </div>
                 </CardContent>
@@ -143,9 +144,9 @@ export default function Home() {
                     <div>
                       <h3 className="font-semibold">Address</h3>
                       <p className="text-muted-foreground">
-                        123 Education Street<br />
-                        Suite 100<br />
-                        City, State 12345
+                        5965 Village Way<br />
+                        STE 204<br />
+                        San Diego, CA 92130
                       </p>
                     </div>
                   </div>
