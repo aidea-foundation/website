@@ -21,13 +21,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/">
-          <a className="flex items-center">
-            <img
-              src="/attached_assets/Aidea Foundation Logo Horizon.png"
-              alt="Aidea Foundation"
-              className="h-8 w-auto"
-            />
-          </a>
+          <img
+            src="/attached_assets/aidea-logo.png"
+            alt="Aidea Foundation"
+            className="h-10 w-auto"
+          />
         </Link>
 
         <NavigationMenu>
