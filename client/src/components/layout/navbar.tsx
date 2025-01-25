@@ -19,12 +19,12 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-[140px] items-center justify-between">
         <Link href="/">
           <img
             src="/aidea-logo.png"
             alt="Aidea Foundation"
-            className="h-10 w-auto"
+            className="h-[120px] w-auto"
           />
         </Link>
 
