@@ -1,36 +1,54 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Heart, BookOpen, Users } from "lucide-react";
+import { BookOpen, Users, Heart, Palette, Lightbulb, Globe } from "lucide-react";
 
 export default function Mission() {
   const values = [
     {
-      icon: <Heart className="h-8 w-8" />,
-      title: "Community Impact",
+      icon: <BookOpen className="h-8 w-8" />,
+      title: "Inclusive Education",
       description:
-        "Creating lasting positive change in our communities through education.",
+        "Tailored STEAM programs embracing children with diverse learning needs, including Autism and ADHD.",
     },
     {
-      icon: <BookOpen className="h-8 w-8" />,
-      title: "Quality Education",
+      icon: <Heart className="h-8 w-8" />,
+      title: "Therapeutic Learning",
       description:
-        "Providing access to innovative and effective educational programs.",
+        "Using STEAM as a therapeutic tool to support emotional and intellectual growth.",
+    },
+    {
+      icon: <Globe className="h-8 w-8" />,
+      title: "Cultural Integration",
+      description:
+        "Preserving and celebrating global cultures through innovative STEAM education.",
     },
     {
       icon: <Users className="h-8 w-8" />,
-      title: "Inclusivity",
+      title: "Equal Access",
       description:
-        "Ensuring education is accessible to all members of our community.",
+        "Breaking barriers for underrepresented groups in STEAM fields.",
+    },
+    {
+      icon: <Palette className="h-8 w-8" />,
+      title: "Creative Expression",
+      description:
+        "Providing platforms for students to showcase their STEAM projects and innovations.",
+    },
+    {
+      icon: <Lightbulb className="h-8 w-8" />,
+      title: "Professional Growth",
+      description:
+        "Investing in educator development to inspire the next generation of innovators.",
     },
   ];
 
   return (
     <section className="py-16 bg-muted/50">
-      <div className="container">
+      <div className="container max-w-7xl mx-auto px-4">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
           <p className="text-muted-foreground">
-            We believe in the transformative power of education to create
-            opportunities and strengthen communities.
+            We're dedicated to making STEAM education accessible to all, creating an inclusive
+            environment that celebrates diversity, creativity, and innovation.
           </p>
         </div>
 
