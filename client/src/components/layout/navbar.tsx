@@ -19,12 +19,12 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-[140px] items-center justify-between">
+      <div className="container flex h-24 items-center justify-between">
         <Link href="/">
           <img
             src="/aidea-logo.png"
             alt="Aidea Foundation"
-            className="h-[120px] w-auto"
+            className="h-16 w-auto"
           />
         </Link>
 
@@ -33,13 +33,15 @@ export default function Navbar() {
             {navItems.map((item) => (
               <NavigationMenuItem key={item.href}>
                 <Link href={item.href}>
-                  <a
+                  <span
                     className={`text-sm font-medium transition-colors hover:text-primary ${
-                      location === item.href ? "text-primary" : "text-muted-foreground"
+                      location === item.href
+                        ? "text-primary"
+                        : "text-muted-foreground"
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </span>
                 </Link>
               </NavigationMenuItem>
             ))}
