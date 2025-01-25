@@ -18,7 +18,6 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/programs">Our Programs</Link></li>
-              <li><Link href="/news">News & Updates</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
@@ -28,7 +27,6 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li>connect@aideafoundation.org</li>
               <li>858-833-2993</li>
-              <li>858-997-6669</li>
               <li>5965 Village Way</li>
               <li>STE 204</li>
               <li>San Diego, CA 92130</li>

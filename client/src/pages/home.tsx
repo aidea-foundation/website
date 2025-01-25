@@ -132,7 +132,6 @@ export default function Home() {
                     <div>
                       <h3 className="font-semibold">Phone</h3>
                       <p className="text-muted-foreground">858-833-2993</p>
-                      <p className="text-muted-foreground">858-997-6669</p>
                     </div>
                   </div>
                 </CardContent>
