@@ -54,7 +54,12 @@ export default function Navbar() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <Button variant="default">Donate Now</Button>
+        <Button 
+          variant="default" 
+          onClick={() => scrollToSection("#contact")}
+        >
+          Contact Us
+        </Button>
       </div>
     </header>
   );
