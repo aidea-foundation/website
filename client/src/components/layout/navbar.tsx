@@ -22,7 +22,7 @@ export default function Navbar() {
       <div className="container flex h-16 items-center justify-between">
         <Link href="/">
           <img
-            src="/attached_assets/aidea-logo.png"
+            src="/aidea-logo.png"
             alt="Aidea Foundation"
             className="h-10 w-auto"
           />
