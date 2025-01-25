@@ -9,52 +9,62 @@ import { Button } from "@/components/ui/button";
 export default function Home() {
   const programs = [
     {
-      title: "Early Education Initiative",
-      description: "Supporting early childhood development through innovative learning programs.",
+      title: "STEAM for All",
+      description:
+        "Accessible STEAM education programs designed for learners of all abilities and backgrounds.",
       image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
     },
     {
-      title: "STEM Excellence",
-      description: "Preparing students for future careers in science and technology.",
+      title: "Therapeutic Arts & Tech",
+      description:
+        "Combining STEAM education with therapeutic approaches to support emotional and creative development.",
       image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
     },
     {
-      title: "Community Learning",
-      description: "Bringing educational opportunities to all community members.",
+      title: "Cultural STEAM Lab",
+      description:
+        "Exploring global cultures through innovative STEAM projects and technology.",
       image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18",
+    },
+    {
+      title: "Special Needs STEAM",
+      description:
+        "Tailored programs for children with Autism, ADHD, and diverse learning needs.",
+      image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
     },
   ];
 
-  const team = [
+  const impactStats = [
     {
-      name: "Sarah Johnson",
-      role: "Executive Director",
-      image: "https://images.unsplash.com/photo-1573496129783-779a090a72f2",
+      value: "1000+",
+      label: "Students Supported",
     },
     {
-      name: "Michael Chen",
-      role: "Program Director",
-      image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
+      value: "15+",
+      label: "STEAM Programs",
     },
     {
-      name: "Lisa Rodriguez",
-      role: "Community Outreach",
-      image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173",
+      value: "50+",
+      label: "Community Partners",
+    },
+    {
+      value: "100%",
+      label: "Inclusive Access",
     },
   ];
 
   const newsItems = [
     {
-      title: "Summer Learning Program Launches",
+      title: "New STEAM Lab Launch",
       date: "March 15, 2024",
       image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
-      excerpt: "Join us for an exciting summer of learning and discovery.",
+      excerpt: "Expanding our facilities to provide cutting-edge STEAM education resources.",
     },
     {
-      title: "New Partnership Announcement",
+      title: "Inclusive Education Initiative",
       date: "March 10, 2024",
       image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
-      excerpt: "Expanding STEM education opportunities through local partnerships.",
+      excerpt: "New programs designed to support learners with diverse needs.",
     },
   ];
 
@@ -69,35 +79,37 @@ export default function Home() {
           <div className="max-w-3xl mx-auto mb-16 text-center">
             <h1 className="text-4xl font-bold mb-6">About Aidea Foundation</h1>
             <p className="text-xl text-muted-foreground mb-8">
-              Since 2015, we've been dedicated to transforming lives through education
-              and empowering communities to build a brighter future.
+              We're dedicated to making STEAM education accessible to all, with a special
+              focus on supporting children with diverse learning needs and preserving
+              cultural heritage through technology and arts.
             </p>
           </div>
-          <Mission />
-          <div className="mt-16 grid md:grid-cols-3 gap-8">
-            {team.map((member, index) => (
+
+          <div className="grid md:grid-cols-4 gap-6 mb-16">
+            {impactStats.map((stat, index) => (
               <Card key={index}>
-                <div className="aspect-square relative overflow-hidden">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
                 <CardContent className="pt-6 text-center">
-                  <h3 className="font-semibold text-lg mb-1">{member.name}</h3>
-                  <p className="text-muted-foreground">{member.role}</p>
+                  <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>
+                  <div className="text-sm text-muted-foreground">
+                    {stat.label}
+                  </div>
                 </CardContent>
               </Card>
             ))}
           </div>
+
+          <Mission />
         </div>
       </section>
 
       <section id="programs" className="py-16 bg-muted/30">
         <div className="container max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Our Programs</h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <h2 className="text-3xl font-bold text-center mb-4">Our Programs</h2>
+          <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
+            Discover our innovative STEAM programs designed to support all learners
+            in their educational journey.
+          </p>
+          <div className="grid md:grid-cols-2 gap-8">
             {programs.map((program, index) => (
               <ProgramCard key={index} {...program} />
             ))}
@@ -136,8 +148,8 @@ export default function Home() {
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Contact Us</h2>
             <p className="text-muted-foreground">
-              We'd love to hear from you. Please get in touch with any questions about
-              our programs or how you can get involved.
+              Want to learn more about our STEAM programs or get involved? 
+              We'd love to hear from you.
             </p>
           </div>
 

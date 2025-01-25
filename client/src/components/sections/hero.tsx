@@ -12,16 +12,16 @@ export default function Hero() {
       <div className="relative container py-24 md:py-36">
         <div className="max-w-2xl space-y-8">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tighter">
-            Empowering Through Education
+            Empowering Through STEAM Education
           </h1>
           <p className="text-xl text-muted-foreground">
-            Building stronger communities through innovative educational programs
-            and lifelong learning opportunities.
+            Creating an inclusive learning environment where every child can explore, 
+            create, and excel in Science, Technology, Engineering, Arts, and Mathematics.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="text-lg">Learn More</Button>
+            <Button size="lg" className="text-lg">Explore Programs</Button>
             <Button size="lg" variant="outline" className="text-lg">
-              Get Involved
+              Support Our Mission
             </Button>
           </div>
         </div>
