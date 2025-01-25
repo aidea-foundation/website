@@ -10,7 +10,6 @@ export default function Navbar() {
     { href: "#home", label: "Home" },
     { href: "#about", label: "About" },
     { href: "#programs", label: "Programs" },
-    { href: "#news", label: "News" },
     { href: "#contact", label: "Contact" },
   ];
 

@@ -53,21 +53,6 @@ export default function Home() {
     },
   ];
 
-  const newsItems = [
-    {
-      title: "New STEAM Lab Launch",
-      date: "March 15, 2024",
-      image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
-      excerpt: "Expanding our facilities to provide cutting-edge STEAM education resources.",
-    },
-    {
-      title: "Inclusive Education Initiative",
-      date: "March 10, 2024",
-      image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
-      excerpt: "New programs designed to support learners with diverse needs.",
-    },
-  ];
-
   return (
     <div className="w-full">
       <section id="home">
@@ -112,32 +97,6 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-8">
             {programs.map((program, index) => (
               <ProgramCard key={index} {...program} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="news" className="py-16">
-        <div className="container max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Latest News</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            {newsItems.map((item, index) => (
-              <Card key={index} className="overflow-hidden">
-                <div
-                  className="h-48 w-full bg-cover bg-center"
-                  style={{ backgroundImage: `url(${item.image})` }}
-                />
-                <CardContent className="p-6">
-                  <div className="text-sm text-muted-foreground mb-2">
-                    {item.date}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                  <p className="text-muted-foreground mb-4">{item.excerpt}</p>
-                  <Button variant="outline" className="w-full">
-                    Read More
-                  </Button>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
