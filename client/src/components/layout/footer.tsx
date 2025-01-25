@@ -26,11 +26,12 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm">
-              <li>info@aideafoundation.org</li>
-              <li>+1 (555) 123-4567</li>
-              <li>123 Education Street</li>
-              <li>Suite 100</li>
-              <li>City, State 12345</li>
+              <li>connect@aideafoundation.org</li>
+              <li>858-833-2993</li>
+              <li>858-997-6669</li>
+              <li>5965 Village Way</li>
+              <li>STE 204</li>
+              <li>San Diego, CA 92130</li>
             </ul>
           </div>
 
