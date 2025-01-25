@@ -3,7 +3,7 @@ import Mission from "@/components/sections/mission";
 import ProgramCard from "@/components/sections/program-card";
 import { Card, CardContent } from "@/components/ui/card";
 import ContactForm from "@/components/sections/contact-form";
-import { Mail, Phone, MapPin, Download } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
@@ -59,13 +59,13 @@ export default function Home() {
   ];
 
   return (
-    <div>
+    <div className="w-full">
       <section id="home">
         <Hero />
       </section>
 
       <section id="about" className="py-16">
-        <div className="container">
+        <div className="container max-w-7xl mx-auto px-4">
           <div className="max-w-3xl mx-auto mb-16 text-center">
             <h1 className="text-4xl font-bold mb-6">About Aidea Foundation</h1>
             <p className="text-xl text-muted-foreground mb-8">
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       <section id="programs" className="py-16 bg-muted/30">
-        <div className="container">
+        <div className="container max-w-7xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">Our Programs</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {programs.map((program, index) => (
@@ -106,7 +106,7 @@ export default function Home() {
       </section>
 
       <section id="news" className="py-16">
-        <div className="container">
+        <div className="container max-w-7xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">Latest News</h2>
           <div className="grid md:grid-cols-2 gap-8">
             {newsItems.map((item, index) => (
@@ -132,7 +132,7 @@ export default function Home() {
       </section>
 
       <section id="contact" className="py-16 bg-muted/30">
-        <div className="container">
+        <div className="container max-w-7xl mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Contact Us</h2>
             <p className="text-muted-foreground">
