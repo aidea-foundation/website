@@ -86,12 +86,32 @@ if those URLs change. Worth downloading into `client/public/images/`.
 is exposed — there's no server and no user input reaching a backend — but a dependency
 refresh is a reasonable piece of work.
 
-## The domain
+## The domain and deployment
 
-`aideafoundation.org` **is registered**, with nameservers at GoDaddy
-(`ns61`/`ns62.domaincontrol.com`). There is no A record, which is why nothing loads. To
-publish: deploy `dist/public/` somewhere, then add one DNS record at GoDaddy. Cloudflare
-Pages and Netlify both deploy this repo for free and handle HTTPS.
+`aideafoundation.org` is registered, with nameservers at GoDaddy
+(`ns61`/`ns62.domaincontrol.com`). Checked December 2026:
+
+- the **apex has no A record**, which is why nothing loads there
+- **`www` still points at Replit** (`34.111.179.208`), which answers *"This app isn't
+  live yet"* — the old deployment is gone but the DNS was never changed
+- the domain carries **live Google Workspace email** (MX to `aspmx.l.google.com`, plus
+  an SPF record). `connect@aideafoundation.org` is a real mailbox.
+
+**That last point is the important one. Never touch the MX or TXT records.** Breaking
+them takes down the foundation's email, and it is not obvious from the website side that
+anything is wrong. It is also why the domain should stay on GoDaddy's nameservers —
+moving it to Cloudflare would mean recreating the mail records by hand.
+
+`netlify.toml` in this repo carries the build settings, so there is nothing to configure
+in Netlify's UI. The DNS side, at GoDaddy, is:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `75.2.60.5` |
+| CNAME | `www` | `<site-name>.netlify.app` |
+
+and delete the old `www` A record pointing at `34.111.179.208`. Nothing else in the zone
+changes.
 
 ## House rules
 
