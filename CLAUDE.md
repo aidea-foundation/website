@@ -61,12 +61,12 @@ Path aliases: `@/` → `client/src/`, `@db` → `db/`.
 
 ## Known problems
 
-**1. The impact statistics are invented, and they are on the live page.**
-`pages/home.tsx` claims *1000+ Students Supported*, *15+ STEAM Programs*, *50+ Community
-Partners*. The foundation was formed in April 2024 and has no documented program activity.
-These numbers came from an AI scaffolding tool as placeholder text. **A 501(c)(3) must not
-publish impact claims that aren't true.** Replace them with real figures or delete the
-block — do not leave them up.
+**1. Impact figures: only use numbers the foundation supplies.** (Resolved Dec 2026.)
+The Replit-era figures (*1000+ / 15+ / 50+*) were invented by an AI tool and have been
+removed. The figures now in `pages/home.tsx` (*5,000+ students reached, 10+ programs, 40+
+community partners*, through events the foundation sponsored such as art shows) were
+supplied by the foundation in December 2026. Change them only with figures the
+foundation provides. **A 501(c)(3) must not publish impact claims that aren't true.**
 
 **2. The contact form lies to the visitor.**
 `components/sections/contact-form.tsx` validates the input, shows a toast reading

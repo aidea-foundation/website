@@ -30,6 +30,12 @@ const programs = [
   },
 ];
 
+const figures = [
+  { label: "Students reached", value: "5,000+" },
+  { label: "Programs", value: "10+" },
+  { label: "Community partners", value: "40+" },
+];
+
 const contactDetails = [
   {
     label: "Email",
@@ -85,6 +91,24 @@ export default function Home() {
                 to the preservation of cultural heritage through the arts and technology.
               </p>
             </div>
+          </div>
+
+          {/* Figures supplied by the Foundation (Daniel, Dec 2026). Update them
+              here only with numbers the Foundation can stand behind. */}
+          <div className="mt-16 border-y border-foreground/15 py-10">
+            <dl className="grid gap-8 sm:grid-cols-3">
+              {figures.map((f) => (
+                <div key={f.label}>
+                  <dt className="eyebrow">{f.label}</dt>
+                  <dd className="mt-2 font-serif text-4xl font-semibold text-primary">
+                    {f.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Through programs and events sponsored by the Foundation, including art shows.
+            </p>
           </div>
 
           <div className="mt-24">
