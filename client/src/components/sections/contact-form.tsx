@@ -25,14 +25,32 @@ export default function ContactForm() {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    toast({
-      title: "Message sent!",
-      description: "We'll get back to you as soon as possible.",
-    });
-    form.reset();
+  // Submitted to Netlify Forms. Netlify finds the form at build time through
+  // the hidden static copy in client/index.html; the field names there must
+  // match the ones here. Success is only reported if Netlify accepted it.
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "contact", ...values }).toString(),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      toast({
+        title: "Message sent",
+        description: "Thank you. We'll get back to you as soon as we can.",
+      });
+      form.reset({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      toast({
+        variant: "destructive",
+        title: "Your message could not be sent",
+        description: "Please email us directly at connect@aideafoundation.org.",
+      });
+    }
   }
 
   return (
@@ -90,8 +108,8 @@ export default function ContactForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">
-          Send Message
+        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+          {form.formState.isSubmitting ? "Sending..." : "Send Message"}
         </Button>
       </form>
     </Form>

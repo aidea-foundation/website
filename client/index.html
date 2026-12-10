@@ -3,8 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aidea Foundation | STEAM education for every learner</title>
+    <meta
+      name="description"
+      content="Aidea Foundation is a San Diego nonprofit working on STEAM education, with a focus on learners with diverse needs and on cultural heritage through arts and technology."
+    />
   </head>
   <body>
+    <!-- Hidden copy of the contact form so Netlify Forms detects it at deploy
+         time. Keep field names in sync with contact-form.tsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
