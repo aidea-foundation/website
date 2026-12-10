@@ -1,71 +1,56 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Users, Heart, Palette, Lightbulb, Globe } from "lucide-react";
+const principles = [
+  {
+    title: "Inclusive Education",
+    description:
+      "STEAM instruction adapted for children with diverse learning needs, including autism and ADHD.",
+  },
+  {
+    title: "Therapeutic Learning",
+    description:
+      "The use of STEAM activities to support learners' emotional and intellectual development.",
+  },
+  {
+    title: "Cultural Heritage",
+    description:
+      "The study and preservation of cultural traditions through the arts and technology.",
+  },
+  {
+    title: "Equitable Access",
+    description:
+      "Reducing the barriers that keep under-represented groups from participating in STEAM fields.",
+  },
+  {
+    title: "Creative Expression",
+    description:
+      "Opportunities for students to present the projects and work they have produced.",
+  },
+  {
+    title: "Educator Development",
+    description:
+      "Support for the professional growth of the educators who teach these subjects.",
+  },
+];
 
 export default function Mission() {
-  const values = [
-    {
-      icon: <BookOpen className="h-8 w-8" />,
-      title: "Inclusive Education",
-      description:
-        "Tailored STEAM programs embracing children with diverse learning needs, including Autism and ADHD.",
-    },
-    {
-      icon: <Heart className="h-8 w-8" />,
-      title: "Therapeutic Learning",
-      description:
-        "Using STEAM as a therapeutic tool to support emotional and intellectual growth.",
-    },
-    {
-      icon: <Globe className="h-8 w-8" />,
-      title: "Cultural Integration",
-      description:
-        "Preserving and celebrating global cultures through innovative STEAM education.",
-    },
-    {
-      icon: <Users className="h-8 w-8" />,
-      title: "Equal Access",
-      description:
-        "Breaking barriers for underrepresented groups in STEAM fields.",
-    },
-    {
-      icon: <Palette className="h-8 w-8" />,
-      title: "Creative Expression",
-      description:
-        "Providing platforms for students to showcase their STEAM projects and innovations.",
-    },
-    {
-      icon: <Lightbulb className="h-8 w-8" />,
-      title: "Professional Growth",
-      description:
-        "Investing in educator development to inspire the next generation of innovators.",
-    },
-  ];
-
   return (
-    <section className="py-16 bg-muted/50">
-      <div className="container max-w-7xl mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
-          <p className="text-muted-foreground">
-            We're dedicated to making STEAM education accessible to all, creating an inclusive
-            environment that celebrates diversity, creativity, and innovation.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {values.map((value, index) => (
-            <Card key={index}>
-              <CardContent className="pt-6 text-center">
-                <div className="mb-4 inline-block p-3 bg-primary/10 rounded-full text-primary">
-                  {value.icon}
-                </div>
-                <h3 className="text-xl font-semibold mb-2">{value.title}</h3>
-                <p className="text-muted-foreground">{value.description}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+    <div>
+      <div className="max-w-2xl">
+        <p className="eyebrow">Our Principles</p>
+        <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What guides our work</h2>
+        <span className="rule mt-6" />
       </div>
-    </section>
+
+      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        {principles.map((p, i) => (
+          <li key={p.title} className="border-t border-foreground/15 pt-6">
+            <span className="font-serif text-sm text-brass">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{p.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

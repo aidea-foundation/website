@@ -1,135 +1,144 @@
 import Hero from "@/components/sections/hero";
 import Mission from "@/components/sections/mission";
 import ProgramCard from "@/components/sections/program-card";
-import { Card, CardContent } from "@/components/ui/card";
 import ContactForm from "@/components/sections/contact-form";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
+const programs = [
+  {
+    title: "STEAM for All",
+    description:
+      "STEAM instruction designed to be accessible to learners of all abilities and backgrounds.",
+    image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
+  },
+  {
+    title: "Therapeutic Arts & Technology",
+    description:
+      "STEAM education combined with therapeutic approaches that support emotional and creative development.",
+    image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
+  },
+  {
+    title: "Cultural STEAM Lab",
+    description:
+      "The study of cultures from around the world through STEAM projects and technology.",
+    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18",
+  },
+  {
+    title: "Special Needs STEAM",
+    description:
+      "Programs tailored to children with autism, ADHD and other diverse learning needs.",
+    image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
+  },
+];
+
+const contactDetails = [
+  {
+    label: "Email",
+    value: (
+      <a href="mailto:connect@aideafoundation.org" className="hover:text-primary hover:underline">
+        connect@aideafoundation.org
+      </a>
+    ),
+  },
+  {
+    label: "Telephone",
+    value: (
+      <a href="tel:+18588332993" className="hover:text-primary hover:underline">
+        858-833-2993
+      </a>
+    ),
+  },
+  {
+    label: "Address",
+    value: (
+      <>
+        5965 Village Way, Suite 204
+        <br />
+        San Diego, CA 92130
+      </>
+    ),
+  },
+];
 
 export default function Home() {
-  const programs = [
-    {
-      title: "STEAM for All",
-      description:
-        "Accessible STEAM education programs designed for learners of all abilities and backgrounds.",
-      image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
-    },
-    {
-      title: "Therapeutic Arts & Tech",
-      description:
-        "Combining STEAM education with therapeutic approaches to support emotional and creative development.",
-      image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
-    },
-    {
-      title: "Cultural STEAM Lab",
-      description:
-        "Exploring global cultures through innovative STEAM projects and technology.",
-      image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18",
-    },
-    {
-      title: "Special Needs STEAM",
-      description:
-        "Tailored programs for children with Autism, ADHD, and diverse learning needs.",
-      image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
-    },
-  ];
-
   return (
     <div className="w-full">
       <section id="home">
         <Hero />
       </section>
 
-      <section id="about" className="py-16">
-        <div className="container max-w-7xl mx-auto px-4">
-          <div className="max-w-3xl mx-auto mb-16 text-center">
-            <h1 className="text-4xl font-bold mb-6">About Aidea Foundation</h1>
-            <p className="text-xl text-muted-foreground mb-8">
-              We're dedicated to making STEAM education accessible to all, with a special
-              focus on supporting children with diverse learning needs and preserving
-              cultural heritage through technology and arts.
-            </p>
+      <section id="about" className="scroll-mt-20 bg-paper py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
+            <div>
+              <p className="eyebrow">About</p>
+              <h2 className="mt-4 text-3xl font-semibold md:text-4xl">The Foundation</h2>
+              <span className="rule mt-6" />
+            </div>
+            <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
+              <p>
+                Aidea Foundation is a nonprofit organization dedicated to making education in
+                science, technology, engineering, the arts and mathematics accessible to all
+                learners.
+              </p>
+              <p>
+                Our work gives particular attention to children with diverse learning needs, and
+                to the preservation of cultural heritage through the arts and technology.
+              </p>
+            </div>
           </div>
 
-          <Mission />
+          <div className="mt-24">
+            <Mission />
+          </div>
         </div>
       </section>
 
-      <section id="programs" className="py-16 bg-muted/30">
-        <div className="container max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-4">Our Programs</h2>
-          <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
-            Discover our innovative STEAM programs designed to support all learners
-            in their educational journey.
-          </p>
-          <div className="grid md:grid-cols-2 gap-8">
-            {programs.map((program, index) => (
-              <ProgramCard key={index} {...program} />
+      <section id="programs" className="scroll-mt-20 py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Programs</p>
+            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Areas of work</h2>
+            <span className="rule mt-6" />
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+              Our programs are designed to support learners of differing needs and backgrounds
+              throughout their education.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {programs.map((program) => (
+              <ProgramCard key={program.title} {...program} />
             ))}
           </div>
         </div>
       </section>
 
-      <section id="contact" className="py-16 bg-muted/30">
-        <div className="container max-w-7xl mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Contact Us</h2>
-            <p className="text-muted-foreground">
-              Want to learn more about our STEAM programs or get involved? 
-              We'd love to hear from you.
-            </p>
-          </div>
+      <section id="contact" className="scroll-mt-20 border-t bg-paper py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-16 md:grid-cols-[2fr_3fr]">
+            <div>
+              <p className="eyebrow">Contact</p>
+              <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Correspondence</h2>
+              <span className="rule mt-6" />
+              <p className="mt-6 leading-relaxed text-muted-foreground">
+                Inquiries regarding our programs, partnerships or support of the Foundation may
+                be directed to the address below or submitted through this form.
+              </p>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="space-y-6">
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <Mail className="h-5 w-5 text-primary" />
-                    <div>
-                      <h3 className="font-semibold">Email</h3>
-                      <a href="mailto:connect@aideafoundation.org" className="text-muted-foreground hover:text-primary">
-                        connect@aideafoundation.org
-                      </a>
-                    </div>
+              <dl className="mt-10 space-y-6">
+                {contactDetails.map((d) => (
+                  <div key={d.label} className="border-t border-foreground/15 pt-4">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                      {d.label}
+                    </dt>
+                    <dd className="mt-1 text-foreground">{d.value}</dd>
                   </div>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <Phone className="h-5 w-5 text-primary" />
-                    <div>
-                      <h3 className="font-semibold">Phone</h3>
-                      <a href="tel:+18588332993" className="text-muted-foreground hover:text-primary">
-                        858-833-2993
-                      </a>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center gap-4">
-                    <MapPin className="h-5 w-5 text-primary" />
-                    <div>
-                      <h3 className="font-semibold">Address</h3>
-                      <p className="text-muted-foreground">
-                        5965 Village Way<br />
-                        STE 204<br />
-                        San Diego, CA 92130
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                ))}
+              </dl>
             </div>
 
-            <Card>
-              <CardContent className="pt-6">
-                <ContactForm />
-              </CardContent>
-            </Card>
+            <div className="border border-foreground/10 bg-white p-8 md:p-10">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
