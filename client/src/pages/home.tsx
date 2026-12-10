@@ -34,25 +34,6 @@ export default function Home() {
     },
   ];
 
-  const impactStats = [
-    {
-      value: "1000+",
-      label: "Students Supported",
-    },
-    {
-      value: "15+",
-      label: "STEAM Programs",
-    },
-    {
-      value: "50+",
-      label: "Community Partners",
-    },
-    {
-      value: "100%",
-      label: "Inclusive Access",
-    },
-  ];
-
   return (
     <div className="w-full">
       <section id="home">
@@ -68,19 +49,6 @@ export default function Home() {
               focus on supporting children with diverse learning needs and preserving
               cultural heritage through technology and arts.
             </p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-6 mb-16">
-            {impactStats.map((stat, index) => (
-              <Card key={index}>
-                <CardContent className="pt-6 text-center">
-                  <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground">
-                    {stat.label}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
           </div>
 
           <Mission />
@@ -120,7 +88,9 @@ export default function Home() {
                     <Mail className="h-5 w-5 text-primary" />
                     <div>
                       <h3 className="font-semibold">Email</h3>
-                      <p className="text-muted-foreground">connect@aideafoundation.org</p>
+                      <a href="mailto:connect@aideafoundation.org" className="text-muted-foreground hover:text-primary">
+                        connect@aideafoundation.org
+                      </a>
                     </div>
                   </div>
                 </CardContent>
@@ -131,7 +101,9 @@ export default function Home() {
                     <Phone className="h-5 w-5 text-primary" />
                     <div>
                       <h3 className="font-semibold">Phone</h3>
-                      <p className="text-muted-foreground">858-833-2993</p>
+                      <a href="tel:+18588332993" className="text-muted-foreground hover:text-primary">
+                        858-833-2993
+                      </a>
                     </div>
                   </div>
                 </CardContent>
