@@ -1,5 +1,6 @@
-// Written from the Foundation's own description of its mission (Daniel,
-// Dec 2026). These are principles, not programs: don't add activities here
+// The first three follow the Foundation's own description of its mission;
+// the last three are values from the earlier draft that Daniel chose to keep
+// (Dec 2026). These are principles, not programs: don't add activities here
 // that the Foundation doesn't actually carry out.
 const principles = [
   {
@@ -17,6 +18,21 @@ const principles = [
     description:
       "Children deserve an audience. We create occasions for their work to be seen and recognised by the wider community.",
   },
+  {
+    title: "Therapeutic Learning",
+    description:
+      "STEAM activities that support children's emotional and intellectual growth, not only their skills.",
+  },
+  {
+    title: "Global Cultures",
+    description:
+      "Celebrating cultures and traditions from around the world through the arts and technology.",
+  },
+  {
+    title: "Equal Access",
+    description:
+      "Breaking down the barriers that keep children with special needs out of science, technology and the arts.",
+  },
 ];
 
 export default function Mission() {
@@ -28,7 +44,7 @@ export default function Mission() {
         <span className="rule mt-6" />
       </div>
 
-      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
+      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
         {principles.map((p, i) => (
           <li key={p.title} className="border-t border-foreground/15 pt-6">
             <span className="font-serif text-sm text-brass">
