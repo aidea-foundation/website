@@ -168,6 +168,11 @@ export default function Donate() {
               Online giving is being set up.
             </p>
           )}
+          {DONATIONS_ENABLED && (
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              You'll complete your gift securely on Givebutter.
+            </p>
+          )}
           {notice && (
             <div role="status" className="mt-6 border-l-2 border-brass bg-paper p-4 text-sm leading-relaxed">
               Thank you for wanting to give. Online donations are not open yet, so no payment has
