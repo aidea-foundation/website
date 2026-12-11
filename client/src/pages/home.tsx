@@ -3,29 +3,20 @@ import Mission from "@/components/sections/mission";
 import ProgramCard from "@/components/sections/program-card";
 import ContactForm from "@/components/sections/contact-form";
 
+// Areas of work, described from what the Foundation has told us it does
+// (Dec 2026). Don't add named programs here until the Foundation confirms
+// them. The photos are Unsplash stock images, not the Foundation's own.
 const programs = [
   {
-    title: "STEAM for All",
+    title: "Art Shows and Showcase Events",
     description:
-      "STEAM instruction designed to be accessible to learners of all abilities and backgrounds.",
+      "The Foundation sponsors events such as art shows, where children with special needs present their work to the public.",
     image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
   },
   {
-    title: "Therapeutic Arts & Technology",
+    title: "Supporting Programs for Children",
     description:
-      "STEAM education combined with therapeutic approaches that support emotional and creative development.",
-    image: "https://images.unsplash.com/photo-1570616969692-54d6ba3d0397",
-  },
-  {
-    title: "Cultural STEAM Lab",
-    description:
-      "The study of cultures from around the world through STEAM projects and technology.",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18",
-  },
-  {
-    title: "Special Needs STEAM",
-    description:
-      "Programs tailored to children with autism, ADHD and other diverse learning needs.",
+      "The Foundation supports programs in the arts and STEAM that give children on the autism spectrum and with other special needs room to develop and show their abilities.",
     image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
   },
 ];
@@ -82,13 +73,13 @@ export default function Home() {
             </div>
             <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
-                Aidea Foundation is a nonprofit organization dedicated to making education in
-                science, technology, engineering, the arts and mathematics accessible to all
-                learners.
+                Aidea Foundation is a San Diego nonprofit dedicated to children on the autism
+                spectrum and with other special needs.
               </p>
               <p>
-                Our work gives particular attention to children with diverse learning needs, and
-                to the preservation of cultural heritage through the arts and technology.
+                Our purpose is to show these children's abilities: to give them the
+                opportunity to create, and to give the community the opportunity to see what
+                they have made.
               </p>
             </div>
           </div>
@@ -120,12 +111,12 @@ export default function Home() {
       <section id="programs" className="scroll-mt-20 py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="eyebrow">Programs</p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Areas of work</h2>
+            <p className="eyebrow">Our Work</p>
+            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What we do</h2>
             <span className="rule mt-6" />
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              Our programs are designed to support learners of differing needs and backgrounds
-              throughout their education.
+              We support children with special needs and create occasions for their abilities to be
+              recognised.
             </p>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">

@@ -17,13 +17,13 @@ export default function Hero() {
             A San Diego <span className="normal-case">501(c)(3)</span> public charity
           </p>
           <h1 className="mt-6 text-4xl font-semibold leading-tight text-primary md:text-6xl">
-            Advancing STEAM education for learners of every ability
+            Helping children with special needs show what they can do
           </h1>
           <span className="mt-8 block h-px w-16 bg-brass" />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/80">
-            Aidea Foundation supports education in science, technology, engineering, the
-            arts and mathematics, with particular attention to learners with diverse needs
-            and to cultural heritage expressed through the arts and technology.
+            Aidea Foundation supports children on the autism spectrum and with other
+            special needs, and creates opportunities for them to share their abilities
+            with the community through the arts and STEAM.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Button
@@ -32,7 +32,7 @@ export default function Hero() {
               className="px-8"
               onClick={() => scrollToSection("#programs")}
             >
-              Our Programs
+              Our Work
             </Button>
             <Button
               size="lg"

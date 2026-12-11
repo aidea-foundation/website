@@ -1,33 +1,21 @@
+// Written from the Foundation's own description of its mission (Daniel,
+// Dec 2026). These are principles, not programs: don't add activities here
+// that the Foundation doesn't actually carry out.
 const principles = [
   {
-    title: "Inclusive Education",
+    title: "Ability First",
     description:
-      "STEAM instruction adapted for children with diverse learning needs, including autism and ADHD.",
+      "We start from what each child can do, not from a diagnosis or a label.",
   },
   {
-    title: "Therapeutic Learning",
+    title: "Sharing Their Work",
     description:
-      "The use of STEAM activities to support learners' emotional and intellectual development.",
+      "Children deserve an audience. We create occasions for their work to be seen and recognised by the wider community.",
   },
   {
-    title: "Cultural Heritage",
+    title: "Inclusive Arts and STEAM",
     description:
-      "The study and preservation of cultural traditions through the arts and technology.",
-  },
-  {
-    title: "Equitable Access",
-    description:
-      "Reducing the barriers that keep under-represented groups from participating in STEAM fields.",
-  },
-  {
-    title: "Creative Expression",
-    description:
-      "Opportunities for students to present the projects and work they have produced.",
-  },
-  {
-    title: "Educator Development",
-    description:
-      "Support for the professional growth of the educators who teach these subjects.",
+      "Art, science and technology should be open to children on the autism spectrum and with other special needs.",
   },
 ];
 
@@ -40,7 +28,7 @@ export default function Mission() {
         <span className="rule mt-6" />
       </div>
 
-      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
         {principles.map((p, i) => (
           <li key={p.title} className="border-t border-foreground/15 pt-6">
             <span className="font-serif text-sm text-brass">
