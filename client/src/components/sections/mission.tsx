@@ -8,14 +8,14 @@ const principles = [
       "We start from what each child can do, not from a diagnosis or a label.",
   },
   {
+    title: "Hands-on STEAM",
+    description:
+      "Science, technology, engineering, the arts and mathematics, taught by doing and adapted to the way each child learns.",
+  },
+  {
     title: "Sharing Their Work",
     description:
       "Children deserve an audience. We create occasions for their work to be seen and recognised by the wider community.",
-  },
-  {
-    title: "Inclusive Arts and STEAM",
-    description:
-      "Art, science and technology should be open to children on the autism spectrum and with other special needs.",
   },
 ];
 

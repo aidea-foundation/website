@@ -8,16 +8,16 @@ import ContactForm from "@/components/sections/contact-form";
 // them. The photos are Unsplash stock images, not the Foundation's own.
 const programs = [
   {
+    title: "STEAM Learning",
+    description:
+      "The Foundation supports programs in science, technology, engineering, the arts and mathematics, adapted for children on the autism spectrum and with other special needs.",
+    image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
+  },
+  {
     title: "Art Shows and Showcase Events",
     description:
       "The Foundation sponsors events such as art shows, where children with special needs present their work to the public.",
     image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
-  },
-  {
-    title: "Supporting Programs for Children",
-    description:
-      "The Foundation supports programs in the arts and STEAM that give children on the autism spectrum and with other special needs room to develop and show their abilities.",
-    image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
   },
 ];
 
@@ -73,13 +73,13 @@ export default function Home() {
             </div>
             <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
-                Aidea Foundation is a San Diego nonprofit dedicated to children on the autism
-                spectrum and with other special needs.
+                Aidea Foundation is a San Diego STEAM nonprofit dedicated to children on the
+                autism spectrum and with other special needs.
               </p>
               <p>
-                Our purpose is to show these children's abilities: to give them the
-                opportunity to create, and to give the community the opportunity to see what
-                they have made.
+                These children have abilities the world too rarely sees. Our purpose is to give
+                them hands-on experience in science, technology, engineering, the arts and
+                mathematics, and to give the community the chance to see what they create.
               </p>
             </div>
           </div>
@@ -115,8 +115,8 @@ export default function Home() {
             <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What we do</h2>
             <span className="rule mt-6" />
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              We support children with special needs and create occasions for their abilities to be
-              recognised.
+              We support STEAM learning for children with special needs, and create occasions for
+              their abilities to be recognised.
             </p>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
