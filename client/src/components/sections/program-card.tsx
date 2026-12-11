@@ -8,7 +8,7 @@ export default function ProgramCard({ title, description, image }: ProgramCardPr
   return (
     <article className="border border-foreground/10 bg-white">
       <div
-        className="h-56 w-full bg-cover bg-center"
+        className="h-56 w-full bg-paper bg-cover bg-center"
         style={{ backgroundImage: `url(${image})` }}
         role="img"
         aria-label=""

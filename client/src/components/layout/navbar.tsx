@@ -1,6 +1,6 @@
 const navItems = [
   { href: "#about", label: "About" },
-  { href: "#programs", label: "Programs" },
+  { href: "#programs", label: "Our Work" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -19,7 +19,7 @@ export default function Navbar() {
             scrollToSection("#home");
           }}
         >
-          <img src="/aidea-logo.png" alt="Aidea Foundation" className="h-12 w-auto" />
+          <img src="aidea-logo.png" alt="Aidea Foundation" className="h-12 w-auto" />
         </a>
 
         <nav aria-label="Main">
