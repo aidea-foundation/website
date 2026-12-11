@@ -1,51 +1,57 @@
-import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#programs", label: "Our Work" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="container py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-4">
-            <h3 className="font-bold text-lg">Aidea Foundation</h3>
-            <p className="text-sm opacity-90">
-              Empowering communities through education and innovation.
+      <div className="mx-auto max-w-6xl px-6 py-14">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+          <div>
+            <h3 className="text-xl font-semibold">Aidea Foundation</h3>
+            <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">
+              A 501(c)(3) public charity based in San Diego, California.
+              <br />
+              EIN 99-2695282
             </p>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/programs">Our Programs</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/60">
+              Sections
+            </h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="hover:underline">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
-            <ul className="space-y-2 text-sm">
-              <li>connect@aideafoundation.org</li>
-              <li>858-833-2993</li>
-              <li>5965 Village Way</li>
-              <li>STE 204</li>
-              <li>San Diego, CA 92130</li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h4 className="font-semibold">Support Our Mission</h4>
-            <p className="text-sm opacity-90">
-              Your contribution helps us create lasting impact in our community.
-            </p>
-            <Button variant="secondary" className="w-full">
-              Make a Donation
-            </Button>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/60">
+              Contact
+            </h4>
+            <address className="mt-4 space-y-1 text-sm not-italic leading-relaxed">
+              <a href="mailto:connect@aideafoundation.org" className="block hover:underline">
+                connect@aideafoundation.org
+              </a>
+              <a href="tel:+18588332993" className="block hover:underline">
+                858-833-2993
+              </a>
+              <span className="block">5965 Village Way, Suite 204</span>
+              <span className="block">San Diego, CA 92130</span>
+            </address>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-primary-foreground/20 text-center text-sm opacity-70">
-          <p>&copy; {new Date().getFullYear()} Aidea Foundation. All rights reserved.</p>
+        <div className="mt-12 border-t border-primary-foreground/20 pt-6 text-xs text-primary-foreground/60">
+          &copy; {new Date().getFullYear()} Aidea Foundation. All rights reserved.
         </div>
       </div>
     </footer>
