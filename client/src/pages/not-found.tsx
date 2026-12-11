@@ -12,7 +12,7 @@ export default function NotFound() {
           </div>
 
           <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
+            This page does not exist. <a href="/" className="text-primary underline">Return to the home page</a>.
           </p>
         </CardContent>
       </Card>

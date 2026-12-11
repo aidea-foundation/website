@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Hero from "@/components/sections/hero";
 import Mission from "@/components/sections/mission";
 import ProgramCard from "@/components/sections/program-card";
@@ -57,13 +58,21 @@ const contactDetails = [
 ];
 
 export default function Home() {
+  // Arriving from another page via a link such as /#contact: the section
+  // didn't exist when the browser looked for it, so scroll once it does.
+  useEffect(() => {
+    if (window.location.hash) {
+      document.querySelector(window.location.hash)?.scrollIntoView();
+    }
+  }, []);
+
   return (
     <div className="w-full">
       <section id="home">
         <Hero />
       </section>
 
-      <section id="about" className="scroll-mt-20 bg-paper py-24">
+      <section id="about" className="scroll-mt-32 sm:scroll-mt-20 bg-paper py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
             <div>
@@ -108,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="programs" className="scroll-mt-20 py-24">
+      <section id="programs" className="scroll-mt-32 sm:scroll-mt-20 py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
             <p className="eyebrow">Our Work</p>
@@ -127,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-20 border-t bg-paper py-24">
+      <section id="contact" className="scroll-mt-32 sm:scroll-mt-20 border-t bg-paper py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-16 md:grid-cols-[2fr_3fr]">
             <div>
