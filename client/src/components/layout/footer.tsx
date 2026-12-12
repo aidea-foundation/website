@@ -1,7 +1,8 @@
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#programs", label: "Our Work" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#programs", label: "Our Work" },
+  { href: "/#contact", label: "Contact" },
+  { href: "/donate", label: "Donate" },
 ];
 
 export default function Footer() {

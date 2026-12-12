@@ -39,12 +39,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
 
-# No SPA fallback on purpose. App.tsx renders a single page with no router,
-# so every real URL is "/" and a catch-all would only hide genuine 404s.
-# If client-side routing is ever added (wouter is already a dependency),
-# uncomment this or deep links will 404 on refresh:
-#
-# [[redirects]]
-#   from = "/*"
-#   to = "/index.html"
-#   status = 200
+# The site has two client-side routes: "/" and "/donate" (wouter, App.tsx).
+# /donate has no file of its own, so serve the app shell for it. Listed
+# explicitly rather than as a /* catch-all so mistyped URLs still 404.
+# Add a line here for any new route, or deep links to it 404 on refresh.
+[[redirects]]
+  from = "/donate"
+  to = "/index.html"
+  status = 200
