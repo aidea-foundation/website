@@ -12,7 +12,8 @@ const programs = [
     title: "STEAM Learning",
     description:
       "The Foundation supports programs in science, technology, engineering, the arts and mathematics, adapted for children on the autism spectrum and with other special needs.",
-    image: "https://images.unsplash.com/photo-1610500796385-3ffc1ae2f046",
+    // Free Unsplash photo by stem.T4L (unsplash.com/photos/jS8o8k-rVxI): robotics / STEM class.
+    image: "https://images.unsplash.com/photo-1548295484-32f0ae046422?w=1200&q=80&auto=format&fit=crop",
   },
   {
     title: "Art Shows and Showcase Events",
