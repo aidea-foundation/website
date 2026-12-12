@@ -68,16 +68,19 @@ community partners*, through events the foundation sponsored such as art shows) 
 supplied by the foundation in December 2026. Change them only with figures the
 foundation provides. **A 501(c)(3) must not publish impact claims that aren't true.**
 
-**2. The contact form lies to the visitor.**
-`components/sections/contact-form.tsx` validates the input, shows a toast reading
-*"Message sent! We'll get back to you as soon as possible."* — and then discards it.
-Nothing is sent, stored or emailed. Someone writing to this charity gets told they were
-heard when they weren't. Either wire it to a real service (Formspree and Netlify Forms
-both work on a static site with no backend) or remove the form and leave the email
-address.
+**2. The contact form is wired to Netlify Forms.** (Resolved Dec 2026.)
+It used to show *"Message sent!"* and silently discard the message. It now POSTs to
+Netlify Forms and shows the success toast **only** when the request succeeds; on failure
+it tells the visitor to email `connect@aideafoundation.org` directly.
 
-**3. `client/index.html` has no `<title>` and no meta description.** The browser tab
-shows the URL. Good small first task.
+This works because of a **hidden static copy of the form in `client/index.html`**.
+Netlify scans the built HTML at deploy time and cannot see a React-rendered form, so that
+copy is what registers the form. **If you change field names in `contact-form.tsx`,
+change them in the hidden form too — otherwise submissions stop arriving, with no error
+anywhere.**
+
+**3. Page title.** (Resolved Dec 2026.) `client/index.html` now has a `<title>`.
+A meta description is still worth adding.
 
 **4. Program images are hotlinked to Unsplash** at full resolution — slow, and they break
 if those URLs change. Worth downloading into `client/public/images/`.
@@ -102,13 +105,25 @@ them takes down the foundation's email, and it is not obvious from the website s
 anything is wrong. It is also why the domain should stay on GoDaddy's nameservers —
 moving it to Cloudflare would mean recreating the mail records by hand.
 
-`netlify.toml` in this repo carries the build settings, so there is nothing to configure
-in Netlify's UI. The DNS side, at GoDaddy, is:
+The site is hosted on **Netlify**, deployed from this repo on every push to `main`,
+with deploy previews on pull requests. `netlify.toml` carries the build settings, so
+there is nothing to configure in Netlify's UI — and if the UI and the toml ever
+disagree, the toml wins.
+
+**This repository is public on purpose, and making it private will break deploys.**
+Netlify's free tier refuses to build *organization-owned private* repositories; it fails
+before cloning, with the message `Unsupported repository type`. The repo holds no
+secrets — there is no backend, no `.env`, and the only environment reference in the
+source is `DATABASE_URL` in the unused `db/index.ts`. Keeping it public also means
+branch protection and required reviews are available at no cost, which they are not on
+a private repo under a free plan.
+
+The DNS side, at GoDaddy, is:
 
 | Type | Host | Value |
 |---|---|---|
 | A | `@` | `75.2.60.5` |
-| CNAME | `www` | `<site-name>.netlify.app` |
+| CNAME | `www` | `aidea-foundation.netlify.app` |
 
 and delete the old `www` A record pointing at `34.111.179.208`. Nothing else in the zone
 changes.
