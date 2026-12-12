@@ -19,7 +19,11 @@ const programs = [
     title: "Art Shows and Showcase Events",
     description:
       "The Foundation sponsors events such as art shows, where children with special needs present their work to the public.",
-    image: "https://images.unsplash.com/photo-1577896851231-70ef18881754",
+    // Main photo from The Artist Lab San Diego's own website (the studio that hosts
+    // the art shows). Hotlinked from Wix for now; better to save a copy into
+    // client/public/images/ so it can't break.
+    image:
+      "https://static.wixstatic.com/media/f3d476_534f310f56894568aaa8e117e690f68c~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85/f3d476_534f310f56894568aaa8e117e690f68c~mv2.jpg",
   },
 ];
 
