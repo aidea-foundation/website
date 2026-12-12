@@ -42,7 +42,11 @@ npm run check        # TypeScript
 `npm run build` also bundles the unused Express server to `dist/index.js`. Ignore that
 file; `dist/public/` is the website.
 
-Verified building cleanly on Node 22 — 1672 modules, about 1.5 seconds, 524 KB out.
+Verified building cleanly on Node 22.
+
+**CI runs on every pull request** (`.github/workflows/ci.yml`): `npm ci`, then
+`npm run check`, then the same `npx vite build` Netlify runs. A red check means the
+deploy would fail too, so fix it before merging rather than after.
 
 ## Where things are
 

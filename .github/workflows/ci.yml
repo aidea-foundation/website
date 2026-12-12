@@ -1,0 +1,49 @@
+# Runs on every pull request, so a problem shows up as a red check before
+# anyone merges it — rather than as a failed Netlify deploy afterwards.
+#
+# The build step runs the same command Netlify runs (see netlify.toml). If
+# this passes, the deploy will too; if it fails, merging would leave the
+# live site serving the previous version until someone fixes it.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# The workflow only reads the repository. It cannot push, comment, or
+# change anything, which is what you want for a repo students work in.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run still in progress, so a
+# branch being worked on doesn't queue up runs nobody will read.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Keep in sync with NODE_VERSION in netlify.toml, or CI can pass
+          # on a version the real deploy never uses.
+          node-version: '22'
+          cache: npm
+
+      # ci, not install: installs exactly what package-lock.json pins, and
+      # fails if package.json and the lockfile disagree.
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run check
+
+      - name: Build
+        run: npx vite build
