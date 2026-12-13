@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { DONATIONS_ENABLED, startDonation, type Frequency } from "@/lib/donate";
+import { usePageMeta } from "@/lib/use-page-meta";
 
 const PRESET_AMOUNTS = [5, 10, 15, 25, 50, 100];
 const OTHER = "other" as const;
@@ -17,6 +18,12 @@ export default function Donate() {
   const [notice, setNotice] = useState(false);
 
   useEffect(() => window.scrollTo(0, 0), []);
+  usePageMeta({
+    title: "Donate | Aidea Foundation",
+    description:
+      "Support STEAM education for children with special needs in San Diego. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
+    path: "/donate",
+  });
 
   const amount =
     choice === OTHER ? Math.floor(Number(otherAmount)) : choice;

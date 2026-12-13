@@ -83,8 +83,13 @@ copy is what registers the form. **If you change field names in `contact-form.ts
 change them in the hidden form too — otherwise submissions stop arriving, with no error
 anywhere.**
 
-**3. Page title.** (Resolved Dec 2026.) `client/index.html` now has a `<title>`.
-A meta description is still worth adding.
+**3. SEO.** (Resolved Dec 2026.) `client/index.html` has the title, meta description,
+keywords, canonical URL, social-share (Open Graph / Twitter) tags and JSON-LD structured
+data describing the Foundation as a 501(c)(3). `client/public/robots.txt` and
+`sitemap.xml` list the pages. All of them use `https://aideafoundation.org` (no `www`);
+if Netlify's primary domain ends up being `www`, change them together. A new route needs
+a line in `sitemap.xml` and a `usePageMeta` call (see `pages/donate.tsx`). The structured
+data must stay factual: same rule as the impact figures.
 
 **4. Program images are hotlinked to Unsplash** at full resolution — slow, and they break
 if those URLs change. Worth downloading into `client/public/images/`.
