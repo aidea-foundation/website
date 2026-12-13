@@ -14,6 +14,7 @@ const programs = [
       "The Foundation supports programs in science, technology, engineering, the arts and mathematics, adapted for children on the autism spectrum and with other special needs.",
     // Free Unsplash photo by stem.T4L (unsplash.com/photos/jS8o8k-rVxI): robotics / STEM class.
     image: "https://images.unsplash.com/photo-1548295484-32f0ae046422?w=1200&q=80&auto=format&fit=crop",
+    imageAlt: "Children building a robot in a STEM class",
   },
   {
     title: "Art Shows and Showcase Events",
@@ -88,7 +89,7 @@ export default function Home() {
             <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
                 Aidea Foundation is a San Diego STEAM nonprofit dedicated to children on the
-                autism spectrum and with other special needs.
+                autism spectrum, children with ADHD, and children with other special needs.
               </p>
               <p>
                 These children have abilities the world too rarely sees. Our purpose is to give
@@ -129,8 +130,8 @@ export default function Home() {
             <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What we do</h2>
             <span className="rule mt-6" />
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              We support STEAM learning for children with special needs, and create occasions for
-              their abilities to be recognised.
+              We support inclusive STEAM learning for children with special needs in San Diego,
+              and create occasions, such as art shows, for their abilities to be recognised.
             </p>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
