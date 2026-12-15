@@ -25,7 +25,7 @@ const programs = [
   {
     title: "Art Shows and Showcase Events",
     description:
-      "The Foundation sponsors events such as art shows, where children with special needs present their work to the public.",
+      "The Foundation sponsors events such as art shows, where children with special needs present their work to the public. We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
     // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
     // Cropped to 2:1 and lightly enhanced for the card.
     image: "/images/art-show.jpg",
@@ -95,19 +95,20 @@ export default function Home() {
               <span className="rule mt-6" />
               <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">
                 <p>
-                  Aidea Foundation is a San Diego STEAM nonprofit dedicated to children on the
-                  autism spectrum, children with ADHD, and children with other special needs.
+                  Our mission is empowering children through STEAM. We want hands-on science,
+                  technology, engineering, art and math to reach every part of our community, and
+                  to be something every child can enjoy.
                 </p>
                 <p>
-                  These children have abilities the world too rarely sees. Our purpose is to give
-                  them hands-on experience in science, technology, engineering, the arts and
-                  mathematics, and to give the community the chance to see what they create.
+                  We put particular care into children who are often left out: kids with autism or
+                  ADHD, kids affected by domestic violence, and children from underrepresented and
+                  marginalized groups. For many of them, making things is also a way to heal and to
+                  express themselves.
                 </p>
                 <p>
-                  Our work reaches children affected by domestic violence and children from
-                  groups that are underrepresented in STEAM, as well as the educators who
-                  teach them. We are a 501(c)(3) public charity, and gifts to the Foundation are
-                  tax-deductible to the extent allowed by law.
+                  We also invest in the educators and facilitators who lead our activities, and we
+                  make sure students' work gets seen, through art shows and other events where they
+                  present what they have made.
                 </p>
               </div>
             </Reveal>
@@ -145,7 +146,7 @@ export default function Home() {
                 ))}
               </dl>
               <p className="mt-4 text-sm text-muted-foreground">
-              Through programs and events sponsored by the Foundation, including art shows.
+              Counted across the programs and community events the Foundation has sponsored.
               </p>
             </Reveal>
           </div>
@@ -168,8 +169,8 @@ export default function Home() {
               <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What we do</h2>
               <span className="rule mt-6" />
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                We support inclusive STEAM learning for children with special needs in San Diego,
-                and create occasions, such as art shows, for their abilities to be recognised.
+                We support STEAM learning across San Diego, with a focus on children who are often
+              left out, and sponsor events such as art shows where students show their work.
               </p>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 Both come from the same idea: children learn best by doing, and what they make

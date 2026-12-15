@@ -17,13 +17,13 @@ export default function Hero() {
             A San Diego <span className="normal-case">501(c)(3)</span> public charity
           </p>
           <h1 className="mt-6 text-4xl font-semibold leading-tight text-primary md:text-6xl">
-            STEAM education for children with special needs
+            Empowering children through STEAM
           </h1>
           <span className="mt-8 block h-px w-16 bg-brass" />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/80">
-            Aidea Foundation is a San Diego nonprofit that brings science, technology,
-            engineering, the arts and mathematics to children on the autism spectrum and with
-            other special needs, and gives them a stage to show what they can do.
+            Aidea Foundation is a San Diego nonprofit that brings hands-on science, technology,
+            engineering, art and math to children across our community, with a special focus
+            on kids who are often left out.
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-foreground/70">
             Our work spans hands-on STEAM learning, therapeutic activities, support for the
