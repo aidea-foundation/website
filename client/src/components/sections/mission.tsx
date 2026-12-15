@@ -35,23 +35,27 @@ const principles = [
   },
 ];
 
+// Rendered on the dark (primary) band in pages/home.tsx, hence the light text.
 export default function Mission() {
   return (
     <div>
       <div className="max-w-2xl">
-        <p className="eyebrow">Our Principles</p>
+        <p className="eyebrow text-brass-light">Our Principles</p>
         <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What guides our work</h2>
         <span className="rule mt-6" />
       </div>
 
-      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {principles.map((p, i) => (
-          <li key={p.title} className="border-t border-foreground/15 pt-6">
-            <span className="font-serif text-sm text-brass">
+          <li
+            key={p.title}
+            className="border border-white/10 bg-white/5 p-7 transition-colors hover:bg-white/10"
+          >
+            <span className="font-serif text-sm text-brass-light">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{p.description}</p>
+            <p className="mt-3 leading-relaxed text-primary-foreground/75">{p.description}</p>
           </li>
         ))}
       </ol>
