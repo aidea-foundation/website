@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 // The first three follow the Foundation's own description of its mission;
 // the last three are values from the earlier draft that Daniel chose to keep
 // (Dec 2026). These are principles, not programs: don't add activities here
@@ -35,6 +37,17 @@ const principles = [
   },
 ];
 
+// The last card stretches across any empty columns left in its row, so an odd
+// number of cards doesn't leave a hole in the grid (2 columns at md, 3 at lg).
+function lastCardSpan(count: number) {
+  return cn(
+    count % 2 === 1 && "md:col-span-2",
+    count % 3 === 1 && "lg:col-span-3",
+    count % 3 === 2 && "lg:col-span-2",
+    count % 3 === 0 && "lg:col-span-1",
+  );
+}
+
 // Rendered on the dark (primary) band in pages/home.tsx, hence the light text.
 export default function Mission() {
   return (
@@ -49,7 +62,10 @@ export default function Mission() {
         {principles.map((p, i) => (
           <li
             key={p.title}
-            className="border border-white/10 bg-white/5 p-7 transition-colors hover:bg-white/10"
+            className={cn(
+              "border border-white/10 bg-white/5 p-7 transition-colors hover:bg-white/10",
+              i === principles.length - 1 && lastCardSpan(principles.length),
+            )}
           >
             <span className="font-serif text-sm text-brass-light">
               {String(i + 1).padStart(2, "0")}
