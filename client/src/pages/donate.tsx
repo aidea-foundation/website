@@ -21,7 +21,7 @@ export default function Donate() {
   usePageMeta({
     title: "Donate | Aidea Foundation",
     description:
-      "Support STEAM education for children with special needs in San Diego. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
+      "Help Aidea Foundation empower San Diego children through STEAM. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
     path: "/donate",
   });
 
@@ -49,9 +49,9 @@ export default function Donate() {
           <h1 className="mt-4 text-4xl font-semibold text-primary md:text-5xl">Make a donation</h1>
           <span className="rule mt-6" />
           <p className="mt-6 text-lg leading-relaxed text-foreground/80">
-            Your gift helps bring science, technology, engineering, the arts and mathematics to
-            children on the autism spectrum and with other special needs, and gives them a stage
-            to show what they can do.
+            Your gift helps bring hands-on science, technology, engineering, art and math to
+            children across our community, especially kids who are often left out. It also helps
+            pay for the art shows and other events where students show what they have made.
           </p>
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
             Aidea Foundation is a 501(c)(3) public charity, EIN 99-2695282. Donations are
