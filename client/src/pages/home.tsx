@@ -19,7 +19,7 @@ const programs = [
   {
     title: "Art Shows and Showcase Events",
     description:
-      "The Foundation sponsors events such as art shows, where children with special needs present their work to the public.",
+      "The Foundation sponsors events such as art shows, where children with special needs present their work to the public. We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
     // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
     // Cropped to 2:1 and lightly enhanced for the card.
     image: "/images/art-show.jpg",
@@ -112,7 +112,7 @@ export default function Home() {
               ))}
             </dl>
             <p className="mt-6 text-sm text-muted-foreground">
-              Through programs and events sponsored by the Foundation, including art shows.
+              Counted across the programs and community events the Foundation has sponsored.
             </p>
           </div>
 

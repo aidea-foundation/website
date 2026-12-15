@@ -4,34 +4,34 @@
 // that the Foundation doesn't actually carry out.
 const principles = [
   {
-    title: "Ability First",
+    title: "Strengths First",
     description:
-      "We start from what each child can do, not from a diagnosis or a label.",
+      "Every child is good at something. We find out what that is and plan our activities around it.",
   },
   {
     title: "Hands-on STEAM",
     description:
-      "Science, technology, engineering, the arts and mathematics, taught by doing and adapted to the way each child learns.",
+      "Children learn science, technology, engineering, art and math by making things: building, drawing, testing and trying again. Each activity is adjusted to the pace and style of the child doing it.",
   },
   {
     title: "Sharing Their Work",
     description:
-      "Children deserve an audience. We create occasions for their work to be seen and recognised by the wider community.",
+      "When children make something they are proud of, people should see it. The Foundation sponsors art shows and other events where kids present their work to the public.",
   },
   {
-    title: "Therapeutic Learning",
+    title: "Growing in Confidence",
     description:
-      "STEAM activities that support children's emotional and intellectual growth, not only their skills.",
+      "Making things can be calming and builds confidence. We use STEAM activities to help children grow emotionally as well as academically.",
   },
   {
-    title: "Global Cultures",
+    title: "Art From Around the World",
     description:
-      "Celebrating cultures and traditions from around the world through the arts and technology.",
+      "We teach art skills and traditions from many cultures, so children learn techniques and stories from beyond their own backgrounds.",
   },
   {
-    title: "Equal Access",
+    title: "Open to Every Child",
     description:
-      "Breaking down the barriers that keep children with special needs out of science, technology and the arts.",
+      "Many science and art classes aren't set up with special needs in mind. Ours are, so every child can join in.",
   },
 ];
 
@@ -39,8 +39,8 @@ export default function Mission() {
   return (
     <div>
       <div className="max-w-2xl">
-        <p className="eyebrow">Our Principles</p>
-        <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What guides our work</h2>
+        <p className="eyebrow">Our Approach</p>
+        <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What we believe</h2>
         <span className="rule mt-6" />
       </div>
 
