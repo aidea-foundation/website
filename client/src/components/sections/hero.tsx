@@ -13,7 +13,7 @@ export default function Hero() {
       />
       <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary md:text-base">
+          <p className="text-base font-semibold uppercase tracking-[0.2em] text-primary md:text-lg">
             A San Diego <span className="normal-case">501(c)(3)</span> public charity
           </p>
           <h1 className="mt-6 text-4xl font-semibold leading-tight text-primary md:text-6xl">
