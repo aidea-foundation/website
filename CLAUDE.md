@@ -37,7 +37,7 @@ npm run check        # TypeScript
 Verified building cleanly on Node 22.
 
 **CI runs on every pull request** (`.github/workflows/ci.yml`): `npm ci`, then
-`npm run check`, then the same `npx vite build` Netlify runs. A red check means the
+`npm run check`, then the same `npm run build` Netlify runs. A red check means the
 deploy would fail too, so fix it before merging rather than after.
 
 ## Where things are
@@ -114,8 +114,7 @@ disagree, the toml wins.
 **This repository is public on purpose, and making it private will break deploys.**
 Netlify's free tier refuses to build *organization-owned private* repositories; it fails
 before cloning, with the message `Unsupported repository type`. The repo holds no
-secrets — there is no backend, no `.env`, and the only environment reference in the
-source is `DATABASE_URL` in the unused `db/index.ts`. Keeping it public also means
+secrets — there is no backend, no `.env`, and no environment variables in the source. Keeping it public also means
 branch protection and required reviews are available at no cost, which they are not on
 a private repo under a free plan.
 
