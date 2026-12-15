@@ -13,7 +13,7 @@ export default function Hero() {
       />
       <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary md:text-base">
             A San Diego <span className="normal-case">501(c)(3)</span> public charity
           </p>
           <h1 className="mt-6 text-4xl font-semibold leading-tight text-primary md:text-6xl">
@@ -24,6 +24,10 @@ export default function Hero() {
             Aidea Foundation is a San Diego nonprofit that brings science, technology,
             engineering, the arts and mathematics to children on the autism spectrum and with
             other special needs, and gives them a stage to show what they can do.
+          </p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-foreground/70">
+            Our work spans hands-on STEAM learning, therapeutic activities, support for the
+            educators who teach these children, and public showcases of their work.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Button

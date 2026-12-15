@@ -171,6 +171,10 @@ export default function Home() {
                 We support inclusive STEAM learning for children with special needs in San Diego,
                 and create occasions, such as art shows, for their abilities to be recognised.
               </p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Both come from the same idea: children learn best by doing, and what they make
+                deserves to be seen.
+              </p>
             </Reveal>
             <div className="mt-14 space-y-16 md:space-y-20">
               {programs.map((program, i) => (
