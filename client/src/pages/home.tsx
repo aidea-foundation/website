@@ -21,9 +21,9 @@ const programs = [
     description:
       "The Foundation sponsors events such as art shows, where children with special needs present their work to the public.",
     // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
-    // Perspective-corrected and cropped to 2:1 for the card.
+    // Cropped to 2:1 and lightly enhanced for the card.
     image: "/images/art-show.jpg",
-    imageAlt: "Student paintings hung on a gallery wall at an art show",
+    imageAlt: "A visitor looking at student artwork hung on a gallery wall at an art show",
   },
 ];
 
