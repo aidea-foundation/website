@@ -19,16 +19,10 @@ but **none of them are reachable** — the real page is assembled in `pages/home
 of anchored sections (`#home`, `#about`, `#programs`, `#contact`) that the navbar scrolls
 to.
 
-The project also carries an Express server, Drizzle ORM, a Postgres schema, Passport and
-express-session. **All of it is dead.** It came from the Replit template and was never
-wired up:
-
-- the client makes **zero** API calls — nothing fetches anything
-- `db/schema.ts` defines a `users` table that nothing imports or queries
-- `server/routes.ts` has one endpoint, `POST /api/contact`, which no client code calls
-
-You do not need a database. You do not need environment variables. You do not need a
-server to put this on the internet — `npm run build` produces a folder of static files.
+There is no backend. The Express server, Drizzle ORM, Postgres schema and Passport login
+code that came with the Replit template were never wired up and have been deleted. You do
+not need a database, environment variables or a server to put this on the internet:
+`npm run build` produces a folder of static files.
 
 ## Running it
 
@@ -36,11 +30,9 @@ server to put this on the internet — `npm run build` produces a folder of stat
 npm install          # first time only
 npm run dev          # dev server on http://localhost:5000
 npm run build        # production build → dist/public/
+npm run preview      # serve the production build locally
 npm run check        # TypeScript
 ```
-
-`npm run build` also bundles the unused Express server to `dist/index.js`. Ignore that
-file; `dist/public/` is the website.
 
 Verified building cleanly on Node 22.
 
@@ -61,7 +53,7 @@ deploy would fail too, so fix it before merging rather than after.
 | `attached_assets/`, `client/public/images/` | logo and hero image |
 
 Stack: React 18, Vite, Tailwind, shadcn/ui, framer-motion. TypeScript throughout.
-Path aliases: `@/` → `client/src/`, `@db` → `db/`.
+Path alias: `@/` → `client/src/`.
 
 ## Known problems
 
@@ -94,7 +86,7 @@ data must stay factual: same rule as the impact figures.
 **4. Program images are hotlinked to Unsplash** at full resolution — slow, and they break
 if those URLs change. Worth downloading into `client/public/images/`.
 
-**5. Dependencies are from January 2025** and `npm audit` reports 33 advisories. Nothing
+**5. Dependencies are from January 2025** and `npm audit` reports about 20 advisories. Nothing
 is exposed — there's no server and no user input reaching a backend — but a dependency
 refresh is a reasonable piece of work.
 
@@ -146,8 +138,6 @@ changes.
 - Don't commit `node_modules/` or `dist/` (both already ignored).
 - The real contact details are `connect@aideafoundation.org`, 858-833-2993, and
   5965 Village Way STE 204, San Diego CA 92130. They appear in several places.
-- Deleting the unused server, `db/` and the Drizzle and Passport dependencies would make
-  this repo much easier to understand. It is safe to do and is a good early task.
 
 ## History
 

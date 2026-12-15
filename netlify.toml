@@ -6,11 +6,7 @@
 # serves 404s.
 
 [build]
-  # Deliberately `vite build` rather than `npm run build`. The npm script
-  # also runs esbuild over server/index.ts, which bundles an Express server
-  # that nothing on a static host will ever execute. Skipping it is faster
-  # and removes a step that can fail for no benefit.
-  command = "npx vite build"
+  command = "npm run build"
   publish = "dist/public"
 
 [build.environment]
