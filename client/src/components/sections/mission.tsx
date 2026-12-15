@@ -1,37 +1,42 @@
-// The first three follow the Foundation's own description of its mission;
-// the last three are values from the earlier draft that Daniel chose to keep
-// (Dec 2026). These are principles, not programs: don't add activities here
-// that the Foundation doesn't actually carry out.
+// The seven areas of the Foundation's official mission statement,
+// "Empowering Through STEAM" (supplied by Daniel, Dec 2026), reworded in plain
+// language. These describe the mission, not named programs: don't add
+// activities here that the Foundation doesn't actually carry out.
 const principles = [
   {
-    title: "Strengths First",
+    title: "Education Outreach",
     description:
-      "Every child is good at something. We find out what that is and plan our activities around it.",
+      "We want STEAM learning to reach every neighborhood in our community. Our activities are built to be easy to join and fun to stay with.",
   },
   {
-    title: "Hands-on STEAM",
+    title: "Inclusive Learning",
     description:
-      "Children learn science, technology, engineering, art and math by making things: building, drawing, testing and trying again. Each activity is adjusted to the pace and style of the child doing it.",
+      "Our programs are shaped around kids with autism and ADHD, and kids affected by domestic violence. We adjust the pace, setting and support so each child can learn in the way that works for them.",
   },
   {
-    title: "Sharing Their Work",
+    title: "Underrepresented Groups",
     description:
-      "When children make something they are proud of, people should see it. The Foundation sponsors art shows and other events where kids present their work to the public.",
+      "Many children never get a real chance to try science, technology or the arts. We make room for kids from underrepresented and marginalized groups to explore these fields and do well in them.",
   },
   {
-    title: "Growing in Confidence",
+    title: "Therapeutic STEAM",
     description:
-      "Making things can be calming and builds confidence. We use STEAM activities to help children grow emotionally as well as academically.",
+      "Building, drawing and experimenting can calm a child and help them work through hard experiences. We use STEAM activities to support emotional growth alongside learning, and to give kids a creative way to express themselves.",
   },
   {
     title: "Art From Around the World",
     description:
-      "We teach art skills and traditions from many cultures. Along the way, children pick up techniques and stories from beyond their own backgrounds.",
+      "Our lessons teach art skills and traditions from many cultures, using both hands-on art and technology. Children learn where these traditions come from and why they are worth keeping alive.",
   },
   {
-    title: "Open to Every Child",
+    title: "Training Our Educators",
     description:
-      "Many science and art classes aren't set up with special needs in mind. Ours are, so every child can join in.",
+      "Good programs depend on good teachers. We invest in ongoing training for our educators and facilitators so they bring current skills and fresh ideas to every session.",
+  },
+  {
+    title: "Showcasing Creativity",
+    description:
+      "Students deserve to have their projects seen. The Foundation sponsors art shows and other events where kids present their work and get recognition for the effort behind it.",
   },
 ];
 
@@ -39,8 +44,8 @@ export default function Mission() {
   return (
     <div>
       <div className="max-w-2xl">
-        <p className="eyebrow">Our Approach</p>
-        <h2 className="mt-4 text-3xl font-semibold md:text-4xl">What we believe</h2>
+        <p className="eyebrow">Our Mission</p>
+        <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Empowering through STEAM</h2>
         <span className="rule mt-6" />
       </div>
 
