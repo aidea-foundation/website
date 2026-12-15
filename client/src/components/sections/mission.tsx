@@ -26,7 +26,7 @@ const principles = [
   {
     title: "Art From Around the World",
     description:
-      "We teach art skills and traditions from many cultures, so children learn techniques and stories from beyond their own backgrounds.",
+      "We teach art skills and traditions from many cultures. Along the way, children pick up techniques and stories from beyond their own backgrounds.",
   },
   {
     title: "Open to Every Child",
