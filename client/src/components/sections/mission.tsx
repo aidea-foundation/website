@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 // The seven areas of the Foundation's official mission statement,
 // "Empowering Through STEAM" (supplied by Daniel, Dec 2026), reworded in plain
 // language. These describe the mission, not named programs: don't add
@@ -40,23 +42,41 @@ const principles = [
   },
 ];
 
+// The last card stretches across any empty columns left in its row, so an odd
+// number of cards doesn't leave a hole in the grid (2 columns at md, 3 at lg).
+function lastCardSpan(count: number) {
+  return cn(
+    count % 2 === 1 && "md:col-span-2",
+    count % 3 === 1 && "lg:col-span-3",
+    count % 3 === 2 && "lg:col-span-2",
+    count % 3 === 0 && "lg:col-span-1",
+  );
+}
+
+// Rendered on the dark (primary) band in pages/home.tsx, hence the light text.
 export default function Mission() {
   return (
     <div>
       <div className="max-w-2xl">
-        <p className="eyebrow">Our Mission</p>
+        <p className="eyebrow text-brass-light">Our Mission</p>
         <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Empowering through STEAM</h2>
         <span className="rule mt-6" />
       </div>
 
-      <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {principles.map((p, i) => (
-          <li key={p.title} className="border-t border-foreground/15 pt-6">
-            <span className="font-serif text-sm text-brass">
+          <li
+            key={p.title}
+            className={cn(
+              "border border-white/10 bg-white/5 p-7 transition-colors hover:bg-white/10",
+              i === principles.length - 1 && lastCardSpan(principles.length),
+            )}
+          >
+            <span className="font-serif text-sm text-brass-light">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{p.description}</p>
+            <p className="mt-3 leading-relaxed text-primary-foreground/75">{p.description}</p>
           </li>
         ))}
       </ol>

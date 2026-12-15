@@ -47,6 +47,8 @@ export default {
         // Formal palette: warm paper background and a muted brass accent.
         paper: "hsl(40, 30%, 97%)",
         brass: "hsl(36, 45%, 42%)",
+        // Lighter brass for text on the dark primary background.
+        "brass-light": "hsl(38, 55%, 68%)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
