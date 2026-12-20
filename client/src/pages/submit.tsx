@@ -67,7 +67,6 @@ export default function Submit() {
   const [status, setStatus] = useState<Status>("idle");
   const fileInput = useRef<HTMLInputElement>(null);
 
-  useEffect(() => window.scrollTo(0, 0), []);
   usePageMeta({
     title: "Submit Artwork | Aidea Foundation",
     description:
