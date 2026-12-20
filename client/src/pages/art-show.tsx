@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artwork, artworks, showPhotos } from "@/content/student-work";
+import { artworks, showPhotos } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // Small, hand-picked offsets so the wall looks hung by a person.
@@ -27,6 +27,11 @@ const steps = [
 ];
 
 export default function ArtShow() {
+  // The poster collage and the gallery wall only appear once artwork is listed
+  // in content/student-work.ts (it is empty for now).
+  const poster = artworks.slice(0, 3);
+  const hasArt = artworks.length > 0;
+
   usePageMeta({
     title: "Art Show & Submissions | Aidea Foundation",
     description:
@@ -38,7 +43,9 @@ export default function ArtShow() {
     <>
       {/* Exhibition-poster opening: this page's own look, not the shared title band. */}
       <header className="relative overflow-hidden border-b border-brass/25 bg-[hsl(40,33%,94%)]">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
+        <div
+          className={`mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 ${poster.length === 3 ? "md:grid-cols-[1.1fr_1fr]" : ""}`}
+        >
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">
               Exhibition &middot; San Diego
@@ -58,12 +65,14 @@ export default function ArtShow() {
               everyone came to see.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
+              {hasArt && (
               <a
                 href="#wall"
                 className="inline-flex h-12 items-center bg-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
               >
                 Walk the gallery
               </a>
+              )}
               <Link
                 href="/submit"
                 className="inline-flex h-12 items-center border border-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
@@ -74,11 +83,13 @@ export default function ArtShow() {
           </Reveal>
 
           {/* Three pieces pinned at angles, like a show poster. */}
-          <div className="relative mx-auto h-[420px] w-full max-w-md md:h-[480px]">
-            <ArtworkFrame artwork={artwork("rainbow-bear")} tilt={-7} bare className="absolute left-0 top-10 w-[44%]" />
-            <ArtworkFrame artwork={artwork("nefertiti")} tilt={4} bare delay={0.15} className="absolute right-0 top-0 w-[50%]" />
-            <ArtworkFrame artwork={artwork("winter-village")} tilt={-2} bare delay={0.3} className="absolute bottom-4 left-[30%] w-[40%]" />
-          </div>
+          {poster.length === 3 && (
+            <div className="relative mx-auto h-[420px] w-full max-w-md md:h-[480px]">
+              <ArtworkFrame artwork={poster[0]} tilt={-7} bare className="absolute left-0 top-10 w-[44%]" />
+              <ArtworkFrame artwork={poster[1]} tilt={4} bare delay={0.15} className="absolute right-0 top-0 w-[50%]" />
+              <ArtworkFrame artwork={poster[2]} tilt={-2} bare delay={0.3} className="absolute bottom-4 left-[30%] w-[40%]" />
+            </div>
+          )}
         </div>
       </header>
 
@@ -127,6 +138,7 @@ export default function ArtShow() {
       </section>
 
       {/* On the wall: every piece we have, on a pale museum wall. */}
+      {hasArt && (
       <section
         id="wall"
         aria-labelledby="wall-heading"
@@ -139,8 +151,7 @@ export default function ArtShow() {
               From our student art show
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-foreground/70">
-              Giraffes, a balloon-borne house, a charcoal Nefertiti and a rainbow bear. Every
-              piece here was made by a student.
+              Every piece here was made by a student.
             </p>
           </Reveal>
 
@@ -157,6 +168,7 @@ export default function ArtShow() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Submissions. */}
       <section id="submissions" className="scroll-mt-24 py-20 md:py-28">
