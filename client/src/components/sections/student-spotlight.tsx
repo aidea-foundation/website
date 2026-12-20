@@ -2,17 +2,17 @@ import { Link } from "wouter";
 import { ArrowRight, Heart } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artworks } from "@/content/student-work";
+import { artwork } from "@/content/student-work";
 
 // Five pieces hung salon-style on a dark gallery wall. Each entry places one
 // piece on a 12-column grid (desktop) and nudges it up or down so the wall
 // doesn't read as a spreadsheet.
 const hang = [
-  { i: 0, col: "md:col-span-3", offset: "md:mt-0", tilt: -1.2 },
-  { i: 1, col: "md:col-span-3", offset: "md:mt-28", tilt: 0.8 },
-  { i: 3, col: "md:col-span-2", offset: "md:mt-8", tilt: -0.7 },
-  { i: 2, col: "md:col-span-2", offset: "md:mt-36", tilt: 1.1 },
-  { i: 4, col: "md:col-span-2", offset: "md:mt-4", tilt: -0.5 },
+  { id: "giraffes", col: "md:col-span-3", offset: "md:mt-0", tilt: -1.2 },
+  { id: "colourful-tiger", col: "md:col-span-3", offset: "md:mt-28", tilt: 0.8 },
+  { id: "rainbow-dog", col: "md:col-span-2", offset: "md:mt-8", tilt: -0.7 },
+  { id: "balloon-house", col: "md:col-span-2", offset: "md:mt-36", tilt: 1.1 },
+  { id: "portrait-in-oils", col: "md:col-span-2", offset: "md:mt-4", tilt: -0.5 },
 ];
 
 export default function StudentSpotlight() {
@@ -54,8 +54,8 @@ export default function StudentSpotlight() {
         <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-12 md:gap-x-10">
           {hang.map((h, n) => (
             <ArtworkFrame
-              key={artworks[h.i].image}
-              artwork={artworks[h.i]}
+              key={h.id}
+              artwork={artwork(h.id)}
               tilt={h.tilt}
               dark
               delay={n * 0.12}

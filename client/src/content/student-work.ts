@@ -1,74 +1,55 @@
 // Student artwork shown in the Student Spotlight (home page) and on the
-// Student Work page.
+// Art Show page.
 //
-// Every piece here hung at an art show the Foundation sponsored. The images
-// were cropped from two phone photos of the gallery walls that the Foundation
-// supplied (Dec 2026), so they are small: a straight-on photo of each piece,
-// 1200px or larger, would make them much sharper.
+// Photos supplied by the Foundation (Daniel, Dec 2026), each straightened and
+// cropped to just the artwork. To add a piece: put a straight-on JPG (around
+// 1600px on its longest side) in client/public/images/student-work/ and add an
+// entry below. Order here is the order on the Art Show page.
 //
-// Rules, because this is a real charity's website and these are real children:
-// - Only add `artist`, `age` or `quote` with the family's permission, and only
-//   with what they actually said. Never make them up. First names only.
-// - `title` is how the piece is described when we don't know its real title.
-//   Replace it with the student's own title if the Foundation has it.
+// Every placard reads "Student artwork". The Foundation asked for no names,
+// ages or titles, so don't add them.
 
 export interface Artwork {
+  /** Short id, also the image's file name. */
+  id: string;
   /** Path under client/public. */
   image: string;
-  /** Short title shown on the placard, e.g. the student's own title. */
-  title: string;
   /** Describes the image for screen readers. */
   alt: string;
-  /** Student's first name, only with the family's permission. */
-  artist?: string;
-  /** Student's age, only with the family's permission. */
-  age?: number;
-  /** Something the student said about the piece, only with permission. */
-  quote?: string;
 }
 
+const piece = (id: string, alt: string): Artwork => ({
+  id,
+  image: `/images/student-work/${id}.jpg`,
+  alt,
+});
+
 export const artworks: Artwork[] = [
-  {
-    image: "/images/student-work/food.jpg",
-    title: "Breakfast still life",
-    alt: "A brightly coloured painting of a breakfast table with bread, a fried egg, an avocado and a teapot",
-  },
-  {
-    image: "/images/student-work/tiger.jpg",
-    title: "Leopard",
-    alt: "A detailed painting of a leopard's face on a black background",
-  },
-  {
-    image: "/images/student-work/city.jpg",
-    title: "City of domes",
-    alt: "A painting of tall pastel buildings and a blue dome against a sunset sky",
-  },
-  {
-    image: "/images/student-work/cat.jpg",
-    title: "Rainbow cat",
-    alt: "A cat painted in bold strokes of red, yellow, blue and green",
-  },
-  {
-    image: "/images/student-work/husky.jpg",
-    title: "Husky in teal",
-    alt: "A portrait of a husky painted in shades of teal",
-  },
-  {
-    image: "/images/student-work/limes.jpg",
-    title: "Limes on red",
-    alt: "A still life of two limes and a cut lime slice on a deep red cloth",
-  },
-  {
-    image: "/images/student-work/pink-dog.jpg",
-    title: "Dog on pink",
-    alt: "A dark portrait of a dog on a bright pink background",
-  },
-  {
-    image: "/images/student-work/yellow-dog.jpg",
-    title: "Dog on yellow",
-    alt: "A drawing of a long-eared dog in dark lines on a yellow background",
-  },
+  piece("giraffes", "Two giraffes in bold patches of colour against an orange sky and green hills"),
+  piece("colourful-tiger", "A tiger's face painted in bright striped strokes on a red canvas"),
+  piece("balloon-house", "A green house carried into a pink sky by a bunch of raised, glossy balloons"),
+  piece("rainbow-dog", "A dachshund outlined in neon colours against a red background"),
+  piece("portrait-in-oils", "An oil portrait of a young person with short hair and round glasses"),
+  piece("winter-village", "A snowy village street with decorated houses, a church spire and a snowman"),
+  piece("rainbow-bear", "A bear's face made of rainbow colours over diagonal coloured stripes"),
+  piece("nefertiti", "A charcoal drawing of the bust of Nefertiti"),
+  piece("desert-saguaro", "A painting of saguaro cacti in front of pink desert mountains"),
+  piece("patterned-collage", "A collage of patterned papers around a portrait of a woman in a golden gown"),
+  piece("charcoal-tiger", "A charcoal drawing of a tiger's face"),
+  piece("city-of-domes", "A colourful painting of tall buildings and blue domes against a pastel sky"),
+  piece("two-figures", "A loose oil painting of two young women reading together"),
+  piece("coloured-pencil-portrait", "A coloured-pencil drawing of a girl with purple hair and a headband"),
+  piece("red-jacket-portrait", "A coloured-pencil portrait of a smiling singer in a red jacket"),
+  piece("elf-portrait", "A digital-style illustration of an elf holding a glowing red gem"),
+  piece("charcoal-portrait", "A charcoal portrait of a girl in glasses, hand raised to her chin"),
 ];
+
+/** Look a piece up by id, for pages that hand-pick a few. */
+export const artwork = (id: string): Artwork => {
+  const a = artworks.find((x) => x.id === id);
+  if (!a) throw new Error(`No artwork with id "${id}"`);
+  return a;
+};
 
 /** Photos of the gallery walls at the show the pieces came from. */
 export const showPhotos = {

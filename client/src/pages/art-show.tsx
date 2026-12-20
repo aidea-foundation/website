@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artworks, showPhotos } from "@/content/student-work";
+import { artwork, artworks, showPhotos } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // Small, hand-picked offsets so the wall looks hung by a person.
@@ -75,9 +75,9 @@ export default function ArtShow() {
 
           {/* Three pieces pinned at angles, like a show poster. */}
           <div className="relative mx-auto h-[420px] w-full max-w-md md:h-[480px]">
-            <ArtworkFrame artwork={artworks[2]} tilt={-7} bare className="absolute left-0 top-10 w-[44%]" />
-            <ArtworkFrame artwork={artworks[1]} tilt={4} bare delay={0.15} className="absolute right-0 top-0 w-[50%]" />
-            <ArtworkFrame artwork={artworks[3]} tilt={-2} bare delay={0.3} className="absolute bottom-4 left-[30%] w-[40%]" />
+            <ArtworkFrame artwork={artwork("rainbow-bear")} tilt={-7} bare className="absolute left-0 top-10 w-[44%]" />
+            <ArtworkFrame artwork={artwork("nefertiti")} tilt={4} bare delay={0.15} className="absolute right-0 top-0 w-[50%]" />
+            <ArtworkFrame artwork={artwork("winter-village")} tilt={-2} bare delay={0.3} className="absolute bottom-4 left-[30%] w-[40%]" />
           </div>
         </div>
       </header>
@@ -139,19 +139,19 @@ export default function ArtShow() {
               From our student art show
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-foreground/70">
-              Leopards, limes, a city of domes and a rainbow cat. Every piece here was made by a
-              student.
+              Giraffes, a balloon-borne house, a charcoal Nefertiti and a rainbow bear. Every
+              piece here was made by a student.
             </p>
           </Reveal>
 
           <div className="mt-20 grid grid-cols-2 items-start gap-x-6 gap-y-16 sm:grid-cols-3 md:gap-x-12 lg:grid-cols-4">
             {artworks.map((a, i) => (
               <ArtworkFrame
-                key={a.image}
+                key={a.id}
                 artwork={a}
                 tilt={tilts[i % tilts.length]}
                 delay={(i % 4) * 0.1}
-                className={`mx-auto w-full max-w-[200px] ${i % 2 === 1 ? "lg:mt-12" : ""}`}
+                className={`mx-auto w-full max-w-[250px] ${i % 2 === 1 ? "lg:mt-12" : ""}`}
               />
             ))}
           </div>
