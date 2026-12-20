@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import Home from "@/pages/home";
+import About from "@/pages/about";
 import OurWork from "@/pages/our-work";
 import ArtShow from "@/pages/art-show";
 import Contact from "@/pages/contact";
@@ -33,6 +34,7 @@ function App() {
         <main className="flex-grow">
           <Switch>
             <Route path="/" component={Home} />
+            <Route path="/about" component={About} />
             <Route path="/our-work" component={OurWork} />
             <Route path="/art-show" component={ArtShow} />
             <Route path="/contact" component={Contact} />
