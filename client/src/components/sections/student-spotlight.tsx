@@ -32,13 +32,13 @@ export default function StudentSpotlight() {
       />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-4xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass-light">
             Student Spotlight
           </p>
           <h2
             id="spotlight-heading"
-            className="mt-6 text-4xl font-semibold leading-[1.1] md:text-6xl"
+            className="mt-6 text-4xl font-semibold leading-[1.1] md:text-[3.5rem]"
           >
             Every child has something
             <br className="hidden md:block" />{" "}
