@@ -2,20 +2,22 @@ import { Link } from "wouter";
 import { ArrowRight, Heart } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artwork } from "@/content/student-work";
+import { artworks } from "@/content/student-work";
 
-// Five pieces hung salon-style on a dark gallery wall. Each entry places one
-// piece on a 12-column grid (desktop) and nudges it up or down so the wall
-// doesn't read as a spreadsheet.
-const hang = [
-  { id: "giraffes", col: "md:col-span-3", offset: "md:mt-0", tilt: -1.2 },
-  { id: "colourful-tiger", col: "md:col-span-3", offset: "md:mt-28", tilt: 0.8 },
-  { id: "rainbow-dog", col: "md:col-span-2", offset: "md:mt-8", tilt: -0.7 },
-  { id: "balloon-house", col: "md:col-span-2", offset: "md:mt-36", tilt: 1.1 },
-  { id: "rainbow-bear", col: "md:col-span-2", offset: "md:mt-4", tilt: -0.5 },
+// Up to five pieces hung salon-style on a dark gallery wall: the first five in
+// content/student-work.ts. Each slot places one piece on a 12-column grid
+// (desktop) and nudges it up or down so the wall doesn't read as a spreadsheet.
+// With no artwork listed, the wall is left out and the section is words only.
+const slots = [
+  { col: "md:col-span-3", offset: "md:mt-0", tilt: -1.2 },
+  { col: "md:col-span-3", offset: "md:mt-28", tilt: 0.8 },
+  { col: "md:col-span-2", offset: "md:mt-8", tilt: -0.7 },
+  { col: "md:col-span-2", offset: "md:mt-36", tilt: 1.1 },
+  { col: "md:col-span-2", offset: "md:mt-4", tilt: -0.5 },
 ];
 
 export default function StudentSpotlight() {
+  const hang = artworks.slice(0, slots.length);
   return (
     <section
       aria-labelledby="spotlight-heading"
@@ -45,27 +47,29 @@ export default function StudentSpotlight() {
             <em className="font-normal text-brass-light">worth hanging on the wall.</em>
           </h2>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/75">
-            These pieces were made by students and shown at an art show sponsored by Aidea
-            Foundation. For a child who is used to being described by what they find hard, a
+            Aidea Foundation sponsors art shows where students' work goes up for the public to
+            see. For a child who is used to being described by what they find hard, a
             gallery wall says something different: <em className="text-white">look what I made.</em>
           </p>
         </Reveal>
 
-        <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-12 md:gap-x-10">
-          {hang.map((h, n) => (
-            <ArtworkFrame
-              key={h.id}
-              artwork={artwork(h.id)}
-              tilt={h.tilt}
-              dark
-              delay={n * 0.12}
-              className={`${h.col} ${h.offset} ${n === 0 ? "col-span-2 mx-auto w-3/4 md:w-full" : ""}`}
-            />
-          ))}
-        </div>
+        {hang.length > 0 && (
+          <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-12 md:gap-x-10">
+            {hang.map((a, n) => (
+              <ArtworkFrame
+                key={a.id}
+                artwork={a}
+                tilt={slots[n].tilt}
+                dark
+                delay={n * 0.12}
+                className={`${slots[n].col} ${slots[n].offset} ${n === 0 ? "col-span-2 mx-auto w-3/4 md:w-full" : ""}`}
+              />
+            ))}
+          </div>
+        )}
 
         {/* The ask: turn admiration into a gift while the work is on screen. */}
-        <Reveal className="mt-24 grid items-center gap-10 border-t border-white/15 pt-14 md:grid-cols-[3fr_2fr] md:gap-16">
+        <Reveal className="mt-16 grid items-center gap-10 border-t border-white/15 pt-14 md:grid-cols-[3fr_2fr] md:gap-16">
           <div>
             <p className="font-serif text-2xl leading-snug text-white md:text-3xl">
               When a child's work goes up on a wall, their family sees it, their teachers see it,
@@ -89,7 +93,7 @@ export default function StudentSpotlight() {
                 href="/art-show"
                 className="group inline-flex items-center gap-2 text-white/80 hover:text-white"
               >
-                See the whole show
+                About our art shows
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
               <Link
