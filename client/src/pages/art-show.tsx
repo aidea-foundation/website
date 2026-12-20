@@ -1,9 +1,7 @@
 import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
-import PageHeader from "@/components/layout/page-header";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import DonateBand from "@/components/sections/donate-band";
 import { artworks, showPhotos } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
@@ -38,11 +36,51 @@ export default function ArtShow() {
 
   return (
     <>
-      <PageHeader eyebrow="Art Show & Submissions" title="Where students become the artists in the room">
-        The Foundation sponsors art shows where children present their work to the public.
-        Families, teachers and neighbours come to look, and the kids get to be the artists
-        everyone came to see.
-      </PageHeader>
+      {/* Exhibition-poster opening: this page's own look, not the shared title band. */}
+      <header className="relative overflow-hidden border-b border-brass/25 bg-[hsl(40,33%,94%)]">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">
+              Exhibition &middot; San Diego
+            </p>
+            <h1 className="mt-6 font-serif text-5xl font-semibold leading-[0.95] text-primary md:text-7xl">
+              Student
+              <br />
+              <em className="font-normal text-brass">Art Show</em>
+            </h1>
+            <div className="mt-8 flex items-center gap-4 text-sm uppercase tracking-[0.18em] text-foreground/60">
+              <span className="h-px w-10 bg-brass" />
+              Presented by Aidea Foundation
+            </div>
+            <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
+              The Foundation sponsors art shows where children present their work to the public.
+              Families, teachers and neighbours come to look, and the kids get to be the artists
+              everyone came to see.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a
+                href="#wall"
+                className="inline-flex h-12 items-center bg-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
+              >
+                Walk the gallery
+              </a>
+              <Link
+                href="/submit"
+                className="inline-flex h-12 items-center border border-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                Submit artwork
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Three pieces pinned at angles, like a show poster. */}
+          <div className="relative mx-auto h-[420px] w-full max-w-md md:h-[480px]">
+            <ArtworkFrame artwork={artworks[2]} tilt={-7} bare className="absolute left-0 top-10 w-[44%]" />
+            <ArtworkFrame artwork={artworks[1]} tilt={4} bare delay={0.15} className="absolute right-0 top-0 w-[50%]" />
+            <ArtworkFrame artwork={artworks[3]} tilt={-2} bare delay={0.3} className="absolute bottom-4 left-[30%] w-[40%]" />
+          </div>
+        </div>
+      </header>
 
       {/* The show itself: two real photos from the gallery, beside the story. */}
       <section className="py-20 md:py-28">
@@ -88,28 +126,19 @@ export default function ArtShow() {
         </div>
       </section>
 
-      {/* On the wall: every piece we have, on the dark gallery wall. */}
+      {/* On the wall: every piece we have, on a pale museum wall. */}
       <section
+        id="wall"
         aria-labelledby="wall-heading"
-        className="relative overflow-hidden bg-[hsl(218,45%,11%)] py-24 text-white md:py-32"
+        className="relative scroll-mt-20 overflow-hidden border-y border-foreground/10 bg-[hsl(36,20%,90%)] py-24 md:py-32"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 100% at 50% 0%, hsla(38, 70%, 60%, 0.12), transparent 70%)",
-          }}
-        />
         <div className="relative mx-auto max-w-6xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass-light">
-              On the wall
-            </p>
-            <h2 id="wall-heading" className="mt-5 text-4xl font-semibold md:text-5xl">
+            <p className="eyebrow">On the wall</p>
+            <h2 id="wall-heading" className="mt-5 text-4xl font-semibold text-primary md:text-5xl">
               From our student art show
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-white/70">
+            <p className="mt-6 text-lg leading-relaxed text-foreground/70">
               Leopards, limes, a city of domes and a rainbow cat. Every piece here was made by a
               student.
             </p>
@@ -120,7 +149,6 @@ export default function ArtShow() {
               <ArtworkFrame
                 key={a.image}
                 artwork={a}
-                dark
                 tilt={tilts[i % tilts.length]}
                 delay={(i % 4) * 0.1}
                 className={`mx-auto w-full max-w-[200px] ${i % 2 === 1 ? "lg:mt-12" : ""}`}
@@ -158,7 +186,7 @@ export default function ArtShow() {
             ))}
           </div>
 
-          <Reveal className="mt-12">
+          <Reveal className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/submit"
               className="group inline-flex h-14 items-center gap-3 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
@@ -166,13 +194,16 @@ export default function ArtShow() {
               Submit artwork
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
+            <p className="text-muted-foreground">
+              Want to help fund the next show?{" "}
+              <Link href="/donate" className="font-semibold text-brass underline-offset-4 hover:underline">
+                Make a gift
+              </Link>
+            </p>
           </Reveal>
         </div>
       </section>
 
-      <DonateBand title="Help fund the next show">
-        Every show puts more children's work in front of the people who need to see it.
-      </DonateBand>
     </>
   );
 }

@@ -14,6 +14,7 @@ export default function ArtworkFrame({
   className,
   delay = 0,
   sizes,
+  bare = false,
 }: {
   artwork: Artwork;
   /** Degrees off level, e.g. -1.2. */
@@ -23,6 +24,8 @@ export default function ArtworkFrame({
   className?: string;
   delay?: number;
   sizes?: string;
+  /** Leave out the placard and quote, e.g. when frames overlap in a collage. */
+  bare?: boolean;
 }) {
   const credit = [artwork.artist, artwork.age ? `age ${artwork.age}` : null]
     .filter(Boolean)
@@ -70,6 +73,7 @@ export default function ArtworkFrame({
         </div>
       </div>
 
+      {!bare && (
       <figcaption
         className={cn(
           "mt-5 px-3 py-2 text-center shadow-sm",
@@ -81,8 +85,9 @@ export default function ArtworkFrame({
           {credit || "Student artist"}
         </span>
       </figcaption>
+      )}
 
-      {artwork.quote && (
+      {!bare && artwork.quote && (
         <blockquote
           className={cn(
             "mt-4 max-w-[16rem] text-center font-serif text-sm italic leading-snug",

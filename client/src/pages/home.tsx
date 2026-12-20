@@ -4,9 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
 import StudentSpotlight from "@/components/sections/student-spotlight";
-import MissionPillars from "@/components/sections/mission-pillars";
 import RecentPhotos from "@/components/sections/recent-photos";
-import DonateBand from "@/components/sections/donate-band";
 import { figures } from "@/content/site";
 
 // The home page used to hold every section, linked as /#about and so on.
@@ -35,6 +33,13 @@ const explore = [
     eyebrow: "Art Show & Submissions",
     title: "See the show",
     text: "Walk the gallery wall, and find out how to share your own child's artwork.",
+  },
+  {
+    href: "/donate",
+    eyebrow: "Donate",
+    title: "Give today",
+    text: "A tax-deductible gift puts STEAM, and a stage, within reach of more children.",
+    featured: true,
   },
 ];
 
@@ -67,9 +72,23 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <MissionPillars />
+      {/* One line of the mission; the full statement lives on Our Work. */}
+      <section className="bg-primary text-primary-foreground">
+        <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+          <p className="max-w-3xl font-serif text-2xl leading-snug md:text-4xl">
+            Our mission is <em className="text-brass-light">Empowering Through STEAM</em>: hands-on
+            learning that reaches every child, especially the ones most often left out.
+          </p>
+          <Link
+            href="/our-work"
+            className="group inline-flex shrink-0 items-center gap-2 border-b border-brass-light pb-1 text-sm font-semibold uppercase tracking-[0.12em] text-brass-light hover:text-white"
+          >
+            Read our mission
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          </Link>
+        </Reveal>
+      </section>
 
-      <div className="border-t border-foreground/10" />
       <RecentPhotos />
 
       <section className="border-t border-foreground/10 py-20 md:py-28">
@@ -79,18 +98,26 @@ export default function Home() {
             <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Get to know the Foundation</h2>
             <span className="rule mt-6" />
           </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {explore.map((e, i) => (
               <Reveal key={e.href} delay={i * 0.1}>
                 <Link
                   href={e.href}
-                  className="group flex h-full flex-col border border-foreground/10 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-brass hover:shadow-lg"
+                  className={`group flex h-full flex-col border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+                    e.featured
+                      ? "border-brass bg-brass text-white"
+                      : "border-foreground/10 bg-white hover:border-brass"
+                  }`}
                 >
-                  <p className="eyebrow">{e.eyebrow}</p>
+                  <p className={e.featured ? "text-xs font-semibold uppercase tracking-[0.2em] text-white/80" : "eyebrow"}>
+                    {e.eyebrow}
+                  </p>
                   <h3 className="mt-3 text-2xl font-semibold">{e.title}</h3>
-                  <p className="mt-3 flex-grow leading-relaxed text-muted-foreground">{e.text}</p>
+                  <p className={`mt-3 flex-grow leading-relaxed ${e.featured ? "text-white/85" : "text-muted-foreground"}`}>
+                    {e.text}
+                  </p>
                   <ArrowRight
-                    className="mt-6 h-5 w-5 text-brass transition-transform group-hover:translate-x-1"
+                    className={`mt-6 h-5 w-5 transition-transform group-hover:translate-x-1 ${e.featured ? "text-white" : "text-brass"}`}
                     aria-hidden
                   />
                 </Link>
@@ -99,8 +126,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <DonateBand />
     </div>
   );
 }
