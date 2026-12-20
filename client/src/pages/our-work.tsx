@@ -47,28 +47,36 @@ const programs = [
 // How the Foundation works, drawn from its official mission statement
 // ("Empowering Through STEAM", Daniel, Dec 2026). These describe the approach,
 // not named programs: don't add activities the Foundation doesn't carry out.
+// `area` is the heading from the official statement; the seventh area,
+// Showcasing Creativity, is the art show band further down.
 const approach = [
   {
+    area: "Education Outreach",
     title: "Learning starts with the hands",
     text: "Children meet science, technology, engineering, art and math by building, drawing and testing their own ideas. Activities are easy to join, so nobody has to watch from the side before they get to try.",
   },
   {
+    area: "Inclusive Learning for Special Needs",
     title: "The lesson bends, not the child",
     text: "We plan around kids with autism and ADHD and kids affected by domestic violence. The pace, the room and the kind of help all change to suit the child in front of us.",
   },
   {
+    area: "Support for Underrepresented Groups",
     title: "A seat for kids who rarely get one",
     text: "Many children never get a real chance at science, technology or the arts. We make room for kids from underrepresented and marginalised groups to explore those fields and do well in them.",
   },
   {
+    area: "Therapeutic STEAM Activities",
     title: "Creating as a way to heal",
     text: "Making something can calm a child and give them words for feelings they can't easily say. We use STEAM activities to support emotional growth as well as skills.",
   },
   {
+    area: "Cultural Preservation Through STEAM",
     title: "Art from around the world",
     text: "Lessons teach art skills and traditions from many cultures, with paint and paper as well as technology, so children learn where those traditions come from and why they matter.",
   },
   {
+    area: "Professional Development in STEAM",
     title: "Teachers who keep learning",
     text: "A program is only as good as the person leading it. We invest in ongoing training for our educators and facilitators, so every session gets current skills and fresh ideas.",
   },
@@ -136,12 +144,12 @@ export default function OurWork() {
             <Reveal>
               <p className="eyebrow">How we work</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
-                Six ideas behind <em className="font-normal text-brass">every session</em>
+                Our mission, <em className="font-normal text-brass">in practice</em>
               </h2>
               <span className="rule mt-6" />
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                The subject might be a circuit, a sculpture or a painting. The thinking behind it
-                stays the same.
+                Our mission statement, Empowering Through STEAM, has seven parts. Here is what each
+                one looks like when it reaches a child.
               </p>
             </Reveal>
           </div>
@@ -157,6 +165,7 @@ export default function OurWork() {
                   <span className="font-serif text-5xl font-semibold text-brass/35 md:text-6xl">
                     {String(i + 1).padStart(2, "0")}
                   </span>
+                  <p className="eyebrow mt-2">{a.area}</p>
                   <h3 className="mt-2 text-2xl font-semibold md:text-3xl">{a.title}</h3>
                   <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/75">{a.text}</p>
                 </Reveal>
@@ -171,7 +180,7 @@ export default function OurWork() {
       <section className="overflow-hidden py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
           <Reveal>
-            <p className="eyebrow">And then we hang it on the wall</p>
+            <p className="eyebrow">Showcasing Creativity</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
               What students make deserves an audience
             </h2>
