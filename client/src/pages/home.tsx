@@ -3,8 +3,6 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
-import StudentSpotlight from "@/components/sections/student-spotlight";
-import RecentPhotos from "@/components/sections/recent-photos";
 import { figures } from "@/content/site";
 
 // The home page used to hold every section, linked as /#about and so on.
@@ -31,8 +29,8 @@ const explore = [
   {
     href: "/art-show",
     eyebrow: "Art Show & Submissions",
-    title: "See the show",
-    text: "Walk the gallery wall, and find out how to share your own child's artwork.",
+    title: "Art shows",
+    text: "Read about the art shows we sponsor, and find out how to share your own child's artwork.",
   },
   {
     href: "/donate",
@@ -55,9 +53,7 @@ export default function Home() {
     <div className="w-full">
       <Hero />
 
-      <StudentSpotlight />
-
-      {/* The figures, as a quiet band after the spotlight. Supplied by the
+      {/* The figures, as a quiet band after the hero. Supplied by the
           Foundation (Daniel, Dec 2026); see content/site.tsx. */}
       <section aria-label="Our reach" className="border-b border-brass/20 bg-paper">
         <Reveal className="mx-auto grid max-w-6xl divide-y divide-brass/20 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -89,7 +85,6 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <RecentPhotos />
 
       <section className="border-t border-foreground/10 py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">

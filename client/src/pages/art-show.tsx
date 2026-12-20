@@ -1,12 +1,7 @@
 import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
-import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artwork, artworks, showPhotos } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
-
-// Small, hand-picked offsets so the wall looks hung by a person.
-const tilts = [-1, 0.7, -0.5, 1.1, -0.8, 0.5, 1, -0.6];
 
 const steps = [
   {
@@ -30,7 +25,7 @@ export default function ArtShow() {
   usePageMeta({
     title: "Art Show & Submissions | Aidea Foundation",
     description:
-      "Student artwork from art shows sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity, and how families can submit their child's art.",
+      "Art shows sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity, and how families can submit their child's art.",
     path: "/art-show",
   });
 
@@ -38,7 +33,7 @@ export default function ArtShow() {
     <>
       {/* Exhibition-poster opening: this page's own look, not the shared title band. */}
       <header className="relative overflow-hidden border-b border-brass/25 bg-sprout">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">
               Exhibition &middot; San Diego
@@ -58,54 +53,21 @@ export default function ArtShow() {
               everyone came to see.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="#wall"
-                className="inline-flex h-12 items-center bg-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-sun hover:text-primary"
-              >
-                Walk the gallery
-              </a>
               <Link
                 href="/submit"
-                className="inline-flex h-12 items-center border border-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex h-12 items-center bg-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-sun hover:text-primary"
               >
                 Submit artwork
               </Link>
             </div>
           </Reveal>
-
-          {/* Three pieces pinned at angles, like a show poster. */}
-          <div className="relative mx-auto h-[420px] w-full max-w-md md:h-[480px]">
-            <ArtworkFrame artwork={artwork("rainbow-bear")} tilt={-7} bare className="absolute left-0 top-10 w-[44%]" />
-            <ArtworkFrame artwork={artwork("nefertiti")} tilt={4} bare delay={0.15} className="absolute right-0 top-0 w-[50%]" />
-            <ArtworkFrame artwork={artwork("winter-village")} tilt={-2} bare delay={0.3} className="absolute bottom-4 left-[30%] w-[40%]" />
-          </div>
         </div>
       </header>
 
-      {/* The show itself: two real photos from the gallery, beside the story. */}
+      {/* The show itself. */}
       <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-2 md:gap-20">
-          <Reveal className="relative mx-auto w-full max-w-md md:max-w-none">
-            <div className="relative grid grid-cols-5 gap-4">
-              <img
-                src={showPhotos.visitor.image}
-                alt={showPhotos.visitor.alt}
-                className="col-span-3 aspect-[3/4] w-full object-cover shadow-xl"
-              />
-              <img
-                src={showPhotos.wall.image}
-                alt={showPhotos.wall.alt}
-                loading="lazy"
-                className="col-span-2 mt-16 aspect-[3/4] w-full object-cover shadow-xl"
-              />
-              <div
-                aria-hidden
-                className="absolute -bottom-5 -left-5 -z-10 h-2/3 w-2/3 border border-brass/50"
-              />
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal>
             <p className="eyebrow">The show</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
               A label says what a child can't do. <em className="font-normal text-brass">A frame says what they can.</em>
@@ -123,38 +85,6 @@ export default function ArtShow() {
               </p>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* On the wall: every piece we have, on a pale museum wall. */}
-      <section
-        id="wall"
-        aria-labelledby="wall-heading"
-        className="relative scroll-mt-20 overflow-hidden border-y border-foreground/10 bg-sun/60 py-24 md:py-32"
-      >
-        <div className="relative mx-auto max-w-6xl px-6">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow">On the wall</p>
-            <h2 id="wall-heading" className="mt-5 text-4xl font-semibold text-primary md:text-5xl">
-              From our student art show
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-foreground/70">
-              Giraffes, a balloon-borne house, a charcoal Nefertiti and a rainbow bear. Every
-              piece here was made by a student.
-            </p>
-          </Reveal>
-
-          <div className="mt-20 grid grid-cols-2 items-start gap-x-6 gap-y-16 sm:grid-cols-3 md:gap-x-12 lg:grid-cols-4">
-            {artworks.map((a, i) => (
-              <ArtworkFrame
-                key={a.id}
-                artwork={a}
-                tilt={tilts[i % tilts.length]}
-                delay={(i % 4) * 0.1}
-                className={`mx-auto w-full max-w-[250px] ${i % 2 === 1 ? "lg:mt-12" : ""}`}
-              />
-            ))}
-          </div>
         </div>
       </section>
 

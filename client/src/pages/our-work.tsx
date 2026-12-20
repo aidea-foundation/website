@@ -40,12 +40,6 @@ const chapters: Chapter[] = [
       "Activities are easy to join, so nobody has to watch from the side before they get to try.",
     ],
     tone: "light",
-    // A real student piece from a Foundation art show (Dec 2026), in place of
-    // the stock robotics photo. Swap for a photo of a real STEAM class when there is one.
-    image: {
-      src: "/images/student-work/patterned-collage.jpg",
-      alt: "Student artwork: a collage of patterned papers around a portrait of a woman in a golden gown",
-    },
   },
   {
     id: "inclusive",
@@ -118,11 +112,6 @@ const chapters: Chapter[] = [
       "We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
     ],
     tone: "light",
-    // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
-    image: {
-      src: "/images/art-show.jpg",
-      alt: "A visitor looking at student artwork hung on a gallery wall at an art show",
-    },
   },
 ];
 

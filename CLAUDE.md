@@ -11,14 +11,16 @@ kind that matter on a real charity's website.
 ## What this actually is
 
 **A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
-`/` (home: hero, Student Spotlight, figures), `/about`, `/our-work`, `/art-show`,
+`/` (home: hero, figures), `/about`, `/our-work`, `/art-show`,
 `/submit`, `/contact` and `/donate`, one file each in `client/src/pages/`. **A new route
 needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
 `/#programs` and `/#contact` links are forwarded by `pages/home.tsx`.
 
-Student artwork lives in `client/src/content/student-work.ts`. Every placard reads
-"Student artwork": the Foundation asked for no names, ages or titles.
+No student artwork is shown on this branch: the Foundation asked (Dec 2026) for the
+artwork photos to come down over copyright concerns. Don't add artwork photos back
+without the Foundation's say-so. If they return, credit is just "Student artwork":
+no names, ages or titles.
 
 There is no backend. The Express server, Drizzle ORM, Postgres schema and Passport login
 code that came with the Replit template were never wired up and have been deleted. You do
@@ -47,7 +49,7 @@ deploy would fail too, so fix it before merging rather than after.
 |---|---|
 | `client/src/pages/` | one file per page |
 | `client/src/content/` | student artwork list; figures and contact details shared by several pages |
-| `client/src/components/sections/` | `hero`, `student-spotlight`, `artwork-frame`, `program-card`, `donate-band`, `contact-form` |
+| `client/src/components/sections/` | `hero`, `program-card`, `donate-band`, `contact-form` |
 | `client/src/components/layout/` | `navbar`, `footer` |
 | `client/src/components/ui/` | shadcn/ui primitives — generated, don't hand-edit |
 | `client/index.html` | page shell |
