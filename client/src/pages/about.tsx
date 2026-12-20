@@ -35,10 +35,33 @@ const factSheet = [
   { label: "Telephone", value: "858-833-2993" },
 ];
 
-const verifySteps = [
-  { title: "Open the IRS search", text: "Go to the IRS Tax Exempt Organization Search." },
-  { title: "Enter our EIN", text: `Search by EIN: ${EIN}.` },
-  { title: "See the listing", text: "The record shows our name, city and tax-exempt status." },
+// Modelled on the "Financials" sections of large charities' About pages
+// (charity: water, St. Jude), which list the public documents behind their
+// status. Only list documents the Foundation actually has: the determination
+// letter and the annual IRS returns, which a 501(c)(3) must provide on request.
+const REQUEST = (doc: string) =>
+  `mailto:connect@aideafoundation.org?subject=${encodeURIComponent(`Request: ${doc}`)}`;
+
+const documents = [
+  {
+    title: "IRS determination letter",
+    text: "The letter in which the IRS recognizes Aidea Foundation as a 501(c)(3) organization.",
+    action: "Request a copy",
+    href: REQUEST("IRS determination letter"),
+  },
+  {
+    title: "Annual IRS returns (Form 990 series)",
+    text: "The information return the Foundation files with the IRS each year.",
+    action: "Request a copy",
+    href: REQUEST("Annual IRS returns"),
+  },
+  {
+    title: "IRS public listing",
+    text: `Our entry in the IRS Tax Exempt Organization Search, under EIN ${EIN}.`,
+    action: "View on IRS.gov",
+    href: IRS_SEARCH,
+    external: true,
+  },
 ];
 
 const commitments = [
@@ -51,11 +74,6 @@ const commitments = [
     icon: BadgeCheck,
     title: "Tax-deductible giving",
     text: "Gifts to the Foundation are tax-deductible to the extent allowed by law.",
-  },
-  {
-    icon: FileText,
-    title: "Open records",
-    text: "Our IRS determination letter and annual returns are available to anyone who asks, as federal law requires.",
   },
   {
     icon: MapPin,
@@ -200,8 +218,8 @@ export default function About() {
             </h2>
             <span className="rule mt-6" />
             <p className="mt-8 text-lg leading-relaxed text-foreground/80">
-              Giving to a charity is an act of trust. These are the facts behind ours, and you
-              don't have to take our word for any of them.
+              Giving to a charity is an act of trust. These are the facts behind ours, and our
+              records are open to anyone who asks.
             </p>
           </Reveal>
 
@@ -238,38 +256,39 @@ export default function About() {
               </div>
             </Reveal>
 
-            <Reveal
-              delay={0.15}
-              className="flex flex-col bg-primary p-8 text-primary-foreground md:p-10"
-            >
-              <h3 className="text-2xl font-semibold">Check us yourself</h3>
-              <ol className="mt-8 space-y-7">
-                {verifySteps.map((step, i) => (
-                  <li key={step.title} className="flex gap-5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brass-light font-serif text-brass-light">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-semibold">{step.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-primary-foreground/70">
-                        {step.text}
-                      </p>
-                    </div>
+            <Reveal delay={0.15} className="bg-primary p-8 text-primary-foreground md:p-10">
+              <div className="flex items-baseline justify-between border-b-2 border-brass-light pb-4">
+                <h3 className="font-serif text-2xl font-semibold">Financial transparency</h3>
+                <FileText className="h-5 w-5 text-brass-light" aria-hidden />
+              </div>
+              <p className="mt-5 text-sm leading-relaxed text-primary-foreground/70">
+                The documents behind our status, open to donors, families and the public.
+              </p>
+              <ul className="mt-4">
+                {documents.map((d) => (
+                  <li key={d.title} className="border-b border-white/10 py-5 last:border-b-0">
+                    <p className="font-semibold">{d.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-primary-foreground/65">
+                      {d.text}
+                    </p>
+                    <a
+                      href={d.href}
+                      {...(d.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-brass-light hover:text-white"
+                    >
+                      {d.action}
+                      {d.external ? (
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                      ) : (
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden
+                        />
+                      )}
+                    </a>
                   </li>
                 ))}
-              </ol>
-              <a
-                href={IRS_SEARCH}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-10 inline-flex h-12 items-center justify-center gap-2 bg-brass px-6 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-white hover:text-primary md:mt-auto"
-              >
-                Verify us with the IRS
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </a>
+              </ul>
             </Reveal>
           </div>
         </div>
@@ -281,7 +300,7 @@ export default function About() {
           <Reveal>
             <p className="eyebrow">What you can expect from us</p>
           </Reveal>
-          <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-foreground/10">
+          <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-foreground/10">
             {commitments.map((c, i) => (
               <li key={c.title} className="lg:px-8 lg:first:pl-0 lg:last:pr-0">
                 <Reveal delay={i * 0.08}>
