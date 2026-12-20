@@ -37,7 +37,6 @@ const WHAT_TO_SEND = [
 ];
 
 type Fields = {
-  artistName: string;
   artistAge: string;
   title: string;
   medium: string;
@@ -47,7 +46,6 @@ type Fields = {
 };
 
 const EMPTY: Fields = {
-  artistName: "",
   artistAge: "",
   title: "",
   medium: "",
@@ -63,7 +61,6 @@ export default function Submit() {
   const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
-  const [showName, setShowName] = useState(true);
   const [errors, setErrors] = useState<
     Partial<Record<keyof Fields | "photo" | "consent", string>>
   >({});
@@ -107,11 +104,9 @@ export default function Submit() {
 
   function validate() {
     const e: typeof errors = {};
-    if (!fields.artistName.trim())
-      e.artistName = "Please add the artist's first name.";
     const age = Number(fields.artistAge);
     if (!fields.artistAge || !Number.isInteger(age) || age < 1 || age > 25)
-      e.artistAge = "Please add the artist's age.";
+      e.artistAge = "Please add your child's age.";
     if (!fields.title.trim())
       e.title = 'Please give the piece a title, even "Untitled".';
     if (!photo) e.photo = "Please add a photo of the artwork.";
@@ -145,7 +140,6 @@ export default function Submit() {
       for (const [key, value] of Object.entries(fields))
         body.append(key, value.trim());
       body.append("consent", "yes");
-      body.append("showName", showName ? "yes" : "no");
       body.append("photo", image, image.name);
       // No Content-Type header: the browser sets multipart/form-data with its boundary.
       const res = await fetch("/", { method: "POST", body });
@@ -164,21 +158,10 @@ export default function Submit() {
     setPhoto(null);
     setPreview(null);
     setConsent(false);
-    setShowName(true);
     setErrors({});
     setStatus("idle");
     if (fileInput.current) fileInput.current.value = "";
   }
-
-  const credit =
-    showName && fields.artistName.trim()
-      ? [
-          fields.artistName.trim(),
-          fields.artistAge && `age ${fields.artistAge}`,
-        ]
-          .filter(Boolean)
-          .join(", ")
-      : "Student artist";
 
   return (
     // A dark gallery wall, unlike the light title band on the other pages: the
@@ -228,8 +211,7 @@ export default function Submit() {
               >
                 <p className="eyebrow">Submission received</p>
                 <h2 className="mt-4 text-3xl font-semibold text-primary">
-                  Thank you, and thank{" "}
-                  {fields.artistName.trim() || "your artist"}!
+                  Thank you for sharing!
                 </h2>
                 <span className="rule mx-auto mt-6" />
                 <p className="mt-6 leading-relaxed text-foreground/80">
@@ -252,34 +234,6 @@ export default function Submit() {
                 noValidate
                 className="bg-white p-8 shadow-2xl md:p-10"
               >
-                <Section title="About the artist">
-                  <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
-                    <Field
-                      id="artistName"
-                      label="First name"
-                      error={errors.artistName}
-                    >
-                      <Input
-                        id="artistName"
-                        autoComplete="off"
-                        value={fields.artistName}
-                        onChange={(e) => set("artistName", e.target.value)}
-                      />
-                    </Field>
-                    <Field id="artistAge" label="Age" error={errors.artistAge}>
-                      <Input
-                        id="artistAge"
-                        type="number"
-                        inputMode="numeric"
-                        min={1}
-                        max={25}
-                        value={fields.artistAge}
-                        onChange={(e) => set("artistAge", e.target.value)}
-                      />
-                    </Field>
-                  </div>
-                </Section>
-
                 <Section title="The artwork">
                   <Field
                     id="photo"
@@ -347,6 +301,23 @@ export default function Submit() {
                       id="title"
                       value={fields.title}
                       onChange={(e) => set("title", e.target.value)}
+                    />
+                  </Field>
+
+                  <Field
+                    id="artistAge"
+                    label="Your child's age"
+                    error={errors.artistAge}
+                  >
+                    <Input
+                      id="artistAge"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={25}
+                      className="max-w-[8rem]"
+                      value={fields.artistAge}
+                      onChange={(e) => set("artistAge", e.target.value)}
                     />
                   </Field>
 
@@ -418,18 +389,11 @@ export default function Submit() {
                         {errors.consent}
                       </p>
                     )}
-                    <Check
-                      id="showName"
-                      checked={showName}
-                      onChange={setShowName}
-                    >
-                      It's OK to show my child's first name and age with the
-                      artwork.
-                    </Check>
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    We only ask for your child's first name and age. Your email
-                    stays private and is used only about this submission.
+                    We never ask for or show your child's name: shared work is
+                    credited simply as student artwork. Your email stays private
+                    and is used only about this submission.
                   </p>
                 </Section>
 
@@ -485,11 +449,7 @@ export default function Submit() {
           <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
             {status === "sent" ? "Received" : "Live preview"}
           </p>
-          <PreviewFrame
-            image={preview}
-            title={fields.title.trim()}
-            credit={credit}
-          />
+          <PreviewFrame image={preview} title={fields.title.trim()} />
         </aside>
       </div>
     </section>
@@ -500,11 +460,9 @@ export default function Submit() {
 function PreviewFrame({
   image,
   title,
-  credit,
 }: {
   image: string | null;
   title: string;
-  credit: string;
 }) {
   return (
     <figure className="relative mx-auto flex max-w-[16rem] flex-col items-center sm:max-w-xs">
@@ -540,7 +498,7 @@ function PreviewFrame({
           {title || "Title of the piece"}
         </span>
         <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3a]">
-          {credit}
+          Student artwork
         </span>
       </figcaption>
     </figure>
