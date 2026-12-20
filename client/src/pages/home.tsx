@@ -105,19 +105,19 @@ export default function Home() {
                   href={e.href}
                   className={`group flex h-full flex-col border p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
                     e.featured
-                      ? "border-brass bg-brass text-white"
+                      ? "border-sun bg-sun text-primary"
                       : "border-foreground/10 bg-white hover:border-brass"
                   }`}
                 >
-                  <p className={e.featured ? "text-xs font-semibold uppercase tracking-[0.2em] text-white/80" : "eyebrow"}>
+                  <p className={e.featured ? "text-xs font-semibold uppercase tracking-[0.2em] text-primary/80" : "eyebrow"}>
                     {e.eyebrow}
                   </p>
                   <h3 className="mt-3 text-2xl font-semibold">{e.title}</h3>
-                  <p className={`mt-3 flex-grow leading-relaxed ${e.featured ? "text-white/85" : "text-muted-foreground"}`}>
+                  <p className={`mt-3 flex-grow leading-relaxed ${e.featured ? "text-primary/85" : "text-muted-foreground"}`}>
                     {e.text}
                   </p>
                   <ArrowRight
-                    className={`mt-6 h-5 w-5 transition-transform group-hover:translate-x-1 ${e.featured ? "text-white" : "text-brass"}`}
+                    className={`mt-6 h-5 w-5 transition-transform group-hover:translate-x-1 ${e.featured ? "text-primary" : "text-brass"}`}
                     aria-hidden
                   />
                 </Link>

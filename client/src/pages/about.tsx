@@ -315,11 +315,11 @@ export default function About() {
       </section>
 
       {/* Closing: questions before giving, with the people to ask. */}
-      <section className="bg-brass text-white">
+      <section className="bg-sun text-primary">
         <Reveal className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-[3fr_2fr] md:py-20">
           <div>
             <h2 className="text-3xl font-semibold md:text-4xl">Questions before you give?</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-white/85">
+            <p className="mt-4 max-w-xl leading-relaxed text-primary/85">
               Ask us anything about the Foundation, our status or how gifts are used. When you're
               ready, giving takes a minute.
             </p>
@@ -328,11 +328,11 @@ export default function About() {
                 href="mailto:connect@aideafoundation.org"
                 className="inline-flex items-center gap-2 hover:underline"
               >
-                <Mail className="h-4 w-4 text-white/80" aria-hidden />
+                <Mail className="h-4 w-4 text-primary/80" aria-hidden />
                 connect@aideafoundation.org
               </a>
               <a href="tel:+18588332993" className="inline-flex items-center gap-2 hover:underline">
-                <Phone className="h-4 w-4 text-white/80" aria-hidden />
+                <Phone className="h-4 w-4 text-primary/80" aria-hidden />
                 858-833-2993
               </a>
             </div>
@@ -346,7 +346,7 @@ export default function About() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center justify-center border border-white/60 px-8 text-xs font-semibold uppercase tracking-[0.15em] transition-colors hover:border-white hover:bg-white/10"
+              className="inline-flex h-12 items-center justify-center border border-primary/60 px-8 text-xs font-semibold uppercase tracking-[0.15em] transition-colors hover:border-primary hover:bg-primary/10"
             >
               Contact us
             </Link>

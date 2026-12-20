@@ -27,7 +27,7 @@ export default function StudentSpotlight() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[60%]"
         style={{
           background:
-            "radial-gradient(ellipse 70% 100% at 50% 0%, hsla(95, 60%, 60%, 0.12), transparent 70%)",
+            "radial-gradient(ellipse 70% 100% at 50% 0%, hsla(40, 87%, 77%, 0.12), transparent 70%)",
         }}
       />
 
@@ -79,7 +79,7 @@ export default function StudentSpotlight() {
           <div className="flex flex-col gap-4">
             <Link
               href="/donate"
-              className="group inline-flex h-14 items-center justify-center gap-3 bg-brass px-8 text-sm font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-brass-light hover:text-primary"
+              className="group inline-flex h-14 items-center justify-center gap-3 bg-sun px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-sprout"
             >
               <Heart className="h-4 w-4" aria-hidden />
               Put the next piece on the wall

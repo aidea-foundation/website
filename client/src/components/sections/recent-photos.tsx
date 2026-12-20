@@ -39,7 +39,7 @@ export default function RecentPhotos() {
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Previous photos"
-                className="inline-flex h-11 w-11 items-center justify-center border border-foreground/15 text-primary transition-colors hover:border-brass hover:bg-brass hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center border border-foreground/15 text-primary transition-colors hover:border-sun hover:bg-sun hover:text-primary"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -47,7 +47,7 @@ export default function RecentPhotos() {
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Next photos"
-                className="inline-flex h-11 w-11 items-center justify-center border border-foreground/15 text-primary transition-colors hover:border-brass hover:bg-brass hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center border border-foreground/15 text-primary transition-colors hover:border-sun hover:bg-sun hover:text-primary"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

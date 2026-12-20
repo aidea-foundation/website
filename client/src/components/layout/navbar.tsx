@@ -109,7 +109,7 @@ export default function Navbar() {
           <Link
             href="/donate"
             aria-current={location === "/donate" ? "page" : undefined}
-            className="inline-flex h-10 items-center gap-2 bg-brass px-5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-primary"
+            className="inline-flex h-10 items-center gap-2 bg-sun px-5 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-white"
           >
             <Heart className="h-3.5 w-3.5" aria-hidden />
             Donate

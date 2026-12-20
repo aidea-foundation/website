@@ -37,7 +37,7 @@ export default function ArtShow() {
   return (
     <>
       {/* Exhibition-poster opening: this page's own look, not the shared title band. */}
-      <header className="relative overflow-hidden border-b border-brass/25 bg-[hsl(66,35%,94%)]">
+      <header className="relative overflow-hidden border-b border-brass/25 bg-sprout">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">
@@ -60,7 +60,7 @@ export default function ArtShow() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="#wall"
-                className="inline-flex h-12 items-center bg-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
+                className="inline-flex h-12 items-center bg-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-sun hover:text-primary"
               >
                 Walk the gallery
               </a>
@@ -130,7 +130,7 @@ export default function ArtShow() {
       <section
         id="wall"
         aria-labelledby="wall-heading"
-        className="relative scroll-mt-20 overflow-hidden border-y border-foreground/10 bg-[hsl(90,18%,90%)] py-24 md:py-32"
+        className="relative scroll-mt-20 overflow-hidden border-y border-foreground/10 bg-sun/60 py-24 md:py-32"
       >
         <div className="relative mx-auto max-w-6xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">
@@ -189,7 +189,7 @@ export default function ArtShow() {
           <Reveal className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/submit"
-              className="group inline-flex h-14 items-center gap-3 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
+              className="group inline-flex h-14 items-center gap-3 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-sun hover:text-primary"
             >
               Submit artwork
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />

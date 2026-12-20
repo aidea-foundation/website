@@ -142,7 +142,7 @@ const toneClasses: Record<Tone, { band: string; number: string; eyebrow: string;
     body: "text-primary-foreground/85",
   },
   brass: {
-    band: "bg-[hsl(95,35%,90%)]",
+    band: "bg-sun",
     number: "text-brass/[0.15]",
     eyebrow: "text-brass",
     quote: "border-brass text-foreground/70",

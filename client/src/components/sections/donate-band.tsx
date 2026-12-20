@@ -22,7 +22,7 @@ export default function DonateBand({
         </div>
         <Link
           href="/donate"
-          className="inline-flex h-12 shrink-0 items-center bg-brass px-8 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-primary"
+          className="inline-flex h-12 shrink-0 items-center bg-sun px-8 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-white"
         >
           Make a donation
         </Link>

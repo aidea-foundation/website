@@ -47,11 +47,15 @@ export default {
         // Green palette taken from the lightbulb-and-sprout logo: a cream
         // background and a leaf-green accent. (The token names "paper" and
         // "brass" are kept from the earlier theme so no page had to change.)
-        paper: "hsl(66, 40%, 96%)",
+        // Daniel's two colours: light sprout green and warm sun yellow. Both are
+        // light, so text on them is always the dark green primary, never white.
+        sprout: "#c0eba2",
+        sun: "#f7d294",
+        paper: "#c0eba2",
         // Leaf green, darkened so white text on it stays readable.
         brass: "hsl(102, 50%, 32%)",
         // Light leaf green for text on the dark green primary background.
-        "brass-light": "hsl(100, 50%, 68%)",
+        "brass-light": "#c0eba2",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
