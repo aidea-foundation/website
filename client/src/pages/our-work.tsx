@@ -92,18 +92,12 @@ export default function OurWork() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Our Work"
-        title={
-          <>
-            Every child learns differently.{" "}
-            <em className="font-normal text-brass">Every child can make something worth seeing.</em>
-          </>
-        }
-      >
-        We bring hands-on science, technology, engineering, art and math to children across San
-        Diego, shaped around kids who are often left out. Then we make sure what they create gets
-        an audience.
+      {/* The page opens with the official mission statement's title and its
+          first part, Education Outreach (Daniel, Dec 2026). */}
+      <PageHeader eyebrow="Our Work" title="Empowering Through STEAM">
+        Our mission starts here: to bring STEAM education to every corner of our community, and
+        to make learning accessible and engaging for every child, especially kids with autism,
+        ADHD and other special needs.
       </PageHeader>
 
       {/* The Foundation's figures, straight after the header: proof before detail. */}
@@ -127,22 +121,12 @@ export default function OurWork() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="mx-auto max-w-6xl space-y-20 px-6 md:space-y-28">
-          {programs.map((program, i) => (
-            <Reveal key={program.title}>
-              <ProgramCard {...program} reverse={i % 2 === 1} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* The approach: a sticky heading on the left, numbered steps down the right. */}
-      <section className="border-t border-brass/20 bg-paper py-20 md:py-28">
+      <section className="bg-paper py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
           <div className="md:sticky md:top-32 md:self-start">
             <Reveal>
-              <p className="eyebrow">How we work</p>
+              <p className="eyebrow">Our mission</p>
               <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
                 Our mission, <em className="font-normal text-brass">in practice</em>
               </h2>
@@ -175,9 +159,19 @@ export default function OurWork() {
         </div>
       </section>
 
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-6xl space-y-20 px-6 md:space-y-28">
+          {programs.map((program, i) => (
+            <Reveal key={program.title}>
+              <ProgramCard {...program} reverse={i % 2 === 1} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* The seventh part of the mission: real student pieces from an art show,
           hung on a light wall, with a way through to the art show page. */}
-      <section className="overflow-hidden py-20 md:py-28">
+      <section className="overflow-hidden border-t border-brass/20 bg-paper py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
           <Reveal>
             <p className="eyebrow">Showcasing Creativity</p>
