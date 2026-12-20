@@ -14,6 +14,7 @@ export default function ArtworkFrame({
   className,
   delay = 0,
   sizes,
+  bare = false,
 }: {
   artwork: Artwork;
   /** Degrees off level, e.g. -1.2. */
@@ -23,11 +24,9 @@ export default function ArtworkFrame({
   className?: string;
   delay?: number;
   sizes?: string;
+  /** Leave out the placard, e.g. when frames overlap in a collage. */
+  bare?: boolean;
 }) {
-  const credit = [artwork.artist, artwork.age ? `age ${artwork.age}` : null]
-    .filter(Boolean)
-    .join(", ");
-
   return (
     <motion.figure
       className={cn("group relative flex flex-col items-center", className)}
@@ -70,27 +69,17 @@ export default function ArtworkFrame({
         </div>
       </div>
 
-      <figcaption
-        className={cn(
-          "mt-5 px-3 py-2 text-center shadow-sm",
-          dark ? "bg-[#f4efe6] text-[#2a2520]" : "border border-foreground/10 bg-white",
-        )}
-      >
-        <span className="block font-serif text-sm italic leading-tight">{artwork.title}</span>
-        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3a]">
-          {credit || "Student artist"}
-        </span>
-      </figcaption>
-
-      {artwork.quote && (
-        <blockquote
+      {!bare && (
+        <figcaption
           className={cn(
-            "mt-4 max-w-[16rem] text-center font-serif text-sm italic leading-snug",
-            dark ? "text-white/80" : "text-foreground/70",
+            "mt-5 px-3 py-1.5 text-center shadow-sm",
+            dark ? "bg-[#f4efe6]" : "border border-foreground/10 bg-white",
           )}
         >
-          “{artwork.quote}”
-        </blockquote>
+          <span className="block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3a]">
+            Student artwork
+          </span>
+        </figcaption>
       )}
     </motion.figure>
   );
