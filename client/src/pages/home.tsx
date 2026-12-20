@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
 import StudentSpotlight from "@/components/sections/student-spotlight";
+import MissionPillars from "@/components/sections/mission-pillars";
 import RecentPhotos from "@/components/sections/recent-photos";
 import DonateBand from "@/components/sections/donate-band";
 import { figures } from "@/content/site";
@@ -66,6 +67,9 @@ export default function Home() {
         </Reveal>
       </section>
 
+      <MissionPillars />
+
+      <div className="border-t border-foreground/10" />
       <RecentPhotos />
 
       <section className="border-t border-foreground/10 py-20 md:py-28">
