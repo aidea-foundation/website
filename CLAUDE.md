@@ -10,14 +10,15 @@ kind that matter on a real charity's website.
 
 ## What this actually is
 
-**A one-page static website.** That is worth stating plainly, because the repository
-looks like much more than that and the extra machinery is misleading.
+**A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
+`/` (home: hero, Student Spotlight, figures), `/about`, `/our-work`, `/art-show`,
+`/submit`, `/contact` and `/donate`, one file each in `client/src/pages/`. **A new route
+needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
+on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
+`/#programs` and `/#contact` links are forwarded by `pages/home.tsx`.
 
-`client/src/App.tsx` renders exactly one component, `<Home />`. There is no router.
-`client/src/pages/` contains `about.tsx`, `contact.tsx`, `news.tsx` and `programs.tsx`,
-but **none of them are reachable** — the real page is assembled in `pages/home.tsx` out
-of anchored sections (`#home`, `#about`, `#programs`, `#contact`) that the navbar scrolls
-to.
+Student artwork lives in `client/src/content/student-work.ts`, with its rules: never add a
+child's name, age or words without the family's permission.
 
 There is no backend. The Express server, Drizzle ORM, Postgres schema and Passport login
 code that came with the Replit template were never wired up and have been deleted. You do
@@ -44,8 +45,9 @@ deploy would fail too, so fix it before merging rather than after.
 
 | Path | What |
 |---|---|
-| `client/src/pages/home.tsx` | **the whole page** — section order, program list, impact numbers, contact details |
-| `client/src/components/sections/` | `hero`, `mission`, `program-card`, `contact-form` |
+| `client/src/pages/` | one file per page |
+| `client/src/content/` | student artwork list; figures and contact details shared by several pages |
+| `client/src/components/sections/` | `hero`, `student-spotlight`, `artwork-frame`, `program-card`, `donate-band`, `contact-form` |
 | `client/src/components/layout/` | `navbar`, `footer` |
 | `client/src/components/ui/` | shadcn/ui primitives — generated, don't hand-edit |
 | `client/index.html` | page shell |
@@ -59,7 +61,7 @@ Path alias: `@/` → `client/src/`.
 
 **1. Impact figures: only use numbers the foundation supplies.** (Resolved Dec 2026.)
 The Replit-era figures (*1000+ / 15+ / 50+*) were invented by an AI tool and have been
-removed. The figures now in `pages/home.tsx` (*5,000+ students reached, 10+ programs, 40+
+removed. The figures now in `content/site.tsx` (*5,000+ students reached, 10+ programs, 40+
 community partners*, through events the foundation sponsored such as art shows) were
 supplied by the foundation in December 2026. Change them only with figures the
 foundation provides. **A 501(c)(3) must not publish impact claims that aren't true.**

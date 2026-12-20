@@ -1,49 +1,32 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
+import { Heart, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+// The site's pages. Each one needs a route in App.tsx, a redirect in
+// netlify.toml and a line in public/sitemap.xml.
 const navItems = [
-  { href: "#about", label: "About" },
-  { href: "#programs", label: "Our Work" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/our-work", label: "Our Work" },
+  { href: "/art-show", label: "Art Show & Submissions", also: ["/submit"] },
 ];
 
-function scrollToSection(href: string) {
-  document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  // Keep the address bar in step, so the section can be linked to or bookmarked.
-  history.replaceState(null, "", href === "#home" ? "/" : href);
+function isActive(location: string, item: (typeof navItems)[number]) {
+  if (item.href === "/") return location === "/";
+  return location === item.href || (item.also ?? []).includes(location);
 }
 
-/**
- * On the home page: which section is in the middle of the screen, how far down
- * the page the visitor is (0 to 1), and whether they have scrolled at all.
- */
-function useScrollState(enabled: boolean) {
-  const [active, setActive] = useState<string | null>(null);
+/** How far down the page the visitor is (0 to 1), and whether they've scrolled at all. */
+function useScrollState() {
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (!enabled) {
-      setActive(null);
-      setProgress(0);
-      return;
-    }
     function onScroll() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
       setScrolled(window.scrollY > 8);
-
-      // The active section is the last one whose top is above the middle of the screen.
-      const middle = window.innerHeight / 2;
-      let current: string | null = null;
-      for (const item of navItems) {
-        const el = document.querySelector(item.href);
-        if (el && el.getBoundingClientRect().top <= middle) current = item.href;
-      }
-      // At the very bottom, the last section counts even if it's short.
-      if (max > 0 && window.scrollY >= max - 2) current = navItems[navItems.length - 1].href;
-      setActive(current);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -52,34 +35,24 @@ function useScrollState(enabled: boolean) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [enabled]);
+  }, []);
 
-  return { active, progress, scrolled };
+  return { progress, scrolled };
 }
 
 export default function Navbar() {
   const [location] = useLocation();
-  const onHome = location === "/";
-  const { active, progress, scrolled } = useScrollState(onHome);
+  const { progress, scrolled } = useScrollState();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // On the home page the links scroll to a section. On any other page (the
-  // donate page) they load the home page at that section instead.
-  function sectionLink(href: string) {
-    return {
-      href: onHome ? href : `/${href}`,
-      onClick: (e: React.MouseEvent) => {
-        if (!onHome) return;
-        e.preventDefault();
-        scrollToSection(href);
-      },
-    };
-  }
+  // Close the phone menu whenever the page changes.
+  useEffect(() => setMenuOpen(false), [location]);
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur transition-shadow supports-[backdrop-filter]:bg-white/80",
-        scrolled && "shadow-sm",
+        "sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur transition-shadow supports-[backdrop-filter]:bg-white/85",
+        (scrolled || menuOpen) && "shadow-sm",
       )}
     >
       <div
@@ -88,85 +61,105 @@ export default function Navbar() {
           scrolled ? "h-16" : "h-20",
         )}
       >
-        <a {...sectionLink("#home")} className="shrink-0">
+        <Link href="/" className="shrink-0">
           <img
             src="/aidea-logo.png"
-            alt="Aidea Foundation"
+            alt="Aidea Foundation, home"
             className={cn(
               "w-auto transition-[height] duration-300",
               scrolled ? "h-9 md:h-10" : "h-10 md:h-12",
             )}
           />
-        </a>
+        </Link>
 
-        <div className="flex items-center gap-4 md:gap-10">
-          <nav aria-label="Main" className="hidden sm:block">
-            <ul className="flex items-center gap-6 md:gap-10">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <a
-                    {...sectionLink(item.href)}
-                    aria-current={active === item.href ? "location" : undefined}
-                    className={cn(
-                      "group relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors hover:text-primary",
-                      active === item.href ? "text-primary" : "text-foreground/70",
-                    )}
-                  >
-                    {item.label}
-                    {/* Brass underline: grows on hover, stays for the section in view. */}
-                    <span
-                      aria-hidden
+        <div className="flex items-center gap-3 lg:gap-10">
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-8">
+              {navItems.map((item) => {
+                const active = isActive(location, item);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
                       className={cn(
-                        "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-brass transition-transform duration-300 group-hover:scale-x-100",
-                        active === item.href ? "scale-x-100" : "scale-x-0",
+                        "group relative py-2 text-xs font-semibold uppercase tracking-[0.15em] transition-colors hover:text-primary",
+                        active ? "text-primary" : "text-foreground/70",
                       )}
-                    />
-                  </a>
-                </li>
-              ))}
+                    >
+                      {item.label}
+                      {/* Brass underline: grows on hover, stays on the current page. */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-brass transition-transform duration-300 group-hover:scale-x-100",
+                          active ? "scale-x-100" : "scale-x-0",
+                        )}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <Link
             href="/donate"
             aria-current={location === "/donate" ? "page" : undefined}
-            className="inline-flex h-10 items-center bg-brass px-5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-primary"
+            className="inline-flex h-10 items-center gap-2 bg-brass px-5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-primary"
           >
+            <Heart className="h-3.5 w-3.5" aria-hidden />
             Donate
           </Link>
+
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center text-primary lg:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Phones: the section links don't fit beside the logo and Donate. */}
-      <nav aria-label="Sections" className="border-t sm:hidden">
-        <ul className="mx-auto flex max-w-6xl justify-around px-6 py-3">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a
-                {...sectionLink(item.href)}
-                aria-current={active === item.href ? "location" : undefined}
-                className={cn(
-                  "border-b-2 pb-1 text-xs font-semibold uppercase tracking-[0.15em] hover:text-primary",
-                  active === item.href
-                    ? "border-brass text-primary"
-                    : "border-transparent text-foreground/70",
-                )}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* Reading progress along the bottom edge of the header (home page only). */}
-      {onHome && (
-        <div
-          aria-hidden
-          className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brass"
-          style={{ transform: `scaleX(${progress})` }}
-        />
+      {/* Phones and tablets: the page links fold into a menu under the header. */}
+      {menuOpen && (
+        <nav id="mobile-menu" aria-label="Main" className="border-t lg:hidden">
+          <ul className="mx-auto max-w-6xl px-6 py-3">
+            {navItems.map((item) => {
+              const active = isActive(location, item);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex items-center gap-3 border-b border-foreground/5 py-4 font-serif text-xl last:border-b-0",
+                      active ? "text-primary" : "text-foreground/75",
+                    )}
+                  >
+                    <span
+                      aria-hidden
+                      className={cn("h-px w-5 bg-brass transition-opacity", active ? "opacity-100" : "opacity-0")}
+                    />
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       )}
+
+      {/* Reading progress along the bottom edge of the header. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-brass"
+        style={{ transform: `scaleX(${progress})` }}
+      />
     </header>
   );
 }
