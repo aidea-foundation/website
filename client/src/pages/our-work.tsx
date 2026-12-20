@@ -1,16 +1,5 @@
 import { Link } from "wouter";
-import {
-  ArrowRight,
-  ArrowDown,
-  Globe2,
-  GraduationCap,
-  HeartHandshake,
-  Lightbulb,
-  Map as MapIcon,
-  Puzzle,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PageHeader from "@/components/layout/page-header";
 import Reveal from "@/components/layout/reveal";
 import DonateBand from "@/components/sections/donate-band";
@@ -29,7 +18,6 @@ interface Chapter {
   title: string;
   /** What it means for a child, in plain language. */
   text: string[];
-  icon: LucideIcon;
   tone: Tone;
   image?: { src: string; alt: string };
 }
@@ -51,7 +39,6 @@ const chapters: Chapter[] = [
       "Children meet science, technology, engineering, art and math by building, drawing and testing their own ideas.",
       "Activities are easy to join, so nobody has to watch from the side before they get to try.",
     ],
-    icon: MapIcon,
     tone: "light",
     // Free Unsplash photo by stem.T4L (unsplash.com/photos/jS8o8k-rVxI): robotics / STEM class.
     // Stock, not the Foundation's own: swap for a real photo when there is one.
@@ -70,7 +57,6 @@ const chapters: Chapter[] = [
       "We plan around kids with autism and ADHD and kids affected by domestic violence.",
       "The pace, the room and the kind of help all change to suit the child in front of us.",
     ],
-    icon: Puzzle,
     tone: "dark",
   },
   {
@@ -83,7 +69,6 @@ const chapters: Chapter[] = [
       "Many children never get a real chance at science, technology or the arts.",
       "We make room for kids from underrepresented and marginalized groups to explore those fields and do well in them.",
     ],
-    icon: Lightbulb,
     tone: "light",
   },
   {
@@ -96,7 +81,6 @@ const chapters: Chapter[] = [
       "Building or painting can calm a child and give them a way to say what is hard to put into words.",
       "We use STEAM activities to support emotional growth as well as skills.",
     ],
-    icon: HeartHandshake,
     tone: "brass",
   },
   {
@@ -109,7 +93,6 @@ const chapters: Chapter[] = [
       "Lessons teach art skills and traditions from many cultures, with paint and paper as well as technology.",
       "Children learn where those traditions come from and why they are worth keeping alive.",
     ],
-    icon: Globe2,
     tone: "light",
   },
   {
@@ -122,7 +105,6 @@ const chapters: Chapter[] = [
       "A program is only as good as the person leading it.",
       "We invest in ongoing training for our educators and facilitators, so every session gets current skills and fresh ideas.",
     ],
-    icon: GraduationCap,
     tone: "dark",
   },
   {
@@ -135,7 +117,6 @@ const chapters: Chapter[] = [
       "The Foundation sponsors art shows and other events where students present their work to the public.",
       "We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
     ],
-    icon: Sparkles,
     tone: "light",
     // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
     image: {
@@ -145,14 +126,13 @@ const chapters: Chapter[] = [
   },
 ];
 
-const toneClasses: Record<Tone, { band: string; number: string; eyebrow: string; quote: string; body: string; icon: string }> = {
+const toneClasses: Record<Tone, { band: string; number: string; eyebrow: string; quote: string; body: string }> = {
   light: {
     band: "bg-white",
     number: "text-primary/[0.07]",
     eyebrow: "text-brass",
     quote: "border-brass text-foreground/70",
     body: "text-foreground/80",
-    icon: "bg-paper text-brass",
   },
   dark: {
     band: "bg-primary text-primary-foreground",
@@ -160,7 +140,6 @@ const toneClasses: Record<Tone, { band: string; number: string; eyebrow: string;
     eyebrow: "text-brass-light",
     quote: "border-brass-light text-primary-foreground/70",
     body: "text-primary-foreground/85",
-    icon: "bg-white/10 text-brass-light",
   },
   brass: {
     band: "bg-[hsl(38,45%,90%)]",
@@ -168,13 +147,11 @@ const toneClasses: Record<Tone, { band: string; number: string; eyebrow: string;
     eyebrow: "text-brass",
     quote: "border-brass text-foreground/70",
     body: "text-foreground/80",
-    icon: "bg-white text-brass",
   },
 };
 
 function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
   const t = toneClasses[chapter.tone];
-  const Icon = chapter.icon;
   const flip = index % 2 === 1;
 
   return (
@@ -202,10 +179,7 @@ function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
         )}
       >
         <Reveal className={cn(flip && "md:order-2")}>
-          <div className={cn("flex h-14 w-14 items-center justify-center rounded-full", t.icon)}>
-            <Icon className="h-6 w-6" aria-hidden />
-          </div>
-          <p className={cn("mt-6 text-xs font-semibold uppercase tracking-[0.2em]", t.eyebrow)}>
+          <p className={cn("text-xs font-semibold uppercase tracking-[0.2em]", t.eyebrow)}>
             Part {index + 1} of 7 · {chapter.area}
           </p>
           <h2
@@ -273,32 +247,26 @@ export default function OurWork() {
 
       {/* An index of the seven parts: jump straight to any of them. */}
       <nav aria-label="The seven parts of our mission" className="border-b border-brass/20 bg-paper">
-        <ol className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-6 py-8 sm:grid-cols-4 lg:grid-cols-7">
-          {chapters.map((c, i) => {
-            const Icon = c.icon;
-            return (
-              <li key={c.id}>
-                <a
-                  href={`#${c.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="group flex h-full flex-col gap-2 p-3 transition-colors hover:bg-white"
-                >
-                  <span className="flex items-center gap-2 text-brass">
-                    <Icon className="h-4 w-4" aria-hidden />
-                    <span className="font-serif text-sm font-semibold">{i + 1}</span>
-                  </span>
-                  <span className="text-sm font-medium leading-snug text-primary">{c.area}</span>
-                  <ArrowDown
-                    className="h-3.5 w-3.5 text-brass opacity-0 transition-opacity group-hover:opacity-100"
-                    aria-hidden
-                  />
-                </a>
-              </li>
-            );
-          })}
+        <ol className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 sm:grid-cols-4 lg:grid-cols-7">
+          {chapters.map((c, i) => (
+            <li key={c.id}>
+              <a
+                href={`#${c.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="group block h-full border-t-2 border-brass/30 pt-3 pr-3 transition-colors hover:border-brass"
+              >
+                <span className="block font-serif text-3xl font-semibold leading-none text-brass/60 transition-colors group-hover:text-brass">
+                  {i + 1}
+                </span>
+                <span className="mt-2 block text-sm font-medium leading-snug text-primary group-hover:underline">
+                  {c.area}
+                </span>
+              </a>
+            </li>
+          ))}
         </ol>
       </nav>
 
