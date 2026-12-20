@@ -39,8 +39,6 @@ export const artworks: Artwork[] = [
   piece("two-figures", "A loose oil painting of two young women reading together"),
   piece("coloured-pencil-portrait", "A coloured-pencil drawing of a girl with purple hair and a headband"),
   piece("red-jacket-portrait", "A coloured-pencil portrait of a smiling singer in a red jacket"),
-  piece("elf-portrait", "A digital-style illustration of an elf holding a glowing red gem"),
-  piece("charcoal-portrait", "A charcoal portrait of a girl in glasses, hand raised to her chin"),
 ];
 
 /** Look a piece up by id, for pages that hand-pick a few. */
