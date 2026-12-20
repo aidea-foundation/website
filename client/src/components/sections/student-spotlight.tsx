@@ -12,7 +12,7 @@ const hang = [
   { id: "colourful-tiger", col: "md:col-span-3", offset: "md:mt-28", tilt: 0.8 },
   { id: "rainbow-dog", col: "md:col-span-2", offset: "md:mt-8", tilt: -0.7 },
   { id: "balloon-house", col: "md:col-span-2", offset: "md:mt-36", tilt: 1.1 },
-  { id: "portrait-in-oils", col: "md:col-span-2", offset: "md:mt-4", tilt: -0.5 },
+  { id: "rainbow-bear", col: "md:col-span-2", offset: "md:mt-4", tilt: -0.5 },
 ];
 
 export default function StudentSpotlight() {

@@ -29,7 +29,6 @@ export const artworks: Artwork[] = [
   piece("colourful-tiger", "A tiger's face painted in bright striped strokes on a red canvas"),
   piece("balloon-house", "A green house carried into a pink sky by a bunch of raised, glossy balloons"),
   piece("rainbow-dog", "A dachshund outlined in neon colours against a red background"),
-  piece("portrait-in-oils", "An oil portrait of a young person with short hair and round glasses"),
   piece("winter-village", "A snowy village street with decorated houses, a church spire and a snowman"),
   piece("rainbow-bear", "A bear's face made of rainbow colours over diagonal coloured stripes"),
   piece("nefertiti", "A charcoal drawing of the bust of Nefertiti"),
