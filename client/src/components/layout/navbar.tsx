@@ -61,15 +61,18 @@ export default function Navbar() {
           scrolled ? "h-16" : "h-20",
         )}
       >
-        <Link href="/" className="shrink-0">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Aidea Foundation, home">
           <img
-            src="/aidea-logo.png"
-            alt="Aidea Foundation, home"
+            src="/aidea-logo-green.png"
+            alt=""
             className={cn(
               "w-auto transition-[height] duration-300",
-              scrolled ? "h-9 md:h-10" : "h-10 md:h-12",
+              scrolled ? "h-10 md:h-11" : "h-12 md:h-14",
             )}
           />
+          <span className="font-serif text-lg font-semibold leading-none text-primary md:text-xl">
+            Aidea Foundation
+          </span>
         </Link>
 
         <div className="flex items-center gap-3 lg:gap-10">

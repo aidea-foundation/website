@@ -19,7 +19,7 @@ export default function StudentSpotlight() {
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="relative overflow-hidden bg-[hsl(218,45%,11%)] py-24 text-white md:py-32"
+      className="relative overflow-hidden bg-[hsl(140,45%,10%)] py-24 text-white md:py-32"
     >
       {/* Faint warm glow across the top of the wall, like gallery lighting. */}
       <div
@@ -27,7 +27,7 @@ export default function StudentSpotlight() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[60%]"
         style={{
           background:
-            "radial-gradient(ellipse 70% 100% at 50% 0%, hsla(38, 70%, 60%, 0.12), transparent 70%)",
+            "radial-gradient(ellipse 70% 100% at 50% 0%, hsla(95, 60%, 60%, 0.12), transparent 70%)",
         }}
       />
 

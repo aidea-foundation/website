@@ -123,7 +123,7 @@ export default function About() {
           <Reveal delay={0.15}>
             <div className="border border-brass-light/50 bg-white p-2 text-primary shadow-2xl">
               <div className="border border-brass/40 px-8 py-10 text-center">
-                <img src="/aidea-logo.png" alt="" className="mx-auto h-12 w-auto" />
+                <img src="/aidea-logo-green.png" alt="" className="mx-auto h-16 w-auto" />
                 <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.25em] text-brass">
                   Registered with the IRS as a
                 </p>

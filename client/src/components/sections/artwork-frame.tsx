@@ -76,7 +76,7 @@ export default function ArtworkFrame({
             dark ? "bg-[#f4efe6]" : "border border-foreground/10 bg-white",
           )}
         >
-          <span className="block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3a]">
+          <span className="block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-[#3d7a29]">
             Student artwork
           </span>
         </figcaption>

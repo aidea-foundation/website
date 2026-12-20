@@ -37,7 +37,7 @@ export default function ArtShow() {
   return (
     <>
       {/* Exhibition-poster opening: this page's own look, not the shared title band. */}
-      <header className="relative overflow-hidden border-b border-brass/25 bg-[hsl(40,33%,94%)]">
+      <header className="relative overflow-hidden border-b border-brass/25 bg-[hsl(66,35%,94%)]">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">
@@ -130,7 +130,7 @@ export default function ArtShow() {
       <section
         id="wall"
         aria-labelledby="wall-heading"
-        className="relative scroll-mt-20 overflow-hidden border-y border-foreground/10 bg-[hsl(36,20%,90%)] py-24 md:py-32"
+        className="relative scroll-mt-20 overflow-hidden border-y border-foreground/10 bg-[hsl(90,18%,90%)] py-24 md:py-32"
       >
         <div className="relative mx-auto max-w-6xl px-6">
           <Reveal className="mx-auto max-w-2xl text-center">

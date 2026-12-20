@@ -44,11 +44,14 @@ export default {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
-        // Formal palette: warm paper background and a muted brass accent.
-        paper: "hsl(40, 30%, 97%)",
-        brass: "hsl(36, 45%, 42%)",
-        // Lighter brass for text on the dark primary background.
-        "brass-light": "hsl(38, 55%, 68%)",
+        // Green palette taken from the lightbulb-and-sprout logo: a cream
+        // background and a leaf-green accent. (The token names "paper" and
+        // "brass" are kept from the earlier theme so no page had to change.)
+        paper: "hsl(66, 40%, 96%)",
+        // Leaf green, darkened so white text on it stays readable.
+        brass: "hsl(102, 50%, 32%)",
+        // Light leaf green for text on the dark green primary background.
+        "brass-light": "hsl(100, 50%, 68%)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
