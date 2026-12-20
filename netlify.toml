@@ -35,11 +35,16 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
 
-# The site has two client-side routes: "/" and "/donate" (wouter, App.tsx).
-# /donate has no file of its own, so serve the app shell for it. Listed
+# Client-side routes (wouter, App.tsx): "/", "/donate", "/stay-in-the-loop".
+# The non-root routes have no file of their own, so serve the app shell for it. Listed
 # explicitly rather than as a /* catch-all so mistyped URLs still 404.
 # Add a line here for any new route, or deep links to it 404 on refresh.
 [[redirects]]
   from = "/donate"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/stay-in-the-loop"
   to = "/index.html"
   status = 200

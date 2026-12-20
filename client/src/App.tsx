@@ -4,6 +4,7 @@ import Footer from "@/components/layout/footer";
 import { Route, Switch } from "wouter";
 import Home from "@/pages/home";
 import Donate from "@/pages/donate";
+import StayInTheLoop from "@/pages/stay-in-the-loop";
 import NotFound from "@/pages/not-found";
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/donate" component={Donate} />
+            <Route path="/stay-in-the-loop" component={StayInTheLoop} />
             <Route component={NotFound} />
           </Switch>
         </main>

@@ -3,6 +3,7 @@ const links = [
   { href: "/#programs", label: "Our Work" },
   { href: "/#contact", label: "Contact" },
   { href: "/donate", label: "Donate" },
+  { href: "/stay-in-the-loop", label: "Stay in the Loop" },
 ];
 
 export default function Footer() {
