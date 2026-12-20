@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { usePageMeta } from "@/lib/use-page-meta";
-import PageHeader from "@/components/layout/page-header";
 
 // Artwork submissions go to Netlify Forms, like the contact form. Netlify finds
 // the form at deploy time through the hidden static copy named "artwork" in
@@ -30,11 +29,11 @@ const MEDIUMS = [
 ];
 
 const WHAT_TO_SEND = [
-  "Drawings, paintings and mixed media",
-  "Sculpture, clay and other 3D work",
+  "Drawing and painting",
+  "Sculpture and 3D",
   "Digital art and photography",
-  "STEAM projects: inventions, robots, models and experiments",
-  "Work inspired by cultures and traditions from around the world",
+  "Inventions and STEAM projects",
+  "Art inspired by world cultures",
 ];
 
 type Fields = {
@@ -152,7 +151,9 @@ export default function Submit() {
       const res = await fetch("/", { method: "POST", body });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus("sent");
-      document.getElementById("submit-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document
+        .getElementById("submit-form")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch {
       setStatus("failed");
     }
@@ -169,305 +170,380 @@ export default function Submit() {
     if (fileInput.current) fileInput.current.value = "";
   }
 
+  const credit =
+    showName && fields.artistName.trim()
+      ? [
+          fields.artistName.trim(),
+          fields.artistAge && `age ${fields.artistAge}`,
+        ]
+          .filter(Boolean)
+          .join(", ")
+      : "Student artist";
+
   return (
-    <>
-      <PageHeader
-        eyebrow="Art Show & Submissions"
-        title="Share your child's artwork"
+    // A dark gallery wall, unlike the light title band on the other pages: the
+    // form sits on the wall and the visitor's own piece hangs beside it.
+    <section className="relative overflow-hidden bg-[#1c2533]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 45% 55% at 78% 30%, hsla(40, 80%, 70%, 0.10), transparent 70%)",
+        }}
+      />
+      <div
+        id="submit-form"
+        className="relative mx-auto grid max-w-6xl scroll-mt-24 gap-12 px-6 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16"
       >
-        Part of our mission is giving students a platform to show their STEAM
-        projects and art, so their hard work and imagination get the recognition
-        they deserve. If your child has made something they're proud of, we'd
-        love to see it.
-      </PageHeader>
-      <div className="bg-paper py-16 md:py-20">
-        <div
-          id="submit-form"
-          className="mx-auto grid max-w-6xl scroll-mt-24 gap-16 px-6 md:grid-cols-[2fr_3fr]"
-        >
-          <div>
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-              What you can send
-            </h2>
-            <ul className="mt-4 space-y-3 leading-relaxed text-foreground/80">
-              {WHAT_TO_SEND.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span
-                    className="mt-2.5 h-px w-4 shrink-0 bg-brass"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+        <div>
+          <p className="eyebrow">Submit artwork</p>
+          <h1 className="mt-4 text-4xl font-semibold leading-[1.1] text-white md:text-5xl">
+            Share your young artist's work
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
+            Add a photo and a few details, and watch the placard come together
+            as you type.
+          </p>
 
-            <h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-              Every young artist is welcome
-            </h2>
-            <p className="mt-4 leading-relaxed text-foreground/80">
-              We especially want to celebrate kids with autism, ADHD and other
-              learning differences, children affected by domestic violence, and
-              students from underrepresented communities.
-            </p>
-
-            <h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-              Your child's privacy
-            </h2>
-            <p className="mt-4 leading-relaxed text-foreground/80">
-              We only ask for your child's first name and age. Your email is
-              used to contact you about this submission and is never shown
-              publicly.
-            </p>
-
-            <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
-              Questions? Write to{" "}
-              <a
-                href="mailto:connect@aideafoundation.org"
-                className="text-primary hover:underline"
+          <ul
+            aria-label="What you can send"
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {WHAT_TO_SEND.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-white/20 px-3 py-1.5 text-sm text-white/80"
               >
-                connect@aideafoundation.org
-              </a>{" "}
-              or call{" "}
-              <a
-                href="tel:+18588332993"
-                className="text-primary hover:underline"
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10">
+            {status === "sent" ? (
+              <div
+                role="status"
+                className="bg-white p-8 text-center shadow-2xl md:p-12"
               >
-                858-833-2993
-              </a>
-              .
-            </p>
+                <p className="eyebrow">Submission received</p>
+                <h2 className="mt-4 text-3xl font-semibold text-primary">
+                  Thank you, and thank{" "}
+                  {fields.artistName.trim() || "your artist"}!
+                </h2>
+                <span className="rule mx-auto mt-6" />
+                <p className="mt-6 leading-relaxed text-foreground/80">
+                  We've received "{fields.title.trim()}". We'll write to{" "}
+                  {fields.email} if we have any questions or would like to
+                  feature it.
+                </p>
+                <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+                  <Button onClick={reset} variant="outline" size="lg">
+                    Submit another piece
+                  </Button>
+                  <Button asChild size="lg">
+                    <Link href="/donate">Support young artists</Link>
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={onSubmit}
+                noValidate
+                className="bg-white p-8 shadow-2xl md:p-10"
+              >
+                <Section title="About the artist">
+                  <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
+                    <Field
+                      id="artistName"
+                      label="First name"
+                      error={errors.artistName}
+                    >
+                      <Input
+                        id="artistName"
+                        autoComplete="off"
+                        value={fields.artistName}
+                        onChange={(e) => set("artistName", e.target.value)}
+                      />
+                    </Field>
+                    <Field id="artistAge" label="Age" error={errors.artistAge}>
+                      <Input
+                        id="artistAge"
+                        type="number"
+                        inputMode="numeric"
+                        min={1}
+                        max={25}
+                        value={fields.artistAge}
+                        onChange={(e) => set("artistAge", e.target.value)}
+                      />
+                    </Field>
+                  </div>
+                </Section>
+
+                <Section title="The artwork">
+                  <Field
+                    id="photo"
+                    label="Photo of the artwork"
+                    error={errors.photo}
+                  >
+                    <label
+                      htmlFor="photo"
+                      className={cn(
+                        "flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed p-6 text-center transition-colors hover:border-primary",
+                        errors.photo
+                          ? "border-destructive"
+                          : "border-foreground/20",
+                        preview && "p-3",
+                      )}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        choosePhoto(e.dataTransfer.files[0]);
+                      }}
+                    >
+                      {preview ? (
+                        <>
+                          {/* Small here: the big framed preview is beside the form. */}
+                          <span className="flex w-full items-center gap-4 text-left">
+                            <img
+                              src={preview}
+                              alt=""
+                              className="h-16 w-16 shrink-0 object-cover"
+                            />
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-medium">
+                                {photo?.name}
+                              </span>
+                              <span className="text-sm text-primary underline">
+                                Choose a different photo
+                              </span>
+                            </span>
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <UploadIcon />
+                          <span className="font-medium text-primary">
+                            Choose a photo
+                          </span>
+                          <span className="text-sm text-muted-foreground">
+                            or drag it here. A clear, well-lit photo works best.
+                          </span>
+                        </>
+                      )}
+                    </label>
+                    <input
+                      ref={fileInput}
+                      id="photo"
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      onChange={(e) => choosePhoto(e.target.files?.[0])}
+                    />
+                  </Field>
+
+                  <Field id="title" label="Title" error={errors.title}>
+                    <Input
+                      id="title"
+                      value={fields.title}
+                      onChange={(e) => set("title", e.target.value)}
+                    />
+                  </Field>
+
+                  <Field id="medium" label="What kind of work is it?" optional>
+                    <select
+                      id="medium"
+                      value={fields.medium}
+                      onChange={(e) => set("medium", e.target.value)}
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    >
+                      <option value="">Choose one</option>
+                      {MEDIUMS.map((m) => (
+                        <option key={m}>{m}</option>
+                      ))}
+                    </select>
+                  </Field>
+
+                  <Field id="story" label="The story behind it" optional>
+                    <Textarea
+                      id="story"
+                      rows={4}
+                      placeholder="What inspired it? How was it made? Anything your child wants people to know."
+                      value={fields.story}
+                      onChange={(e) => set("story", e.target.value)}
+                    />
+                  </Field>
+                </Section>
+
+                <Section title="Parent or guardian">
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field
+                      id="guardianName"
+                      label="Your name"
+                      error={errors.guardianName}
+                    >
+                      <Input
+                        id="guardianName"
+                        autoComplete="name"
+                        value={fields.guardianName}
+                        onChange={(e) => set("guardianName", e.target.value)}
+                      />
+                    </Field>
+                    <Field id="email" label="Email" error={errors.email}>
+                      <Input
+                        id="email"
+                        type="email"
+                        autoComplete="email"
+                        value={fields.email}
+                        onChange={(e) => set("email", e.target.value)}
+                      />
+                    </Field>
+                  </div>
+
+                  <div className="space-y-4 border-l-2 border-brass bg-paper p-4 text-sm leading-relaxed">
+                    <Check
+                      id="consent"
+                      checked={consent}
+                      onChange={(v) => {
+                        setConsent(v);
+                        setErrors((e) => ({ ...e, consent: undefined }));
+                      }}
+                    >
+                      I am this child's parent or legal guardian, and I give
+                      Aidea Foundation permission to show this artwork on its
+                      website, on social media and at its events.
+                    </Check>
+                    {errors.consent && (
+                      <p role="alert" className="text-destructive">
+                        {errors.consent}
+                      </p>
+                    )}
+                    <Check
+                      id="showName"
+                      checked={showName}
+                      onChange={setShowName}
+                    >
+                      It's OK to show my child's first name and age with the
+                      artwork.
+                    </Check>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    We only ask for your child's first name and age. Your email
+                    stays private and is used only about this submission.
+                  </p>
+                </Section>
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="mt-2 w-full text-base"
+                  disabled={status === "sending"}
+                >
+                  {status === "sending" ? "Sending..." : "Submit artwork"}
+                </Button>
+
+                {status === "failed" && (
+                  <div
+                    role="alert"
+                    className="mt-6 border-l-2 border-destructive bg-paper p-4 text-sm leading-relaxed"
+                  >
+                    Sorry, the artwork could not be sent. Please try again, or
+                    email the photo and details to{" "}
+                    <a
+                      href="mailto:connect@aideafoundation.org"
+                      className="text-primary underline"
+                    >
+                      connect@aideafoundation.org
+                    </a>
+                    .
+                  </div>
+                )}
+              </form>
+            )}
           </div>
 
-          {status === "sent" ? (
-            <div
-              role="status"
-              className="self-start border border-foreground/10 bg-white p-8 text-center md:p-12"
+          <p className="mt-8 text-sm leading-relaxed text-white/60">
+            Questions? Write to{" "}
+            <a
+              href="mailto:connect@aideafoundation.org"
+              className="text-white underline-offset-4 hover:underline"
             >
-              <p className="eyebrow">Submission received</p>
-              <h2 className="mt-4 text-3xl font-semibold text-primary">
-                Thank you, and thank {fields.artistName.trim() || "your artist"}
-                !
-              </h2>
-              <span className="rule mx-auto mt-6" />
-              <p className="mt-6 leading-relaxed text-foreground/80">
-                We've received "{fields.title.trim()}". We'll write to{" "}
-                {fields.email} if we have any questions or would like to feature
-                it.
-              </p>
-              <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-                <Button onClick={reset} variant="outline" size="lg">
-                  Submit another piece
-                </Button>
-                <Button asChild size="lg">
-                  <Link href="/donate">Support young artists</Link>
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <form
-              onSubmit={onSubmit}
-              noValidate
-              className="self-start border border-foreground/10 bg-white p-8 md:p-10"
+              connect@aideafoundation.org
+            </a>{" "}
+            or call{" "}
+            <a
+              href="tel:+18588332993"
+              className="text-white underline-offset-4 hover:underline"
             >
-              <Section title="About the artist">
-                <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
-                  <Field
-                    id="artistName"
-                    label="First name"
-                    error={errors.artistName}
-                  >
-                    <Input
-                      id="artistName"
-                      autoComplete="off"
-                      value={fields.artistName}
-                      onChange={(e) => set("artistName", e.target.value)}
-                    />
-                  </Field>
-                  <Field id="artistAge" label="Age" error={errors.artistAge}>
-                    <Input
-                      id="artistAge"
-                      type="number"
-                      inputMode="numeric"
-                      min={1}
-                      max={25}
-                      value={fields.artistAge}
-                      onChange={(e) => set("artistAge", e.target.value)}
-                    />
-                  </Field>
-                </div>
-              </Section>
-
-              <Section title="The artwork">
-                <Field
-                  id="photo"
-                  label="Photo of the artwork"
-                  error={errors.photo}
-                >
-                  <label
-                    htmlFor="photo"
-                    className={cn(
-                      "flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed p-6 text-center transition-colors hover:border-primary",
-                      errors.photo
-                        ? "border-destructive"
-                        : "border-foreground/20",
-                      preview && "p-3",
-                    )}
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      choosePhoto(e.dataTransfer.files[0]);
-                    }}
-                  >
-                    {preview ? (
-                      <>
-                        <img
-                          src={preview}
-                          alt="Preview of the chosen artwork"
-                          className="max-h-72 w-auto object-contain"
-                        />
-                        <span className="text-sm text-primary underline">
-                          Choose a different photo
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <UploadIcon />
-                        <span className="font-medium text-primary">
-                          Choose a photo
-                        </span>
-                        <span className="text-sm text-muted-foreground">
-                          or drag it here. A clear, well-lit photo works best.
-                        </span>
-                      </>
-                    )}
-                  </label>
-                  <input
-                    ref={fileInput}
-                    id="photo"
-                    type="file"
-                    accept="image/*"
-                    className="sr-only"
-                    onChange={(e) => choosePhoto(e.target.files?.[0])}
-                  />
-                </Field>
-
-                <Field id="title" label="Title" error={errors.title}>
-                  <Input
-                    id="title"
-                    value={fields.title}
-                    onChange={(e) => set("title", e.target.value)}
-                  />
-                </Field>
-
-                <Field id="medium" label="What kind of work is it?" optional>
-                  <select
-                    id="medium"
-                    value={fields.medium}
-                    onChange={(e) => set("medium", e.target.value)}
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                    <option value="">Choose one</option>
-                    {MEDIUMS.map((m) => (
-                      <option key={m}>{m}</option>
-                    ))}
-                  </select>
-                </Field>
-
-                <Field id="story" label="The story behind it" optional>
-                  <Textarea
-                    id="story"
-                    rows={4}
-                    placeholder="What inspired it? How was it made? Anything your child wants people to know."
-                    value={fields.story}
-                    onChange={(e) => set("story", e.target.value)}
-                  />
-                </Field>
-              </Section>
-
-              <Section title="Parent or guardian">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field
-                    id="guardianName"
-                    label="Your name"
-                    error={errors.guardianName}
-                  >
-                    <Input
-                      id="guardianName"
-                      autoComplete="name"
-                      value={fields.guardianName}
-                      onChange={(e) => set("guardianName", e.target.value)}
-                    />
-                  </Field>
-                  <Field id="email" label="Email" error={errors.email}>
-                    <Input
-                      id="email"
-                      type="email"
-                      autoComplete="email"
-                      value={fields.email}
-                      onChange={(e) => set("email", e.target.value)}
-                    />
-                  </Field>
-                </div>
-
-                <div className="space-y-4 border-l-2 border-brass bg-paper p-4 text-sm leading-relaxed">
-                  <Check
-                    id="consent"
-                    checked={consent}
-                    onChange={(v) => {
-                      setConsent(v);
-                      setErrors((e) => ({ ...e, consent: undefined }));
-                    }}
-                  >
-                    I am this child's parent or legal guardian, and I give Aidea
-                    Foundation permission to show this artwork on its website,
-                    on social media and at its events.
-                  </Check>
-                  {errors.consent && (
-                    <p role="alert" className="text-destructive">
-                      {errors.consent}
-                    </p>
-                  )}
-                  <Check
-                    id="showName"
-                    checked={showName}
-                    onChange={setShowName}
-                  >
-                    It's OK to show my child's first name and age with the
-                    artwork.
-                  </Check>
-                </div>
-              </Section>
-
-              <Button
-                type="submit"
-                size="lg"
-                className="mt-2 w-full text-base"
-                disabled={status === "sending"}
-              >
-                {status === "sending" ? "Sending..." : "Submit artwork"}
-              </Button>
-
-              {status === "failed" && (
-                <div
-                  role="alert"
-                  className="mt-6 border-l-2 border-destructive bg-paper p-4 text-sm leading-relaxed"
-                >
-                  Sorry, the artwork could not be sent. Please try again, or
-                  email the photo and details to{" "}
-                  <a
-                    href="mailto:connect@aideafoundation.org"
-                    className="text-primary underline"
-                  >
-                    connect@aideafoundation.org
-                  </a>
-                  .
-                </div>
-              )}
-            </form>
-          )}
+              858-833-2993
+            </a>
+            .
+          </p>
         </div>
+
+        <aside className="hidden self-start lg:sticky lg:top-28 lg:block lg:pt-4">
+          <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+            {status === "sent" ? "Received" : "Live preview"}
+          </p>
+          <PreviewFrame
+            image={preview}
+            title={fields.title.trim()}
+            credit={credit}
+          />
+        </aside>
       </div>
-    </>
+    </section>
+  );
+}
+
+/** The visitor's piece, framed and placarded like the art on the Art Show page. */
+function PreviewFrame({
+  image,
+  title,
+  credit,
+}: {
+  image: string | null;
+  title: string;
+  credit: string;
+}) {
+  return (
+    <figure className="relative mx-auto flex max-w-[16rem] flex-col items-center sm:max-w-xs">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-20 left-1/2 h-[80%] w-[170%] -translate-x-1/2"
+        style={{
+          background:
+            "radial-gradient(ellipse 50% 50% at 50% 50%, hsla(40, 90%, 72%, 0.18), transparent 100%)",
+        }}
+      />
+      <div className="relative w-full border-[10px] border-[#14110f] bg-white p-[9%] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.8)]">
+        {image ? (
+          <img
+            src={image}
+            alt="Your artwork, as it could look framed"
+            className="block h-auto max-h-[22rem] w-full object-contain"
+          />
+        ) : (
+          <div className="flex aspect-[4/5] flex-col items-center justify-center gap-3 border-2 border-dashed border-foreground/15 px-4 text-center text-sm text-muted-foreground">
+            <UploadIcon />
+            Your child's artwork appears here
+          </div>
+        )}
+      </div>
+      <figcaption className="relative mt-5 min-w-[11rem] bg-[#f4efe6] px-4 py-2 text-center text-[#2a2520] shadow-sm">
+        <span
+          className={cn(
+            "block font-serif text-sm italic leading-tight",
+            !title && "text-[#2a2520]/40",
+          )}
+        >
+          {title || "Title of the piece"}
+        </span>
+        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3a]">
+          {credit}
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
