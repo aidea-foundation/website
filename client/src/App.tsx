@@ -9,6 +9,7 @@ import OurWork from "@/pages/our-work";
 import ArtShow from "@/pages/art-show";
 import Contact from "@/pages/contact";
 import Donate from "@/pages/donate";
+import Submit from "@/pages/submit";
 import NotFound from "@/pages/not-found";
 
 // Every route here also needs a redirect in netlify.toml and a line in
@@ -37,6 +38,7 @@ function App() {
             <Route path="/art-show" component={ArtShow} />
             <Route path="/contact" component={Contact} />
             <Route path="/donate" component={Donate} />
+            <Route path="/submit" component={Submit} />
             <Route component={NotFound} />
           </Switch>
         </main>

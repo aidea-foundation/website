@@ -77,6 +77,13 @@ copy is what registers the form. **If you change field names in `contact-form.ts
 change them in the hidden form too — otherwise submissions stop arriving, with no error
 anywhere.**
 
+The artwork submission page (`pages/submit.tsx`, route `/submit`) works the same way,
+through a second hidden form named `artwork` in `client/index.html`. It uploads a photo,
+so that copy has `enctype="multipart/form-data"` and a file input named `photo`, and the
+page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the browser
+first because Netlify rejects a submission over 8 MB. Submissions, with the photo, appear
+under Forms in the Netlify dashboard; turn on an email notification there for `artwork`.
+
 **3. SEO.** (Resolved Dec 2026.) `client/index.html` has the title, meta description,
 keywords, canonical URL, social-share (Open Graph / Twitter) tags and JSON-LD structured
 data describing the Foundation as a 501(c)(3). `client/public/robots.txt` and
