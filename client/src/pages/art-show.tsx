@@ -123,7 +123,7 @@ export default function ArtShow() {
                 dark
                 tilt={tilts[i % tilts.length]}
                 delay={(i % 4) * 0.1}
-                className={i % 2 === 1 ? "lg:mt-12" : undefined}
+                className={`mx-auto w-full max-w-[200px] ${i % 2 === 1 ? "lg:mt-12" : ""}`}
               />
             ))}
           </div>

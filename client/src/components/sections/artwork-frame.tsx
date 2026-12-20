@@ -41,10 +41,10 @@ export default function ArtworkFrame({
       {dark && (
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-10 left-1/2 h-[75%] w-[150%] -translate-x-1/2 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+          className="pointer-events-none absolute -top-24 left-1/2 h-[80%] w-[170%] -translate-x-1/2 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(ellipse 50% 60% at 50% 0%, hsla(40, 90%, 75%, 0.28), transparent 70%)",
+              "radial-gradient(ellipse 50% 50% at 50% 50%, hsla(40, 90%, 72%, 0.2), transparent 100%)",
           }}
         />
       )}
