@@ -34,6 +34,7 @@ const WHAT_TO_SEND = [
   "Sculpture, clay and other 3D work",
   "Digital art and photography",
   "STEAM projects: inventions, robots, models and experiments",
+  "Work inspired by cultures and traditions from around the world",
 ];
 
 type Fields = {
@@ -174,8 +175,9 @@ export default function Submit() {
         eyebrow="Art Show & Submissions"
         title="Share your child's artwork"
       >
-        Every child has something to show the world. If your child has made
-        something they're proud of, a drawing, a sculpture, an invention, we'd
+        Part of our mission is giving students a platform to show their STEAM
+        projects and art, so their hard work and imagination get the recognition
+        they deserve. If your child has made something they're proud of, we'd
         love to see it.
       </PageHeader>
       <div className="bg-paper py-16 md:py-20">
@@ -198,6 +200,15 @@ export default function Submit() {
                 </li>
               ))}
             </ul>
+
+            <h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+              Every young artist is welcome
+            </h2>
+            <p className="mt-4 leading-relaxed text-foreground/80">
+              We especially want to celebrate kids with autism, ADHD and other
+              learning differences, children affected by domestic violence, and
+              students from underrepresented communities.
+            </p>
 
             <h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
               Your child's privacy
