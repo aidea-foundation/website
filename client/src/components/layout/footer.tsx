@@ -1,7 +1,11 @@
+import { Link } from "wouter";
+
 const links = [
-  { href: "/#about", label: "About" },
-  { href: "/#programs", label: "Our Work" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/our-work", label: "Our Work" },
+  { href: "/art-show", label: "Art Show & Submissions" },
+  { href: "/submit", label: "Submit Artwork" },
+  { href: "/contact", label: "Contact" },
   { href: "/donate", label: "Donate" },
 ];
 
@@ -21,14 +25,14 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/60">
-              Sections
+              Pages
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="hover:underline">
+                  <Link href={l.href} className="hover:underline">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -35,10 +35,35 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
 
-# The site has two client-side routes: "/" and "/donate" (wouter, App.tsx).
-# /donate has no file of its own, so serve the app shell for it. Listed
-# explicitly rather than as a /* catch-all so mistyped URLs still 404.
-# Add a line here for any new route, or deep links to it 404 on refresh.
+# Client-side routes (wouter, App.tsx). They have no files of their own, so
+# serve the app shell for each. Listed explicitly rather than as a /* catch-all
+# so mistyped URLs still 404. Add a line here for any new route, or deep links
+# to it 404 on refresh.
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/our-work"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/art-show"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/submit"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/donate"
   to = "/index.html"
