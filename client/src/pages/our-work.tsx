@@ -4,7 +4,17 @@ import PageHeader from "@/components/layout/page-header";
 import Reveal from "@/components/layout/reveal";
 import ProgramCard from "@/components/sections/program-card";
 import DonateBand from "@/components/sections/donate-band";
+import ArtworkFrame from "@/components/sections/artwork-frame";
+import { figures } from "@/content/site";
+import { artworks } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
+
+// Three pieces from the art show, hung in the showcase band below.
+const showcase = [
+  { artwork: artworks[1], tilt: -1.5 },
+  { artwork: artworks[0], tilt: 1 },
+  { artwork: artworks[3], tilt: -0.6 },
+];
 
 // Areas of work, described from what the Foundation has told us it does
 // (Dec 2026). Don't add named programs here until the Foundation confirms
@@ -74,10 +84,40 @@ export default function OurWork() {
 
   return (
     <>
-      <PageHeader eyebrow="Our Work" title="Learning by making, at every child's pace">
-        We support STEAM learning across San Diego, with a focus on children who are often left
-        out, and sponsor events such as art shows where students show their work.
+      <PageHeader
+        eyebrow="Our Work"
+        title={
+          <>
+            Every child learns differently.{" "}
+            <em className="font-normal text-brass">Every child can make something worth seeing.</em>
+          </>
+        }
+      >
+        We bring hands-on science, technology, engineering, art and math to children across San
+        Diego, shaped around kids who are often left out. Then we make sure what they create gets
+        an audience.
       </PageHeader>
+
+      {/* The Foundation's figures, straight after the header: proof before detail. */}
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-6xl px-6 py-12 md:py-14">
+          <dl className="grid gap-8 text-center sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
+            {figures.map((f) => (
+              <Reveal key={f.label} className="flex flex-col-reverse">
+                <dt className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
+                  {f.label}
+                </dt>
+                <dd className="font-serif text-5xl font-semibold text-brass-light md:text-6xl">
+                  {f.value}
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
+          <p className="mt-8 text-center text-sm text-primary-foreground/60">
+            Counted across the programs and community events the Foundation has sponsored.
+          </p>
+        </div>
+      </section>
 
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl space-y-20 px-6 md:space-y-28">
@@ -126,28 +166,52 @@ export default function OurWork() {
         </div>
       </section>
 
-      {/* The seventh part of the mission gets its own page. */}
-      <section className="bg-primary py-16 text-primary-foreground md:py-20">
-        <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
-              And then we hang it on the wall
+      {/* The seventh part of the mission: real student pieces from an art show,
+          hung on a light wall, with a way through to the art show page. */}
+      <section className="overflow-hidden py-20 md:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
+          <Reveal>
+            <p className="eyebrow">And then we hang it on the wall</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
+              What students make deserves an audience
+            </h2>
+            <span className="rule mt-6" />
+            <p className="mt-6 text-lg leading-relaxed text-foreground/80">
+              The Foundation sponsors art shows where students present their work to the public.
+              These pieces hung at one of them.
             </p>
-            <p className="mt-4 font-serif text-2xl leading-snug md:text-3xl">
-              What students make deserves an audience. Our art shows give them one.
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              For a child who is used to being described by what they find hard, standing next to
+              their own painting while strangers stop to look at it is a different kind of day.
             </p>
+            <Link
+              href="/art-show"
+              className="group mt-8 inline-flex h-12 items-center gap-3 border border-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              Visit the art show
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </Reveal>
+
+          <div className="grid grid-cols-3 items-start gap-4 sm:gap-8">
+            {showcase.map(({ artwork, tilt }, i) => (
+              <ArtworkFrame
+                key={artwork.image}
+                artwork={artwork}
+                tilt={tilt}
+                delay={i * 0.12}
+                className={i === 1 ? "mt-10" : undefined}
+                sizes="(min-width: 768px) 220px, 30vw"
+              />
+            ))}
           </div>
-          <Link
-            href="/art-show"
-            className="group inline-flex h-12 shrink-0 items-center gap-3 border border-brass-light px-7 text-xs font-semibold uppercase tracking-[0.15em] text-brass-light transition-colors hover:bg-brass-light hover:text-primary"
-          >
-            Visit the art show
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-          </Link>
-        </Reveal>
+        </div>
       </section>
 
-      <DonateBand />
+      <DonateBand title="Help the next child find what they're good at">
+        Your gift supports hands-on STEAM activities for children who are often left out, training
+        for the educators who lead them, and the art shows where students present their work.
+      </DonateBand>
     </>
   );
 }
