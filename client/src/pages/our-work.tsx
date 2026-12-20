@@ -40,11 +40,11 @@ const chapters: Chapter[] = [
       "Activities are easy to join, so nobody has to watch from the side before they get to try.",
     ],
     tone: "light",
-    // Free Unsplash photo by stem.T4L (unsplash.com/photos/jS8o8k-rVxI): robotics / STEM class.
-    // Stock, not the Foundation's own: swap for a real photo when there is one.
+    // A real student piece from a Foundation art show (Dec 2026), in place of
+    // the stock robotics photo. Swap for a photo of a real STEAM class when there is one.
     image: {
-      src: "https://images.unsplash.com/photo-1548295484-32f0ae046422?w=1200&q=80&auto=format&fit=crop",
-      alt: "Children building a robot in a STEM class",
+      src: "/images/student-work/patterned-collage.jpg",
+      alt: "Student artwork: a collage of patterned papers around a portrait of a woman in a golden gown",
     },
   },
   {
