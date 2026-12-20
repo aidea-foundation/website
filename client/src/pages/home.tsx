@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
 import StudentSpotlight from "@/components/sections/student-spotlight";
+import RecentPhotos from "@/components/sections/recent-photos";
 import DonateBand from "@/components/sections/donate-band";
 import { figures } from "@/content/site";
 
@@ -65,7 +66,9 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="py-20 md:py-28">
+      <RecentPhotos />
+
+      <section className="border-t border-foreground/10 py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal className="max-w-2xl">
             <p className="eyebrow">Explore</p>
