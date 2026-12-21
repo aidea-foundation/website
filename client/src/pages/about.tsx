@@ -10,7 +10,6 @@ import {
   Phone,
 } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
-import { showPhotos } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // The About page owns credibility: who the Foundation is, its 501(c)(3)
@@ -68,7 +67,7 @@ const commitments = [
   {
     icon: Landmark,
     title: "Federally recognized",
-    text: "A registered 501(c)(3) public charity. Our status and EIN are public record.",
+    text: "The IRS recognizes us as a 501(c)(3) public charity, and our EIN is public record.",
   },
   {
     icon: BadgeCheck,
@@ -78,7 +77,7 @@ const commitments = [
   {
     icon: MapPin,
     title: "Local and reachable",
-    text: "An office in San Diego, a phone number and an email address. Families and donors can contact us directly.",
+    text: "Our office is in San Diego, and you can reach us by phone or email.",
   },
 ];
 
@@ -111,12 +110,12 @@ export default function About() {
               About Aidea Foundation
             </p>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.08] md:text-6xl">
-              A registered charity for the kids who get overlooked
+              Fair ground for every kind of learner
             </h1>
             <span className="mt-8 block h-px w-16 bg-brass-light" />
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-              We are a San Diego nonprofit. We bring hands-on science, technology, engineering,
-              art and math to children, and we make sure the world sees what they create.
+              We bring hands-on science, technology, engineering, art and math to children, and
+              we make sure the world sees what they create.
             </p>
           </Reveal>
 
@@ -146,41 +145,22 @@ export default function About() {
         </div>
       </header>
 
-      {/* Who we are: an editorial spread, photo first, with a short mission
-          line that hands off to Our Work for the full statement. */}
+      {/* Who we are: a short mission line that hands off to Our Work for the
+          full statement. */}
       <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
+        <div className="mx-auto max-w-3xl px-6">
           <Reveal>
-            <figure className="mx-auto max-w-sm">
-              <div className="relative">
-                <div
-                  aria-hidden
-                  className="absolute -left-4 -top-4 h-full w-full border border-brass/50"
-                />
-                <img
-                  src={showPhotos.visitor.image}
-                  alt={showPhotos.visitor.alt}
-                  className="relative aspect-[3/4] w-full object-cover shadow-lg"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-4 text-sm text-muted-foreground">
-                Student artwork on display at an art show sponsored by the Foundation.
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={0.15}>
             <p className="eyebrow">Who we are</p>
             <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
-              Every child has abilities worth seeing
+              Different minds, different strengths
             </h2>
             <span className="rule mt-6" />
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">
               <p>
-                Aidea Foundation exists for children who are too often left out: kids with autism
-                or ADHD, kids affected by domestic violence, and children from underrepresented
-                groups. We use science, technology, engineering, art and math to help them learn,
+                Children have different strengths, but most classrooms are set up for one kind of
+                learner. We build our work around kids with autism or ADHD, kids affected by
+                domestic violence and children from underrepresented groups, so the setting fits
+                them. We use science, technology, engineering, art and math to help them learn,
                 heal and show what they can do.
               </p>
               <p>
@@ -214,12 +194,12 @@ export default function About() {
           <Reveal className="max-w-2xl">
             <p className="eyebrow">Accountability</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-5xl">
-              Official, registered, and open about it.
+              The facts, and where to check them
             </h2>
             <span className="rule mt-6" />
             <p className="mt-8 text-lg leading-relaxed text-foreground/80">
-              Giving to a charity is an act of trust. These are the facts behind ours, and our
-              records are open to anyone who asks.
+              Our 501(c)(3) status is on public record with the IRS, and we will send copies of
+              our filings to anyone who asks.
             </p>
           </Reveal>
 
@@ -262,7 +242,7 @@ export default function About() {
                 <FileText className="h-5 w-5 text-brass-light" aria-hidden />
               </div>
               <p className="mt-5 text-sm leading-relaxed text-primary-foreground/70">
-                The documents behind our status, open to donors, families and the public.
+                Ask us for a copy, or look us up on IRS.gov.
               </p>
               <ul className="mt-4">
                 {documents.map((d) => (

@@ -37,14 +37,15 @@ const chapters: Chapter[] = [
     title: "Learning starts with the hands",
     text: [
       "Children meet science, technology, engineering, art and math by building, drawing and testing their own ideas.",
-      "Activities are easy to join, so nobody has to watch from the side before they get to try.",
+      "Activities are easy to join, wherever a child is starting from.",
     ],
     tone: "light",
-    // Free Unsplash photo by stem.T4L (unsplash.com/photos/jS8o8k-rVxI): robotics / STEM class.
-    // Stock, not the Foundation's own: swap for a real photo when there is one.
+    // Free stock photo by Vanessa Loring on Pexels (Pexels License, free to use;
+    // pexels.com/photo/7869087), downloaded at 1600px. Robotics kits, no brand
+    // logos. Not the Foundation's own: swap for a real photo when there is one.
     image: {
-      src: "https://images.unsplash.com/photo-1548295484-32f0ae046422?w=1200&q=80&auto=format&fit=crop",
-      alt: "Children building a robot in a STEM class",
+      src: "/images/robotics-class.jpg",
+      alt: "Three students building and wiring robots together at a classroom table",
     },
   },
   {
@@ -52,10 +53,10 @@ const chapters: Chapter[] = [
     area: "Inclusive Learning for Special Needs",
     statement:
       "Tailor programs to embrace kids with Autism, ADHD, and those affected by domestic violence, ensuring an inclusive, supportive environment that caters to diverse learning needs.",
-    title: "The lesson bends, not the child",
+    title: "Lessons that fit how each child learns",
     text: [
-      "We plan around kids with autism and ADHD and kids affected by domestic violence.",
-      "The pace, the room and the kind of help all change to suit the child in front of us.",
+      "Kids with autism or ADHD have real strengths that a typical classroom often isn't set up to use. Kids affected by domestic violence may need a calmer, more predictable space.",
+      "So we change the pace, the room and the kind of support to suit each child.",
     ],
     tone: "dark",
   },
@@ -64,10 +65,10 @@ const chapters: Chapter[] = [
     area: "Support for Underrepresented Groups",
     statement:
       "Break barriers for underrepresented and marginalized groups, offering them opportunities to explore and excel in STEAM fields.",
-    title: "A seat for kids who rarely get one",
+    title: "Room for everyone in STEAM",
     text: [
-      "Many children never get a real chance at science, technology or the arts.",
-      "We make room for kids from underrepresented and marginalized groups to explore those fields and do well in them.",
+      "Who gets into science, technology and the arts still depends a lot on background and circumstance.",
+      "We work to remove those barriers, so kids from underrepresented and marginalized groups can explore these fields and do well in them.",
     ],
     tone: "light",
   },
@@ -118,11 +119,6 @@ const chapters: Chapter[] = [
       "We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
     ],
     tone: "light",
-    // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
-    image: {
-      src: "/images/art-show.jpg",
-      alt: "A visitor looking at student artwork hung on a gallery wall at an art show",
-    },
   },
 ];
 
@@ -242,7 +238,7 @@ export default function OurWork() {
       {/* The page opens with the official mission statement's title. */}
       <PageHeader eyebrow="Our Work" title="Empowering Through STEAM">
         Our mission has seven parts. Each one is below, in the statement's own words, with what it
-        means for the children we serve.
+        looks like in practice.
       </PageHeader>
 
       {/* An index of the seven parts: jump straight to any of them. */}
@@ -275,8 +271,8 @@ export default function OurWork() {
       ))}
 
       <DonateBand title="Help bring all seven to more children">
-        Your gift supports hands-on STEAM activities for children who are often left out, training
-        for the educators who lead them, and the art shows where students present their work.
+        Your gift supports hands-on STEAM activities, training for the educators who lead them,
+        and the art shows where students present their work.
       </DonateBand>
     </>
   );

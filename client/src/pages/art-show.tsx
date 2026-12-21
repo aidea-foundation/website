@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artworks, showPhotos } from "@/content/student-work";
+import { artworks } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // Small, hand-picked offsets so the wall looks hung by a person.
@@ -17,7 +17,7 @@ const steps = [
   {
     icon: Mail,
     title: "Send it to us",
-    text: "Add your child's first name, their age and a line about the piece, in their words if they'd like.",
+    text: "Add a line about the piece if you'd like, in your child's words. We don't need their name.",
   },
   {
     icon: ShieldCheck,
@@ -61,8 +61,7 @@ export default function ArtShow() {
             </div>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
               The Foundation sponsors art shows where children present their work to the public.
-              Families, teachers and neighbours come to look, and the kids get to be the artists
-              everyone came to see.
+              Families, teachers and neighbours come to see the work.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               {hasArt && (
@@ -93,40 +92,20 @@ export default function ArtShow() {
         </div>
       </header>
 
-      {/* The show itself: two real photos from the gallery, beside the story. */}
+      {/* The show itself. */}
       <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-2 md:gap-20">
-          <Reveal className="relative mx-auto w-full max-w-md md:max-w-none">
-            <div className="relative grid grid-cols-5 gap-4">
-              <img
-                src={showPhotos.visitor.image}
-                alt={showPhotos.visitor.alt}
-                className="col-span-3 aspect-[3/4] w-full object-cover shadow-xl"
-              />
-              <img
-                src={showPhotos.wall.image}
-                alt={showPhotos.wall.alt}
-                loading="lazy"
-                className="col-span-2 mt-16 aspect-[3/4] w-full object-cover shadow-xl"
-              />
-              <div
-                aria-hidden
-                className="absolute -bottom-5 -left-5 -z-10 h-2/3 w-2/3 border border-brass/50"
-              />
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal>
             <p className="eyebrow">The show</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
-              A label says what a child can't do. <em className="font-normal text-brass">A frame says what they can.</em>
+              Student work, <em className="font-normal text-brass">shown in public</em>
             </h2>
             <span className="rule mt-6" />
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/80">
               <p>
-                Showcasing student work is part of our mission. A drawing on a gallery wall tells
-                families, teachers and neighbours more about a child than any diagnosis, and it
-                gives the child an audience of their own.
+                Showcasing student work is part of our mission. A show gives students a real
+                audience for what they have made, and a chance to see their own work framed on a
+                wall.
               </p>
               <p>
                 We are glad to collaborate with The Artist Lab San Diego, a children's art studio

@@ -31,7 +31,7 @@ export default function Donate() {
   usePageMeta({
     title: "Donate | Aidea Foundation",
     description:
-      "Help Aidea Foundation empower San Diego children through STEAM. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
+      "Support hands-on STEAM learning from Aidea Foundation in San Diego. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
     path: "/donate",
   });
 
@@ -57,13 +57,13 @@ export default function Donate() {
         <div>
           <p className="eyebrow">Support the Foundation</p>
           <h1 className="mt-4 text-4xl font-semibold text-primary md:text-5xl">
-            Help a child discover what they can do
+            Support hands-on STEAM learning
           </h1>
           <span className="rule mt-6" />
           <p className="mt-6 text-lg leading-relaxed text-foreground/80">
-            Aidea Foundation brings hands-on science, technology, engineering, art and math to
-            children across our community, especially kids who are often left out. Every gift,
-            large or small, helps.
+            Gifts fund hands-on science, technology, engineering, art and math in settings that
+            fit how each child learns, along with the educators who lead them and the art shows
+            where students present their work.
           </p>
 
           <h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
