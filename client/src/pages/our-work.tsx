@@ -40,11 +40,12 @@ const chapters: Chapter[] = [
       "Activities are easy to join, so nobody has to watch from the side before they get to try.",
     ],
     tone: "light",
-    // Free Unsplash photo by stem.T4L (unsplash.com/photos/jS8o8k-rVxI): robotics / STEM class.
-    // Stock, not the Foundation's own: swap for a real photo when there is one.
+    // Free stock photo by Vanessa Loring on Pexels (Pexels License, free to use;
+    // pexels.com/photo/7869087), downloaded at 1600px. Robotics kits, no brand
+    // logos. Not the Foundation's own: swap for a real photo when there is one.
     image: {
-      src: "https://images.unsplash.com/photo-1548295484-32f0ae046422?w=1200&q=80&auto=format&fit=crop",
-      alt: "Children building a robot in a STEM class",
+      src: "/images/robotics-class.jpg",
+      alt: "Three students building and wiring robots together at a classroom table",
     },
   },
   {
