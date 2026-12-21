@@ -18,13 +18,14 @@ export default function Hero() {
           </h1>
           <span className="mt-8 block h-px w-16 bg-brass" />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/80">
-            Aidea Foundation is a San Diego nonprofit that brings hands-on science, technology,
-            engineering, art and math to children across our community, with a special focus
-            on kids who are often left out.
+            Kids think and learn in different ways, yet most classrooms are built for just one
+            of them. Aidea Foundation offers hands-on science, technology, engineering, art and
+            math in settings shaped around how each child learns, so everyone starts on fair
+            ground.
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-foreground/70">
-            Our work spans hands-on STEAM learning, therapeutic activities, support for the
-            educators who teach these children, and public showcases of their work.
+            We also use STEAM activities therapeutically, train the educators who lead them, and
+            sponsor shows where students present what they make.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Button asChild size="lg" className="px-8">

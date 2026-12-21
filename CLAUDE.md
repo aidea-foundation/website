@@ -17,8 +17,11 @@ needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
 `/#programs` and `/#contact` links are forwarded by `pages/home.tsx`.
 
-Student artwork lives in `client/src/content/student-work.ts`, with its rules: never add a
-child's name, age or words without the family's permission.
+Student artwork lives in `client/src/content/student-work.ts`. **The list is empty
+for now:** the Foundation took the artwork photos down in December 2026 over
+permission/copyright, and the home spotlight and Art Show gallery hide themselves while
+it is empty. Only add a piece once the Foundation has permission to publish it. Every
+placard reads "Student artwork": the Foundation asked for no names, ages or titles.
 
 There is no backend. The Express server, Drizzle ORM, Postgres schema and Passport login
 code that came with the Replit template were never wired up and have been deleted. You do
