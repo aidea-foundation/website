@@ -85,7 +85,10 @@ through a second hidden form named `artwork` in `client/index.html`. It uploads 
 so that copy has `enctype="multipart/form-data"` and a file input named `photo`, and the
 page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the browser
 first because Netlify rejects a submission over 8 MB. Submissions, with the photo, appear
-under Forms in the Netlify dashboard; turn on an email notification there for `artwork`.
+under Forms in the Netlify dashboard. To have them emailed, add an email notification for
+`artwork` under **Forms > Submission notifications**; the address must belong to a Netlify
+team member or confirm Netlify's confirmation email. The parent's `email` field becomes the
+Reply-To, so replying to a notification reaches the family.
 
 **3. SEO.** (Resolved Dec 2026.) `client/index.html` has the title, meta description,
 keywords, canonical URL, social-share (Open Graph / Twitter) tags and JSON-LD structured

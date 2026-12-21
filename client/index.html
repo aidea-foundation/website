@@ -84,6 +84,7 @@
     <!-- Hidden copy of the artwork submission form (pages/submit.tsx), for the
          same reason. Keep field names in sync with submit.tsx. -->
     <form name="artwork" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input type="hidden" name="subject" value="New artwork submission (%{submissionId})" />
       <input type="number" name="artistAge" />
       <input type="text" name="title" />
       <input type="text" name="medium" />

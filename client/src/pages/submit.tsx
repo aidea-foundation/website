@@ -136,6 +136,8 @@ export default function Submit() {
       }
       const body = new FormData();
       body.append("form-name", FORM_NAME);
+      // Subject line of the notification email Netlify sends for each submission.
+      body.append("subject", "New artwork submission (%{submissionId})");
       for (const [key, value] of Object.entries(fields))
         body.append(key, value.trim());
       body.append("consent", "yes");
