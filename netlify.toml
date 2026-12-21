@@ -65,6 +65,11 @@
   status = 200
 
 [[redirects]]
+  from = "/stay-in-the-loop"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/donate"
   to = "/index.html"
   status = 200
