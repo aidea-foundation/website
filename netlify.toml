@@ -50,9 +50,20 @@
   status = 200
 
 [[redirects]]
-  from = "/art-show"
+  from = "/events"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/events/autism-art-show"
+  to = "/index.html"
+  status = 200
+
+# The art show page moved under Events (Dec 2026). Keep old links working.
+[[redirects]]
+  from = "/art-show"
+  to = "/events/autism-art-show"
+  status = 301
 
 [[redirects]]
   from = "/submit"

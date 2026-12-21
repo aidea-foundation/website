@@ -11,15 +11,16 @@ kind that matter on a real charity's website.
 ## What this actually is
 
 **A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
-`/` (home: hero, Student Spotlight, figures), `/about`, `/our-work`, `/art-show`,
-`/submit`, `/contact` and `/donate`, one file each in `client/src/pages/`. **A new route
+`/` (home: hero, Student Spotlight, figures), `/about`, `/our-work`, `/events` (with the
+current event, `/events/autism-art-show`), `/submit`, `/contact` and `/donate`, one file
+each in `client/src/pages/`. The old `/art-show` address redirects to the art show event. **A new route
 needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
 `/#programs` and `/#contact` links are forwarded by `pages/home.tsx`.
 
 Student artwork lives in `client/src/content/student-work.ts`. **The list is empty
 for now:** the Foundation took the artwork photos down in December 2026 over
-permission/copyright, and the home spotlight and Art Show gallery hide themselves while
+permission/copyright, and the home spotlight and the art show event gallery hide themselves while
 it is empty. Only add a piece once the Foundation has permission to publish it. Every
 placard reads "Student artwork": the Foundation asked for no names, ages or titles.
 

@@ -1,10 +1,10 @@
 // Student artwork shown in the Student Spotlight (home page) and on the
-// Art Show page.
+// Autism Art Show event page (/events/autism-art-show).
 //
 // Photos supplied by the Foundation (Daniel, Dec 2026), each straightened and
 // cropped to just the artwork. To add a piece: put a straight-on JPG (around
 // 1600px on its longest side) in client/public/images/student-work/ and add an
-// entry below. Order here is the order on the Art Show page.
+// entry below. Order here is the order on the event page.
 //
 // Only add a piece once the Foundation has permission to publish it.
 //
@@ -21,7 +21,7 @@ export interface Artwork {
 }
 
 // Empty for now: the Foundation took the artwork photos down (Dec 2026) while it
-// sorts out permission to publish them. The home spotlight and the Art Show
+// sorts out permission to publish them. The home spotlight and the event
 // page hide their artwork while this list is empty. The removed photos and
 // their descriptions are in git history (commit before "Take the student
 // artwork off the site").

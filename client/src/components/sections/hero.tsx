@@ -37,7 +37,7 @@ export default function Hero() {
               variant="outline"
               className="border-primary bg-white/70 px-8 text-primary hover:bg-primary hover:text-primary-foreground"
             >
-              <Link href="/art-show">See Student Art</Link>
+              <Link href="/events">See Our Events</Link>
             </Button>
           </div>
         </div>

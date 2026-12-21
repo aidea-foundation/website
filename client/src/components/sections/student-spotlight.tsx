@@ -88,10 +88,10 @@ export default function StudentSpotlight() {
             </Link>
             <div className="flex flex-col gap-3 text-sm sm:flex-row sm:justify-between">
               <Link
-                href="/art-show"
+                href="/events/autism-art-show"
                 className="group inline-flex items-center gap-2 text-white/80 hover:text-white"
               >
-                About our art shows
+                About the Autism Art Show
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
               <Link
