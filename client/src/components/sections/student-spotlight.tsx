@@ -42,14 +42,13 @@ export default function StudentSpotlight() {
             id="spotlight-heading"
             className="mt-6 text-4xl font-semibold leading-[1.1] md:text-[3.5rem]"
           >
-            Every child has something
+            Student work,
             <br className="hidden md:block" />{" "}
-            <em className="font-normal text-brass-light">worth hanging on the wall.</em>
+            <em className="font-normal text-brass-light">on a real gallery wall.</em>
           </h2>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/75">
             Aidea Foundation sponsors art shows where students' work goes up for the public to
-            see. For a child who is used to being described by what they find hard, a
-            gallery wall says something different: <em className="text-white">look what I made.</em>
+            see, framed and hung the way any exhibition would be.
           </p>
         </Reveal>
 
@@ -72,12 +71,11 @@ export default function StudentSpotlight() {
         <Reveal className="mt-16 grid items-center gap-10 border-t border-white/15 pt-14 md:grid-cols-[3fr_2fr] md:gap-16">
           <div>
             <p className="font-serif text-2xl leading-snug text-white md:text-3xl">
-              When a child's work goes up on a wall, their family sees it, their teachers see it,
-              and most of all, <span className="text-brass-light">the child sees it.</span>
+              Help fund <span className="text-brass-light">the next show.</span>
             </p>
             <p className="mt-5 leading-relaxed text-white/65">
-              Your gift brings hands-on STEAM and art to more children, and keeps putting on shows
-              where these kids are the artists everyone came to see.
+              Gifts pay for our art shows and for the hands-on STEAM and art activities behind
+              them.
             </p>
           </div>
           <div className="flex flex-col gap-4">

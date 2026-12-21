@@ -20,7 +20,7 @@ const explore = [
     href: "/about",
     eyebrow: "About Us",
     title: "Who we are",
-    text: "A registered San Diego charity built around the children who most often get left out.",
+    text: "How to check our 501(c)(3) status and request our records.",
   },
   {
     href: "/our-work",
@@ -32,13 +32,13 @@ const explore = [
     href: "/art-show",
     eyebrow: "Art Show & Submissions",
     title: "See the show",
-    text: "Walk the gallery wall, and find out how to share your own child's artwork.",
+    text: "Photos from our art shows, and how to share your own child's artwork.",
   },
   {
     href: "/donate",
     eyebrow: "Donate",
     title: "Give today",
-    text: "A tax-deductible gift puts STEAM, and a stage, within reach of more children.",
+    text: "Tax-deductible gifts pay for STEAM activities, educator training and art shows.",
     featured: true,
   },
 ];
@@ -77,7 +77,7 @@ export default function Home() {
         <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
           <p className="max-w-3xl font-serif text-2xl leading-snug md:text-4xl">
             Our mission is <em className="text-brass-light">Empowering Through STEAM</em>: hands-on
-            learning that reaches every child, especially the ones most often left out.
+            learning that fits the many different ways children think.
           </p>
           <Link
             href="/our-work"
