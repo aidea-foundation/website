@@ -3,7 +3,7 @@ import { Link } from "wouter";
 const links = [
   { href: "/about", label: "About" },
   { href: "/our-work", label: "Our Work" },
-  { href: "/art-show", label: "Art Show & Submissions" },
+  { href: "/events", label: "Events" },
   { href: "/submit", label: "Submit Artwork" },
   { href: "/contact", label: "Contact" },
   { href: "/donate", label: "Donate" },

@@ -29,10 +29,10 @@ const explore = [
     text: "Hands-on science, technology, engineering, art and math, paced for each child.",
   },
   {
-    href: "/art-show",
-    eyebrow: "Art Show & Submissions",
-    title: "See the show",
-    text: "Photos from our art shows, and how to share your own child's artwork.",
+    href: "/events",
+    eyebrow: "Events",
+    title: "What's on",
+    text: "Our current event, the Autism Art Show, and how to take part.",
   },
   {
     href: "/donate",

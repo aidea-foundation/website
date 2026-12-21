@@ -26,17 +26,19 @@ const steps = [
   },
 ];
 
-export default function ArtShow() {
+// The current event, reached from Events (/events). It used to live at
+// /art-show; netlify.toml and App.tsx send that old address here.
+export default function AutismArtShow() {
   // The poster collage and the gallery wall only appear once artwork is listed
   // in content/student-work.ts (it is empty for now).
   const poster = artworks.slice(0, 3);
   const hasArt = artworks.length > 0;
 
   usePageMeta({
-    title: "Art Show & Submissions | Aidea Foundation",
+    title: "Autism Art Show | Events | Aidea Foundation",
     description:
-      "Student artwork from art shows sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity, and how families can submit their child's art.",
-    path: "/art-show",
+      "The Autism Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to anyone with a disability, including people who have never made art before.",
+    path: "/events/autism-art-show",
   });
 
   return (
@@ -47,11 +49,14 @@ export default function ArtShow() {
           className={`mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 ${poster.length === 3 ? "md:grid-cols-[1.1fr_1fr]" : ""}`}
         >
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brass">
-              Exhibition &middot; San Diego
-            </p>
+            <Link
+              href="/events"
+              className="text-xs font-semibold uppercase tracking-[0.3em] text-brass hover:text-primary"
+            >
+              Events &middot; Current event
+            </Link>
             <h1 className="mt-6 font-serif text-5xl font-semibold leading-[0.95] text-primary md:text-7xl">
-              Student
+              Autism
               <br />
               <em className="font-normal text-brass">Art Show</em>
             </h1>
@@ -60,8 +65,9 @@ export default function ArtShow() {
               Presented by Aidea Foundation
             </div>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
-              The Foundation sponsors art shows where children present their work to the public.
-              Families, teachers and neighbours come to see the work.
+              An art show sponsored by Aidea Foundation, where artists with autism and other
+              disabilities present their work to the public. Families, teachers and neighbours come
+              to see it.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               {hasArt && (
@@ -114,6 +120,26 @@ export default function ArtShow() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* Who can take part. Daniel (Dec 2026): open to anyone with a disability,
+          art experience or not. */}
+      <section
+        aria-labelledby="who-heading"
+        className="border-y border-brass/25 bg-primary py-16 text-primary-foreground md:py-20"
+      >
+        <Reveal className="mx-auto max-w-3xl px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-light">
+            Who can take part
+          </p>
+          <h2 id="who-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-4xl">
+            Anyone with a disability, whether or not they've made art before
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-primary-foreground/80">
+            You don't need to know how to draw or paint to be in the show. If you've never tried
+            making art, give it a shot. We'd love to see what you come up with.
+          </p>
+        </Reveal>
       </section>
 
       {/* On the wall: every piece we have, on a pale museum wall. */}

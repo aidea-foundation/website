@@ -211,10 +211,10 @@ function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
           </div>
           {chapter.id === "showcase" && (
             <Link
-              href="/art-show"
+              href="/events/autism-art-show"
               className="group mt-8 inline-flex items-center gap-2 border-b border-brass pb-1 text-sm font-semibold uppercase tracking-[0.12em] text-primary hover:text-brass"
             >
-              Visit the art show
+              See the Autism Art Show
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           )}
