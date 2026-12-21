@@ -19,15 +19,7 @@ export interface RecentPhoto {
   date?: string;
 }
 
-export const recentPhotos: RecentPhoto[] = [
-  {
-    image: "/images/student-work/visitor-at-show.jpg",
-    alt: "A visitor studying rows of framed student drawings and paintings at an art show",
-    caption: "A visitor takes in the student gallery wall",
-  },
-  {
-    image: "/images/student-work/gallery-wall.jpg",
-    alt: "Student paintings of animals, food and cities hung beneath a painted mural",
-    caption: "Student paintings at our art show",
-  },
-];
+// Empty for now: the two art-show photos that were here showed student artwork,
+// which the Foundation took down over permission (Dec 2026). The strip hides
+// itself while this list is empty.
+export const recentPhotos: RecentPhoto[] = [];

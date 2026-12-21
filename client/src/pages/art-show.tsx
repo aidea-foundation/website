@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
-import { artworks, showPhotos } from "@/content/student-work";
+import { artworks } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // Small, hand-picked offsets so the wall looks hung by a person.
@@ -92,30 +92,10 @@ export default function ArtShow() {
         </div>
       </header>
 
-      {/* The show itself: two real photos from the gallery, beside the story. */}
+      {/* The show itself. */}
       <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-2 md:gap-20">
-          <Reveal className="relative mx-auto w-full max-w-md md:max-w-none">
-            <div className="relative grid grid-cols-5 gap-4">
-              <img
-                src={showPhotos.visitor.image}
-                alt={showPhotos.visitor.alt}
-                className="col-span-3 aspect-[3/4] w-full object-cover shadow-xl"
-              />
-              <img
-                src={showPhotos.wall.image}
-                alt={showPhotos.wall.alt}
-                loading="lazy"
-                className="col-span-2 mt-16 aspect-[3/4] w-full object-cover shadow-xl"
-              />
-              <div
-                aria-hidden
-                className="absolute -bottom-5 -left-5 -z-10 h-2/3 w-2/3 border border-brass/50"
-              />
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
+        <div className="mx-auto max-w-3xl px-6">
+          <Reveal>
             <p className="eyebrow">The show</p>
             <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl">
               Student work, <em className="font-normal text-brass">shown in public</em>

@@ -10,7 +10,6 @@ import {
   Phone,
 } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
-import { showPhotos } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // The About page owns credibility: who the Foundation is, its 501(c)(3)
@@ -146,31 +145,11 @@ export default function About() {
         </div>
       </header>
 
-      {/* Who we are: an editorial spread, photo first, with a short mission
-          line that hands off to Our Work for the full statement. */}
+      {/* Who we are: a short mission line that hands off to Our Work for the
+          full statement. */}
       <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
+        <div className="mx-auto max-w-3xl px-6">
           <Reveal>
-            <figure className="mx-auto max-w-sm">
-              <div className="relative">
-                <div
-                  aria-hidden
-                  className="absolute -left-4 -top-4 h-full w-full border border-brass/50"
-                />
-                <img
-                  src={showPhotos.visitor.image}
-                  alt={showPhotos.visitor.alt}
-                  className="relative aspect-[3/4] w-full object-cover shadow-lg"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="mt-4 text-sm text-muted-foreground">
-                Student artwork on display at an art show sponsored by the Foundation.
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={0.15}>
             <p className="eyebrow">Who we are</p>
             <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
               Different minds, different strengths
