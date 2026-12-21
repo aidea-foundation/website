@@ -164,10 +164,31 @@ export default function About() {
                 heal and show what they can do.
               </p>
               <p>
-                We sponsor art shows where students present their work to the public, and we are
-                glad to collaborate with The Artist Lab San Diego, a children's art studio that is
-                a valued part of our community.
+                We sponsor events where students present their work to the public, such as our{" "}
+                <Link href="/events/autism-art-show" className="text-brass underline-offset-4 hover:underline">
+                  Autism Art Show
+                </Link>
+                .
               </p>
+            </div>
+            {/* Daniel (Dec 2026): About must say we work with The Artist Lab. Keep it modest. */}
+            <div className="mt-10 border border-foreground/10 bg-paper p-6 md:p-8">
+              <p className="eyebrow">Working with</p>
+              <h3 className="mt-3 font-serif text-2xl font-semibold text-primary">
+                The Artist Lab San Diego
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-foreground/80">
+                A children's art studio and a valued part of our community. We're grateful to
+                work with them.
+              </p>
+              <a
+                href="https://theartistlabsd.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-sm font-semibold uppercase tracking-[0.12em] text-brass hover:text-primary"
+              >
+                Visit The Artist Lab
+              </a>
             </div>
             <div className="mt-10 border-l-2 border-brass pl-6">
               <p className="font-serif text-2xl leading-snug text-primary">
