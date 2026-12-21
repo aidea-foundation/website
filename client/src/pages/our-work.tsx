@@ -119,11 +119,6 @@ const chapters: Chapter[] = [
       "We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
     ],
     tone: "light",
-    // Art wall at an art show, photo supplied by the Foundation (Dec 2026).
-    image: {
-      src: "/images/art-show.jpg",
-      alt: "A visitor looking at student artwork hung on a gallery wall at an art show",
-    },
   },
 ];
 

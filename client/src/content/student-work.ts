@@ -33,15 +33,3 @@ export const artwork = (id: string): Artwork => {
   if (!a) throw new Error(`No artwork with id "${id}"`);
   return a;
 };
-
-/** Photos of the gallery walls at the show the pieces came from. */
-export const showPhotos = {
-  wall: {
-    image: "/images/student-work/gallery-wall.jpg",
-    alt: "A gallery wall at a student art show, hung with paintings of animals, food and cities beneath a painted mural",
-  },
-  visitor: {
-    image: "/images/student-work/visitor-at-show.jpg",
-    alt: "A visitor studying rows of framed student drawings and paintings at an art show",
-  },
-};
