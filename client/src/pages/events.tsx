@@ -29,7 +29,7 @@ export default function Events() {
 
   return (
     <>
-      <PageHeader eyebrow="Events" title="Events">
+      <PageHeader title="Events">
         The Foundation sponsors events where students learn, make things and show what they've
         made to the public.
       </PageHeader>
@@ -37,8 +37,7 @@ export default function Events() {
       <section aria-labelledby="current-heading" className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow">Now</p>
-            <h2 id="current-heading" className="mt-4 text-3xl font-semibold md:text-5xl">
+            <h2 id="current-heading" className="text-3xl font-semibold md:text-5xl">
               Current
             </h2>
             <span className="rule mt-6" />

@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
-import StudentSpotlight from "@/components/sections/student-spotlight";
 import RecentPhotos from "@/components/sections/recent-photos";
 import { figures } from "@/content/site";
 
@@ -15,30 +14,28 @@ const legacyAnchors: Record<string, string> = {
   "#contact": "/contact",
 };
 
+// One heading and one plain sentence per card. The Foundation asked for no
+// label-plus-title pairs here: they read as filler.
 const explore = [
   {
     href: "/about",
-    eyebrow: "About Us",
-    title: "Who we are",
-    text: "How to check our 501(c)(3) status and request our records.",
+    title: "About Us",
+    text: "Who we are, the kids we work with and our nonprofit records.",
   },
   {
     href: "/our-work",
-    eyebrow: "Our Work",
-    title: "How we teach",
-    text: "Hands-on science, technology, engineering, art and math, paced for each child.",
+    title: "Our Work",
+    text: "Kids learn science, technology, engineering, art and math by making things.",
   },
   {
     href: "/events",
-    eyebrow: "Events",
-    title: "What's on",
+    title: "Events",
     text: "Our current event, the Autism Art Show, and how to take part.",
   },
   {
     href: "/donate",
-    eyebrow: "Donate",
-    title: "Give today",
-    text: "Tax-deductible gifts pay for STEAM activities, educator training and art shows.",
+    title: "Donate",
+    text: "Tax-deductible gifts help pay for our STEAM activities, educator training and art shows.",
     featured: true,
   },
 ];
@@ -55,9 +52,7 @@ export default function Home() {
     <div className="w-full">
       <Hero />
 
-      <StudentSpotlight />
-
-      {/* The figures, as a quiet band after the spotlight. Supplied by the
+      {/* The figures, as a quiet band after the hero. Supplied by the
           Foundation (Daniel, Dec 2026); see content/site.tsx. */}
       <section aria-label="Our reach" className="border-b border-brass/20 bg-paper">
         <Reveal className="mx-auto grid max-w-6xl divide-y divide-brass/20 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -75,9 +70,9 @@ export default function Home() {
       {/* One line of the mission; the full statement lives on Our Work. */}
       <section className="bg-primary text-primary-foreground">
         <Reveal className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
-          <p className="max-w-3xl font-serif text-2xl leading-snug md:text-4xl">
-            Our mission is <em className="text-brass-light">Empowering Through STEAM</em>: hands-on
-            learning that fits the many different ways children think.
+          <p className="max-w-3xl font-serif text-2xl leading-snug md:text-3xl">
+            Our mission is to make STEAM education work for kids with autism, ADHD and other special
+            needs, kids affected by domestic violence and kids from underrepresented groups.
           </p>
           <Link
             href="/our-work"
@@ -93,12 +88,8 @@ export default function Home() {
 
       <section className="border-t border-foreground/10 py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow">Explore</p>
-            <h2 className="mt-4 text-3xl font-semibold md:text-4xl">Get to know the Foundation</h2>
-            <span className="rule mt-6" />
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="sr-only">Pages on this site</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {explore.map((e, i) => (
               <Reveal key={e.href} delay={i * 0.1}>
                 <Link
@@ -109,10 +100,7 @@ export default function Home() {
                       : "border-foreground/10 bg-white hover:border-brass"
                   }`}
                 >
-                  <p className={e.featured ? "text-xs font-semibold uppercase tracking-[0.2em] text-white/80" : "eyebrow"}>
-                    {e.eyebrow}
-                  </p>
-                  <h3 className="mt-3 text-2xl font-semibold">{e.title}</h3>
+                  <h3 className="text-2xl font-semibold">{e.title}</h3>
                   <p className={`mt-3 flex-grow leading-relaxed ${e.featured ? "text-white/85" : "text-muted-foreground"}`}>
                     {e.text}
                   </p>

@@ -14,9 +14,7 @@ interface Chapter {
   area: string;
   /** The statement's own words for this part, verbatim. */
   statement: string;
-  /** Our plain-language headline for it. */
-  title: string;
-  /** What it means for a child, in plain language. */
+  /** What we do about it, in plain language. */
   text: string[];
   tone: Tone;
   image?: { src: string; alt: string };
@@ -25,8 +23,8 @@ interface Chapter {
 // Our Work is the one page that walks through the Foundation's official
 // mission statement, "Empowering Through STEAM" (Daniel, Dec 2026), part by
 // part. `area` and `statement` are the statement's own words: keep them
-// verbatim. `title` and `text` explain each part plainly. They describe the
-// mission, not named programs: don't add activities, numbers or stories the
+// verbatim. `text` says the same thing plainly. `area` is each part's only
+// heading: don't add a slogan above or below it. The texts describe the mission, not named programs: don't add activities, numbers or stories the
 // Foundation hasn't given us.
 const chapters: Chapter[] = [
   {
@@ -34,10 +32,8 @@ const chapters: Chapter[] = [
     area: "Education Outreach",
     statement:
       "Expand STEAM education to reach every corner of the community, focusing on making learning accessible and engaging for all.",
-    title: "Learning starts with the hands",
     text: [
-      "Children meet science, technology, engineering, art and math by building, drawing and testing their own ideas.",
-      "Activities are easy to join, wherever a child is starting from.",
+      "Kids build, draw and test their own ideas in science, technology, engineering, art and math. We want any kid in the community to be able to join in, whether or not they've done it before.",
     ],
     tone: "light",
     // Free stock photo by Vanessa Loring on Pexels (Pexels License, free to use;
@@ -53,10 +49,8 @@ const chapters: Chapter[] = [
     area: "Inclusive Learning for Special Needs",
     statement:
       "Tailor programs to embrace kids with Autism, ADHD, and those affected by domestic violence, ensuring an inclusive, supportive environment that caters to diverse learning needs.",
-    title: "Lessons that fit how each child learns",
     text: [
-      "Kids with autism or ADHD have real strengths that a typical classroom often isn't set up to use. Kids affected by domestic violence may need a calmer, more predictable space.",
-      "So we change the pace, the room and the kind of support to suit each child.",
+      "We plan our programs for kids with autism or ADHD and kids affected by domestic violence. The pace, the room and the support change depending on the child.",
     ],
     tone: "dark",
   },
@@ -65,10 +59,8 @@ const chapters: Chapter[] = [
     area: "Support for Underrepresented Groups",
     statement:
       "Break barriers for underrepresented and marginalized groups, offering them opportunities to explore and excel in STEAM fields.",
-    title: "Room for everyone in STEAM",
     text: [
-      "Who gets into science, technology and the arts still depends a lot on background and circumstance.",
-      "We work to remove those barriers, so kids from underrepresented and marginalized groups can explore these fields and do well in them.",
+      "We want more kids from underrepresented and marginalized groups to try science, technology and the arts, and to keep going if they like it.",
     ],
     tone: "light",
   },
@@ -77,10 +69,8 @@ const chapters: Chapter[] = [
     area: "Therapeutic STEAM Activities",
     statement:
       "Utilize STEAM education as a therapeutic tool to support emotional and intellectual growth, helping children heal and express themselves creatively.",
-    title: "Making something can help a child heal",
     text: [
-      "Building or painting can calm a child and give them a way to say what is hard to put into words.",
-      "We use STEAM activities to support emotional growth as well as skills.",
+      "Building or painting can calm a child down and help them express things that are hard to say out loud. That is part of why we use STEAM activities.",
     ],
     tone: "brass",
   },
@@ -89,10 +79,8 @@ const chapters: Chapter[] = [
     area: "Cultural Preservation Through STEAM",
     statement:
       "Integrate cultural preservation into our STEAM curriculum, celebrating and educating about the rich tapestry of global cultures through technology and the arts.",
-    title: "Art from around the world",
     text: [
-      "Lessons teach art skills and traditions from many cultures, with paint and paper as well as technology.",
-      "Children learn where those traditions come from and why they are worth keeping alive.",
+      "Kids learn art skills and traditions from different cultures, and where those traditions come from. They use technology as well as paint and paper.",
     ],
     tone: "light",
   },
@@ -101,10 +89,8 @@ const chapters: Chapter[] = [
     area: "Professional Development in STEAM",
     statement:
       "Invest in the continuous professional development of educators and facilitators, ensuring they are equipped with the latest skills and knowledge to inspire the next generation.",
-    title: "Teachers who keep learning",
     text: [
-      "A program is only as good as the person leading it.",
-      "We invest in ongoing training for our educators and facilitators, so every session gets current skills and fresh ideas.",
+      "We support ongoing training for the educators and facilitators who lead our activities.",
     ],
     tone: "dark",
   },
@@ -113,55 +99,54 @@ const chapters: Chapter[] = [
     area: "Showcasing Creativity",
     statement:
       "Provide platforms for students to showcase their STEAM projects, offering exposure, recognition, and encouragement for their hard work and innovation.",
-    title: "Then we hang it on the wall",
     text: [
-      "The Foundation sponsors art shows and other events where students present their work to the public.",
-      "We are glad to collaborate with The Artist Lab San Diego, a children's art studio that is a valued part of our community.",
+      "We sponsor art shows and other events where students show their work to the public.",
+      "We also work with The Artist Lab San Diego, a children's art studio and a valued part of our community.",
     ],
     tone: "light",
   },
 ];
 
-const toneClasses: Record<Tone, { band: string; number: string; eyebrow: string; quote: string; body: string }> = {
+const toneClasses: Record<Tone, { band: string; number: string; body: string }> = {
   light: {
     band: "bg-white",
     number: "text-primary/[0.07]",
-    eyebrow: "text-brass",
-    quote: "border-brass text-foreground/70",
     body: "text-foreground/80",
   },
   dark: {
     band: "bg-primary text-primary-foreground",
     number: "text-white/[0.07]",
-    eyebrow: "text-brass-light",
-    quote: "border-brass-light text-primary-foreground/70",
     body: "text-primary-foreground/85",
   },
   brass: {
     band: "bg-[hsl(38,45%,90%)]",
     number: "text-brass/[0.15]",
-    eyebrow: "text-brass",
-    quote: "border-brass text-foreground/70",
     body: "text-foreground/80",
   },
 };
 
 function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
   const t = toneClasses[chapter.tone];
-  const flip = index % 2 === 1;
+
+  const words = (
+    <div className={cn("space-y-4 text-lg leading-relaxed md:text-xl", t.body)}>
+      {chapter.text.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+    </div>
+  );
 
   return (
     <section
       id={chapter.id}
       aria-labelledby={`${chapter.id}-title`}
-      className={cn("relative scroll-mt-24 overflow-hidden py-20 md:py-28", t.band)}
+      className={cn("relative scroll-mt-24 overflow-hidden py-16 md:py-20", t.band)}
     >
       {/* The part's number, huge and faint, behind the content. */}
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute -top-10 select-none font-serif text-[14rem] font-semibold leading-none md:-top-16 md:text-[22rem]",
-          flip ? "left-0 md:left-6" : "right-0 md:right-6",
+          "pointer-events-none absolute -top-10 right-0 select-none font-serif text-[14rem] font-semibold leading-none md:-top-16 md:right-6 md:text-[22rem]",
           t.number,
         )}
       >
@@ -170,46 +155,31 @@ function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
 
       <div
         className={cn(
-          "relative mx-auto grid max-w-6xl items-center gap-12 px-6",
+          "relative mx-auto grid max-w-6xl items-center gap-6 px-6",
           chapter.image ? "md:grid-cols-2 md:gap-16" : "md:grid-cols-[2fr_3fr] md:gap-20",
         )}
       >
-        <Reveal className={cn(flip && "md:order-2")}>
-          <p className={cn("text-xs font-semibold uppercase tracking-[0.2em]", t.eyebrow)}>
-            Part {index + 1} of 7 · {chapter.area}
-          </p>
+        <Reveal>
           <h2
             id={`${chapter.id}-title`}
-            className="mt-4 text-3xl font-semibold leading-tight md:text-5xl"
+            className="text-3xl font-semibold leading-tight md:text-4xl"
           >
-            {chapter.title}
+            {chapter.area}
           </h2>
-          {!chapter.image && (
-            <blockquote className={cn("mt-8 border-l-2 pl-5 font-serif text-lg italic leading-relaxed", t.quote)}>
-              “{chapter.statement}”
-            </blockquote>
-          )}
+          {chapter.image && <div className="mt-6">{words}</div>}
         </Reveal>
 
-        <Reveal delay={0.12} className={cn(flip && "md:order-1")}>
+        <Reveal delay={0.12}>
           {chapter.image ? (
-            <>
-              <img
-                src={chapter.image.src}
-                alt={chapter.image.alt}
-                loading="lazy"
-                className="aspect-[4/3] w-full bg-paper object-cover shadow-lg"
-              />
-              <blockquote className={cn("mt-8 border-l-2 pl-5 font-serif text-lg italic leading-relaxed", t.quote)}>
-                “{chapter.statement}”
-              </blockquote>
-            </>
-          ) : null}
-          <div className={cn("space-y-4 text-lg leading-relaxed md:text-xl", t.body, chapter.image && "mt-6")}>
-            {chapter.text.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+            <img
+              src={chapter.image.src}
+              alt={chapter.image.alt}
+              loading="lazy"
+              className="aspect-[4/3] w-full bg-paper object-cover shadow-lg"
+            />
+          ) : (
+            words
+          )}
           {chapter.id === "showcase" && (
             <Link
               href="/events/autism-art-show"
@@ -236,9 +206,8 @@ export default function OurWork() {
   return (
     <>
       {/* The page opens with the official mission statement's title. */}
-      <PageHeader eyebrow="Our Work" title="Empowering Through STEAM">
-        Our mission has seven parts. Each one is below, in the statement's own words, with what it
-        looks like in practice.
+      <PageHeader title="Our mission: Empowering Through STEAM">
+        Our mission has seven parts. The official statement is at the bottom of the page.
       </PageHeader>
 
       {/* An index of the seven parts: jump straight to any of them. */}
@@ -270,10 +239,23 @@ export default function OurWork() {
         <ChapterBand key={c.id} chapter={c} index={i} />
       ))}
 
-      <DonateBand title="Help bring all seven to more children">
-        Your gift supports hands-on STEAM activities, training for the educators who lead them,
-        and the art shows where students present their work.
-      </DonateBand>
+      {/* The Foundation's official wording, in full. */}
+      <section className="border-t border-foreground/10 bg-white py-14">
+        <details className="mx-auto max-w-6xl px-6">
+          <summary className="cursor-pointer font-serif text-xl font-semibold text-primary hover:text-brass">
+            Read the official mission statement
+          </summary>
+          <ol className="mt-8 max-w-3xl list-decimal space-y-4 pl-5 leading-relaxed text-foreground/80">
+            {chapters.map((c) => (
+              <li key={c.id}>
+                <strong className="font-semibold text-foreground">{c.area}.</strong> {c.statement}
+              </li>
+            ))}
+          </ol>
+        </details>
+      </section>
+
+      <DonateBand />
     </>
   );
 }
