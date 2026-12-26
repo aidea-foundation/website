@@ -7,6 +7,8 @@ import { usePageMeta } from "@/lib/use-page-meta";
 // of the page (Daniel, Dec 2026). The mission's seven parts live on Our Work and
 // the impact figures on Home, so they are not repeated here.
 //
+// No "check us" copy: no IRS lookup link or offer of records (Daniel, Dec 2026).
+//
 // One heading per section: no small label above it and no slogan under it.
 //
 // Every fact on this page must be one the Foundation can stand behind. Do NOT
@@ -14,11 +16,6 @@ import { usePageMeta } from "@/lib/use-page-meta";
 // unless the Foundation supplies them.
 
 const EIN = "99-2695282";
-const IRS_SEARCH = "https://apps.irs.gov/app/eos/";
-// The two documents a 501(c)(3) must provide on request.
-const RECORDS_REQUEST = `mailto:connect@aideafoundation.org?subject=${encodeURIComponent(
-  "Request: IRS determination letter and annual returns",
-)}`;
 
 const link = "text-brass underline underline-offset-4 hover:text-primary";
 
@@ -131,17 +128,6 @@ export default function About() {
               <p>
                 Aidea Foundation is a 501(c)(3) public charity. Donations are tax-deductible to the
                 extent allowed by law.
-              </p>
-              <p>
-                Our listing is on{" "}
-                <a href={IRS_SEARCH} target="_blank" rel="noopener noreferrer" className={link}>
-                  IRS.gov
-                </a>{" "}
-                under EIN {EIN}. For a copy of our IRS determination letter or annual returns,{" "}
-                <a href={RECORDS_REQUEST} className={link}>
-                  send us an email
-                </a>
-                .
               </p>
             </div>
           </Reveal>
