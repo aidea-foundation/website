@@ -20,12 +20,11 @@ export default function Hero() {
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground/80">
             Kids think and learn in different ways, yet most classrooms are built for just one
             of them. Aidea Foundation offers hands-on science, technology, engineering, art and
-            math in settings shaped around how each child learns, so everyone starts on fair
-            ground.
+            math in settings shaped around how each child learns.
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-foreground/70">
-            We also use STEAM activities therapeutically, train the educators who lead them, and
-            sponsor shows where students present what they make.
+            We also use STEAM activities therapeutically and sponsor shows where students present
+            what they make.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Button asChild size="lg" className="px-8">
