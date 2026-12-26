@@ -28,9 +28,9 @@ const explore = [
     text: "Kids learn science, technology, engineering, art and math by making things.",
   },
   {
-    href: "/art-show",
-    title: "Art Show & Submissions",
-    text: "Our art shows, and how to send in your child's artwork.",
+    href: "/events",
+    title: "Events",
+    text: "Our current event, the Autism Art Show, and how to take part.",
   },
   {
     href: "/donate",

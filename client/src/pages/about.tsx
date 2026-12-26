@@ -51,12 +51,13 @@ const sections = [
     ),
   },
   {
-    title: "Art shows",
+    title: "Events",
     body: (
       <p>
-        We sponsor art shows and other events where students show their work to the public.{" "}
-        <Link href="/art-show" className={link}>
-          About the art show
+        We sponsor events where students show their work to the public, such as our Autism Art
+        Show.{" "}
+        <Link href="/events/autism-art-show" className={link}>
+          About the Autism Art Show
         </Link>
       </p>
     ),
