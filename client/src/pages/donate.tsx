@@ -8,16 +8,6 @@ import { usePageMeta } from "@/lib/use-page-meta";
 const PRESET_AMOUNTS = [5, 10, 15, 25, 50, 100];
 const OTHER = "other" as const;
 
-// Drawn from the Foundation's mission statement. Keep this to things the
-// Foundation actually does; don't add per-dollar claims ("$25 buys...")
-// unless the Foundation supplies them.
-const GIFT_SUPPORTS = [
-  "Hands-on STEAM activities for kids with autism, ADHD and other special needs, and kids affected by domestic violence.",
-  "Chances for children from underrepresented groups to explore science, technology and the arts.",
-  "Training for the educators and facilitators who lead our activities.",
-  "Art shows and other events where students present their work to the public.",
-];
-
 type Choice = number | typeof OTHER;
 
 export default function Donate() {
@@ -31,7 +21,7 @@ export default function Donate() {
   usePageMeta({
     title: "Donate | Aidea Foundation",
     description:
-      "Support hands-on STEAM learning from Aidea Foundation in San Diego. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
+      "Gifts help pay for STEAM activities, educator training and art shows. Aidea Foundation is a 501(c)(3) public charity; donations are tax-deductible to the extent allowed by law.",
     path: "/donate",
   });
 
@@ -55,28 +45,15 @@ export default function Donate() {
     <div className="bg-paper py-20 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-16 px-6 md:grid-cols-[2fr_3fr]">
         <div>
-          <p className="eyebrow">Support the Foundation</p>
-          <h1 className="mt-4 text-4xl font-semibold text-primary md:text-5xl">
-            Support hands-on STEAM learning
-          </h1>
+          <h1 className="text-4xl font-semibold text-primary md:text-5xl">Donate</h1>
           <span className="rule mt-6" />
+          {/* Keep this to things the Foundation actually does; don't add per-dollar
+              claims ("$25 buys...") unless the Foundation supplies them. */}
           <p className="mt-6 text-lg leading-relaxed text-foreground/80">
-            Gifts fund hands-on science, technology, engineering, art and math in settings that
-            fit how each child learns, along with the educators who lead them and the art shows
-            where students present their work.
+            Gifts help pay for our STEAM activities, educator training and art shows. Our
+            activities are for kids with autism, ADHD and other special needs, kids affected by
+            domestic violence and kids from underrepresented groups.
           </p>
-
-          <h2 className="mt-10 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-            Your gift supports
-          </h2>
-          <ul className="mt-4 space-y-3 leading-relaxed text-foreground/80">
-            {GIFT_SUPPORTS.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-2.5 h-px w-4 shrink-0 bg-brass" aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
 
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
             Aidea Foundation is a 501(c)(3) public charity, EIN 99-2695282. Donations are

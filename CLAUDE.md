@@ -11,15 +11,16 @@ kind that matter on a real charity's website.
 ## What this actually is
 
 **A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
-`/` (home: hero, Student Spotlight, figures), `/about`, `/our-work`, `/art-show`,
-`/submit`, `/contact` and `/donate`, one file each in `client/src/pages/`. **A new route
+`/` (home: hero, figures, mission), `/about`, `/our-work`, `/events` (with the current
+event, `/events/autism-art-show`), `/submit`, `/contact`, `/donate` and `/stay-in-the-loop` (mailing-list signup), one file each in
+`client/src/pages/`. The old `/art-show` address redirects to the art show event. **A new route
 needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
 `/#programs` and `/#contact` links are forwarded by `pages/home.tsx`.
 
 Student artwork lives in `client/src/content/student-work.ts`. **The list is empty
 for now:** the Foundation took the artwork photos down in December 2026 over
-permission/copyright, and the home spotlight and Art Show gallery hide themselves while
+permission/copyright, and the art show event's gallery hides itself while
 it is empty. Only add a piece once the Foundation has permission to publish it. Every
 placard reads "Student artwork": the Foundation asked for no names, ages or titles.
 
@@ -50,7 +51,7 @@ deploy would fail too, so fix it before merging rather than after.
 |---|---|
 | `client/src/pages/` | one file per page |
 | `client/src/content/` | student artwork list; figures and contact details shared by several pages |
-| `client/src/components/sections/` | `hero`, `student-spotlight`, `artwork-frame`, `program-card`, `donate-band`, `contact-form` |
+| `client/src/components/sections/` | `hero`, `artwork-frame`, `program-card`, `donate-band`, `contact-form` |
 | `client/src/components/layout/` | `navbar`, `footer` |
 | `client/src/components/ui/` | shadcn/ui primitives — generated, don't hand-edit |
 | `client/index.html` | page shell |
@@ -79,6 +80,22 @@ Netlify scans the built HTML at deploy time and cannot see a React-rendered form
 copy is what registers the form. **If you change field names in `contact-form.tsx`,
 change them in the hidden form too — otherwise submissions stop arriving, with no error
 anywhere.**
+
+The artwork submission page (`pages/submit.tsx`, route `/submit`) works the same way,
+through a second hidden form named `artwork` in `client/index.html`. It uploads a photo,
+so that copy has `enctype="multipart/form-data"` and a file input named `photo`, and the
+page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the browser
+first because Netlify rejects a submission over 8 MB. Submissions, with the photo, appear
+under Forms in the Netlify dashboard. To have them emailed, add an email notification for
+`artwork` under **Forms > Submission notifications**; the address must belong to a Netlify
+team member or confirm Netlify's confirmation email. The parent's `email` field becomes the
+Reply-To, so replying to a notification reaches the family.
+
+The mailing-list signup (`pages/stay-in-the-loop.tsx`, route `/stay-in-the-loop`) is a
+third hidden form, `stay-in-the-loop` (fields `name`, `email`). Signups are listed under
+Forms in Netlify and can be downloaded as CSV; the Foundation emails the list about weekly
+or for major news, sending from its own mailbox with recipients in BCC. Signup alerts go to
+whichever address is set in that form's Netlify email notification; no address is in code.
 
 **3. SEO.** (Resolved Dec 2026.) `client/index.html` has the title, meta description,
 keywords, canonical URL, social-share (Open Graph / Twitter) tags and JSON-LD structured
