@@ -63,7 +63,7 @@ export default function Navbar() {
       >
         <Link href="/" className="shrink-0">
           <img
-            src="/aidea-logo-sprout.svg"
+            src="/aidea-logo.png"
             alt="Aidea Foundation, home"
             className={cn(
               "w-auto transition-[height] duration-300",
