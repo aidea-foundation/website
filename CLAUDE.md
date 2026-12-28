@@ -92,7 +92,10 @@ The artwork submission page (`pages/submit.tsx`, route `/submit`) works the same
 through a second hidden form named `artwork` in `client/index.html`. It uploads a photo,
 so that copy has `enctype="multipart/form-data"` and a file input named `photo`, and the
 page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the browser
-first because Netlify rejects a submission over 8 MB. Submissions, with the photo, appear
+first because Netlify rejects a submission over 8 MB. The parent picks how the piece is handed
+in (`delivery`: `online`, `mail` or `dropoff`); only `online` requires the photo. No mailing
+address or drop-off location is on the page: the Foundation emails those details. The
+parent's first and last name are collected, never the child's. Submissions, with the photo, appear
 under Forms in the Netlify dashboard. To have them emailed, add an email notification for
 `artwork` under **Forms > Submission notifications**; the address must belong to a Netlify
 team member or confirm Netlify's confirmation email. The parent's `email` field becomes the

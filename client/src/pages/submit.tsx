@@ -36,13 +36,37 @@ const WHAT_TO_SEND = [
   "Art inspired by world cultures",
 ];
 
+// How the family will hand in the piece. Only "online" needs a photo; for the
+// other two the Foundation emails the details. No mailing address or drop-off
+// location is given on the page until the Foundation has one to publish.
+const DELIVERY_OPTIONS = [
+  {
+    value: "online",
+    label: "Online",
+    note: "Upload a photo of the artwork below.",
+  },
+  {
+    value: "mail",
+    label: "By mail",
+    note: "We'll email you the mailing address after you submit.",
+  },
+  {
+    value: "dropoff",
+    label: "Drop it off",
+    note: "The drop-off location will be announced soon. We'll email you the details.",
+  },
+] as const;
+type Delivery = (typeof DELIVERY_OPTIONS)[number]["value"];
+
 type Fields = {
   artistAge: string;
   title: string;
   medium: string;
   story: string;
-  guardianName: string;
+  firstName: string;
+  lastName: string;
   email: string;
+  delivery: Delivery;
 };
 
 const EMPTY: Fields = {
@@ -50,8 +74,10 @@ const EMPTY: Fields = {
   title: "",
   medium: "",
   story: "",
-  guardianName: "",
+  firstName: "",
+  lastName: "",
   email: "",
+  delivery: "online",
 };
 
 type Status = "idle" | "sending" | "sent" | "failed";
@@ -82,7 +108,7 @@ export default function Submit() {
     [preview],
   );
 
-  function set<K extends keyof Fields>(key: K, value: string) {
+  function set<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields((f) => ({ ...f, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   }
@@ -108,8 +134,10 @@ export default function Submit() {
       e.artistAge = "Please add your child's age.";
     if (!fields.title.trim())
       e.title = 'Please give the piece a title, even "Untitled".';
-    if (!photo) e.photo = "Please add a photo of the artwork.";
-    if (!fields.guardianName.trim()) e.guardianName = "Please add your name.";
+    if (fields.delivery === "online" && !photo)
+      e.photo = "Please add a photo of the artwork.";
+    if (!fields.firstName.trim()) e.firstName = "Please add your first name.";
+    if (!fields.lastName.trim()) e.lastName = "Please add your last name.";
     if (!/^\S+@\S+\.\S+$/.test(fields.email))
       e.email = "Please add an email address we can reach you at.";
     if (!consent)
@@ -121,11 +149,11 @@ export default function Submit() {
 
   async function onSubmit(ev: React.FormEvent) {
     ev.preventDefault();
-    if (!validate() || !photo) return;
+    if (!validate()) return;
     setStatus("sending");
     try {
-      const image = await shrinkImage(photo);
-      if (image.size > MAX_UPLOAD_BYTES) {
+      const image = photo ? await shrinkImage(photo) : null;
+      if (image && image.size > MAX_UPLOAD_BYTES) {
         setStatus("idle");
         setErrors((e) => ({
           ...e,
@@ -141,7 +169,7 @@ export default function Submit() {
       for (const [key, value] of Object.entries(fields))
         body.append(key, value.trim());
       body.append("consent", "yes");
-      body.append("photo", image, image.name);
+      if (image) body.append("photo", image, image.name);
       // No Content-Type header: the browser sets multipart/form-data with its boundary.
       const res = await fetch("/", { method: "POST", body });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -216,9 +244,12 @@ export default function Submit() {
                 </h2>
                 <span className="rule mx-auto mt-6" />
                 <p className="mt-6 leading-relaxed text-foreground/80">
-                  We've received "{fields.title.trim()}". We'll write to{" "}
-                  {fields.email} if we have any questions or would like to
-                  feature it.
+                  We've received "{fields.title.trim()}".{" "}
+                  {fields.delivery === "mail"
+                    ? `We'll email ${fields.email} with the address to mail it to.`
+                    : fields.delivery === "dropoff"
+                      ? `We'll email ${fields.email} once the drop-off location is set.`
+                      : `We'll write to ${fields.email} if we have any questions or would like to feature it.`}
                 </p>
                 <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                   <Button onClick={reset} variant="outline" size="lg">
@@ -236,9 +267,49 @@ export default function Submit() {
                 className="bg-white p-8 shadow-2xl md:p-10"
               >
                 <Section title="The artwork">
+                  <fieldset>
+                    <legend className="mb-2 block text-sm font-medium">
+                      How will you hand in the artwork?
+                    </legend>
+                    <div className="grid gap-2 sm:grid-cols-3">
+                      {DELIVERY_OPTIONS.map((o) => (
+                        <label
+                          key={o.value}
+                          className={cn(
+                            "flex cursor-pointer items-center gap-2 border px-3 py-2.5 text-sm transition-colors",
+                            fields.delivery === o.value
+                              ? "border-primary bg-primary/5 font-medium text-primary"
+                              : "border-foreground/20 hover:border-primary",
+                          )}
+                        >
+                          <input
+                            type="radio"
+                            name="delivery"
+                            value={o.value}
+                            checked={fields.delivery === o.value}
+                            onChange={() => {
+                              set("delivery", o.value);
+                              setErrors((e) => ({ ...e, photo: undefined }));
+                            }}
+                            className="accent-primary"
+                          />
+                          {o.label}
+                        </label>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {
+                        DELIVERY_OPTIONS.find(
+                          (o) => o.value === fields.delivery,
+                        )?.note
+                      }
+                    </p>
+                  </fieldset>
+
                   <Field
                     id="photo"
                     label="Photo of the artwork"
+                    optional={fields.delivery !== "online"}
                     error={errors.photo}
                   >
                     <label
@@ -350,17 +421,31 @@ export default function Submit() {
                 <Section title="Parent or guardian">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field
-                      id="guardianName"
-                      label="Your name"
-                      error={errors.guardianName}
+                      id="firstName"
+                      label="Your first name"
+                      error={errors.firstName}
                     >
                       <Input
-                        id="guardianName"
-                        autoComplete="name"
-                        value={fields.guardianName}
-                        onChange={(e) => set("guardianName", e.target.value)}
+                        id="firstName"
+                        autoComplete="given-name"
+                        value={fields.firstName}
+                        onChange={(e) => set("firstName", e.target.value)}
                       />
                     </Field>
+                    <Field
+                      id="lastName"
+                      label="Your last name"
+                      error={errors.lastName}
+                    >
+                      <Input
+                        id="lastName"
+                        autoComplete="family-name"
+                        value={fields.lastName}
+                        onChange={(e) => set("lastName", e.target.value)}
+                      />
+                    </Field>
+                  </div>
+                  <div>
                     <Field id="email" label="Email" error={errors.email}>
                       <Input
                         id="email"
@@ -393,8 +478,8 @@ export default function Submit() {
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     We never ask for or show your child's name: shared work is
-                    credited simply as student artwork. Your email stays private
-                    and is used only about this submission.
+                    credited simply as student artwork. Your name and email stay
+                    private and are used only about this submission.
                   </p>
                 </Section>
 
