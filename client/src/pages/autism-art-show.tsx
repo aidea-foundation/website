@@ -37,7 +37,7 @@ export default function AutismArtShow() {
   usePageMeta({
     title: "Autism Art Show | Events | Aidea Foundation",
     description:
-      "The Autism Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to anyone with autism, ADHD, Down syndrome or another developmental or learning difference, including people who have never made art before.",
+      "The Autism Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to neurodivergent artists, including people with autism, ADHD or Down syndrome and people who have never made art before.",
     path: "/events/autism-art-show",
   });
 
@@ -65,8 +65,8 @@ export default function AutismArtShow() {
               Presented by Aidea Foundation
             </div>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
-              An art show sponsored by Aidea Foundation, where artists with autism, ADHD, Down
-              syndrome and other developmental differences present their work to the public. Families, teachers and neighbours come
+              An art show sponsored by Aidea Foundation, where neurodivergent artists present
+              their work to the public. Families, teachers and neighbours come
               to see it.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
@@ -122,9 +122,10 @@ export default function AutismArtShow() {
         </div>
       </section>
 
-      {/* Who can take part. Daniel (Dec 2026): open to anyone with autism,
-          ADHD, Down syndrome or another developmental or learning difference,
-          art experience or not. Not physical disabilities on their own. */}
+      {/* Who can take part. Daniel (Dec 2026): open to neurodivergent
+          artists (autism, ADHD, Down syndrome, learning differences), art
+          experience or not. Not physical disabilities on their own. Daniel
+          rejected the word "developmental" (reads as "still developing"). */}
       <section
         aria-labelledby="who-heading"
         className="border-y border-brass/25 bg-primary py-16 text-primary-foreground md:py-20"
@@ -134,10 +135,11 @@ export default function AutismArtShow() {
             Who can take part
           </p>
           <h2 id="who-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-4xl">
-            Anyone with autism, ADHD, Down syndrome or another developmental difference, whether or not they've made art before
+            For neurodivergent artists, whether or not they've made art before
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-primary-foreground/80">
-            You don't need to know how to draw or paint to be in the show. If you've never tried
+            That includes people with autism, ADHD, Down syndrome, dyslexia and other learning
+            differences. You don't need to know how to draw or paint to be in the show. If you've never tried
             making art, give it a shot. We'd love to see what you come up with.
           </p>
         </Reveal>
