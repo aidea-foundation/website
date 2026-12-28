@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import Home from "@/pages/home";
 import About from "@/pages/about";
+import StayInTheLoop from "@/pages/stay-in-the-loop";
 import OurWork from "@/pages/our-work";
 import Events from "@/pages/events";
 import AutismArtShow from "@/pages/autism-art-show";
@@ -37,6 +38,7 @@ function App() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/about" component={About} />
+            <Route path="/stay-in-the-loop" component={StayInTheLoop} />
             <Route path="/our-work" component={OurWork} />
             <Route path="/events" component={Events} />
             <Route path="/events/autism-art-show" component={AutismArtShow} />

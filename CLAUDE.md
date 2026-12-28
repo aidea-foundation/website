@@ -24,6 +24,13 @@ permission/copyright, and the art show event's gallery hides itself while
 it is empty. Only add a piece once the Foundation has permission to publish it. Every
 placard reads "Student artwork": the Foundation asked for no names, ages or titles.
 
+The mailing-list signup (`pages/stay-in-the-loop.tsx`, route `/stay-in-the-loop`) is a
+Netlify form named `stay-in-the-loop` (fields `name`, `email`), registered by a hidden copy
+in `client/index.html` like the contact form below. Signups are listed under Forms in
+Netlify and can be downloaded as CSV; the Foundation emails the list about weekly or for
+major news from its own mailbox, recipients in BCC. Signup alerts go to whichever address
+is set in that form's Netlify email notification; no address is in code.
+
 There is no backend. The Express server, Drizzle ORM, Postgres schema and Passport login
 code that came with the Replit template were never wired up and have been deleted. You do
 not need a database, environment variables or a server to put this on the internet:
