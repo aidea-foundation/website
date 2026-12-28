@@ -11,6 +11,7 @@ import Events from "@/pages/events";
 import AutismArtShow from "@/pages/autism-art-show";
 import Contact from "@/pages/contact";
 import Donate from "@/pages/donate";
+import StayInTheLoop from "@/pages/stay-in-the-loop";
 import Submit from "@/pages/submit";
 import NotFound from "@/pages/not-found";
 
@@ -46,6 +47,7 @@ function App() {
             </Route>
             <Route path="/contact" component={Contact} />
             <Route path="/donate" component={Donate} />
+            <Route path="/stay-in-the-loop" component={StayInTheLoop} />
             <Route path="/submit" component={Submit} />
             <Route component={NotFound} />
           </Switch>

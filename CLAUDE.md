@@ -12,7 +12,7 @@ kind that matter on a real charity's website.
 
 **A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
 `/` (home: hero, figures, mission), `/about`, `/our-work`, `/events` (with the current
-event, `/events/autism-art-show`), `/submit`, `/contact` and `/donate`, one file each in
+event, `/events/autism-art-show`), `/submit`, `/contact`, `/donate` and `/stay-in-the-loop` (mailing-list signup), one file each in
 `client/src/pages/`. The old `/art-show` address redirects to the art show event. **A new route
 needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
@@ -90,6 +90,12 @@ under Forms in the Netlify dashboard. To have them emailed, add an email notific
 `artwork` under **Forms > Submission notifications**; the address must belong to a Netlify
 team member or confirm Netlify's confirmation email. The parent's `email` field becomes the
 Reply-To, so replying to a notification reaches the family.
+
+The mailing-list signup (`pages/stay-in-the-loop.tsx`, route `/stay-in-the-loop`) is a
+third hidden form, `stay-in-the-loop` (fields `name`, `email`). Signups are listed under
+Forms in Netlify and can be downloaded as CSV; the Foundation emails the list about weekly
+or for major news, sending from its own mailbox with recipients in BCC. Signup alerts go to
+whichever address is set in that form's Netlify email notification; no address is in code.
 
 **3. SEO.** (Resolved Dec 2026.) `client/index.html` has the title, meta description,
 keywords, canonical URL, social-share (Open Graph / Twitter) tags and JSON-LD structured
