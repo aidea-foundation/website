@@ -20,7 +20,7 @@ const explore = [
   {
     href: "/about",
     title: "About Us",
-    text: "Who we are, the kids we work with and our nonprofit records.",
+    text: "The kids we work with, what we do and our art shows.",
   },
   {
     href: "/our-work",
