@@ -15,7 +15,7 @@ const currentEvents = [
     href: "/events/autism-art-show",
     kind: "Art show",
     title: "Autism Art Show",
-    text: "A show of work by artists with autism and other disabilities, open to anyone with a disability, including people who have never made art before.",
+    text: "A show of work by artists with autism, ADHD, Down syndrome and other developmental or learning differences, including people who have never made art before.",
   },
 ];
 

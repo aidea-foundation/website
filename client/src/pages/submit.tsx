@@ -405,7 +405,7 @@ export default function Submit() {
                       onChange={setHasDiverseNeeds}
                     >
                       My child is autistic or has ADHD, Down syndrome or another
-                      disability or learning difference.
+                      developmental or learning difference.
                     </Check>
                     <p className="mt-2 pl-7 text-muted-foreground">
                       Optional. Some of our events, like the Autism Art Show,
