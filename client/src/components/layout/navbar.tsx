@@ -9,7 +9,7 @@ const navItems = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/our-work", label: "Our Work" },
-  { href: "/art-show", label: "Art Show & Submissions", also: ["/submit"] },
+  { href: "/events", label: "Events", also: ["/events/autism-art-show", "/submit"] },
 ];
 
 function isActive(location: string, item: (typeof navItems)[number]) {
@@ -63,7 +63,7 @@ export default function Navbar() {
       >
         <Link href="/" className="shrink-0">
           <img
-            src="/aidea-logo.png"
+            src="/aidea-logo-sprout.svg"
             alt="Aidea Foundation, home"
             className={cn(
               "w-auto transition-[height] duration-300",
