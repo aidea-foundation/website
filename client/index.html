@@ -72,6 +72,13 @@
     </script>
   </head>
   <body>
+    <!-- Hidden copy of the mailing-list form (pages/stay-in-the-loop.tsx).
+         Keep field names in sync with that page. -->
+    <form name="stay-in-the-loop" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input name="bot-field" />
+    </form>
     <!-- Hidden copy of the contact form so Netlify Forms detects it at deploy
          time. Keep field names in sync with contact-form.tsx. -->
     <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
