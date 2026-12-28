@@ -95,8 +95,9 @@ page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the
 first because Netlify rejects a submission over 8 MB. The parent picks how the piece is handed
 in (`delivery`: `online`, `mail` or `dropoff`); only `online` requires the photo. No mailing
 address or drop-off location is on the page: the Foundation emails those details. The
-parent's first and last name are collected, never the child's. An optional `autismSpectrum` checkbox
-(sent as yes/no) lets the Foundation sort entries for autism-only events; it is private and
+parent's first and last name are collected, never the child's. An optional `diverseNeeds` checkbox
+(sent as yes/no) lets the Foundation sort entries for events just for students with
+autism, ADHD, Down syndrome or other disabilities; it is private and
 never shown on the site. Submissions, with the photo, appear
 under Forms in the Netlify dashboard. To have them emailed, add an email notification for
 `artwork` under **Forms > Submission notifications**; the address must belong to a Netlify

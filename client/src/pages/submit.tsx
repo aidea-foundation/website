@@ -87,9 +87,9 @@ export default function Submit() {
   const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
-  // Lets the Foundation sort entries for autism-only events such as the
-  // Autism Art Show. Private: never shown on the site.
-  const [onSpectrum, setOnSpectrum] = useState(false);
+  // Lets the Foundation sort entries for events just for students with
+  // diverse needs, such as the Autism Art Show. Private: never shown on the site.
+  const [hasDiverseNeeds, setHasDiverseNeeds] = useState(false);
   const [errors, setErrors] = useState<
     Partial<Record<keyof Fields | "photo" | "consent", string>>
   >({});
@@ -172,7 +172,7 @@ export default function Submit() {
       for (const [key, value] of Object.entries(fields))
         body.append(key, value.trim());
       body.append("consent", "yes");
-      body.append("autismSpectrum", onSpectrum ? "yes" : "no");
+      body.append("diverseNeeds", hasDiverseNeeds ? "yes" : "no");
       if (image) body.append("photo", image, image.name);
       // No Content-Type header: the browser sets multipart/form-data with its boundary.
       const res = await fetch("/", { method: "POST", body });
@@ -191,7 +191,7 @@ export default function Submit() {
     setPhoto(null);
     setPreview(null);
     setConsent(false);
-    setOnSpectrum(false);
+    setHasDiverseNeeds(false);
     setErrors({});
     setStatus("idle");
     if (fileInput.current) fileInput.current.value = "";
@@ -400,17 +400,18 @@ export default function Submit() {
 
                   <div className="border border-foreground/10 bg-paper p-4 text-sm leading-relaxed">
                     <Check
-                      id="autismSpectrum"
-                      checked={onSpectrum}
-                      onChange={setOnSpectrum}
+                      id="diverseNeeds"
+                      checked={hasDiverseNeeds}
+                      onChange={setHasDiverseNeeds}
                     >
-                      My child is on the autism spectrum.
+                      My child is autistic or has ADHD, Down syndrome or another
+                      disability or learning difference.
                     </Check>
                     <p className="mt-2 pl-7 text-muted-foreground">
-                      Optional. Some of our events are just for students on the
-                      autism spectrum, so this helps us match the work to the
-                      right event. Only the Aidea Foundation team sees it, and
-                      it is never shown publicly.
+                      Optional. Some of our events, like the Autism Art Show,
+                      are just for these students, so this helps us match the
+                      work to the right event. Only the Aidea Foundation team
+                      sees it, and it is never shown publicly.
                     </p>
                   </div>
 
