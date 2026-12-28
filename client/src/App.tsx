@@ -22,7 +22,10 @@ import NotFound from "@/pages/not-found";
 function ScrollToTop() {
   const [location] = useLocation();
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo(0, 0);
+    // "instant": the site sets scroll-behavior: smooth, which would otherwise
+    // animate the jump and can leave a new page part-way down.
+    if (!window.location.hash)
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location]);
   return null;
 }
