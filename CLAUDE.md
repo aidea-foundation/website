@@ -95,7 +95,10 @@ page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the
 first because Netlify rejects a submission over 8 MB. The parent picks how the piece is handed
 in (`delivery`: `online`, `mail` or `dropoff`); only `online` requires the photo. No mailing
 address or drop-off location is on the page: the Foundation emails those details. The
-parent's first and last name are collected, never the child's. An optional `diverseNeeds` checkbox
+parent's first and last name are collected, and the child's first and last name
+(`childFirstName`, `childLastName`) for the card shown with the artwork, unless the parent
+ticks `anonymous` (sent as yes/no; the names are then sent empty and the card says
+"Student artwork"). An optional `diverseNeeds` checkbox
 (sent as yes/no) lets the Foundation sort entries for events just for neurodivergent
 students (autism, ADHD, Down syndrome, learning differences; not the word "developmental"); it is private and
 never shown on the site. Submissions, with the photo, appear

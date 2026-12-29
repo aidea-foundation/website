@@ -48,7 +48,7 @@ const DELIVERY_OPTIONS = [
   {
     value: "mail",
     label: "By mail",
-    note: "We'll email you the mailing address after you submit.",
+    note: "Mailing address: TBD. We'll email it to you once it's set.",
   },
   {
     value: "dropoff",
@@ -59,6 +59,8 @@ const DELIVERY_OPTIONS = [
 type Delivery = (typeof DELIVERY_OPTIONS)[number]["value"];
 
 type Fields = {
+  childFirstName: string;
+  childLastName: string;
   artistAge: string;
   title: string;
   medium: string;
@@ -70,6 +72,8 @@ type Fields = {
 };
 
 const EMPTY: Fields = {
+  childFirstName: "",
+  childLastName: "",
   artistAge: "",
   title: "",
   medium: "",
@@ -87,6 +91,9 @@ export default function Submit() {
   const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
+  // The child's name goes on the card shown with the artwork, unless the
+  // family ticks this; then the card just says "Student artwork".
+  const [anonymous, setAnonymous] = useState(false);
   // Lets the Foundation sort entries for events just for students with
   // diverse needs, such as the Autism Art Show. Private: never shown on the site.
   const [hasDiverseNeeds, setHasDiverseNeeds] = useState(false);
@@ -132,6 +139,10 @@ export default function Submit() {
 
   function validate() {
     const e: typeof errors = {};
+    if (!anonymous && !fields.childFirstName.trim())
+      e.childFirstName = "Please add your child's first name.";
+    if (!anonymous && !fields.childLastName.trim())
+      e.childLastName = "Please add your child's last name.";
     const age = Number(fields.artistAge);
     if (!fields.artistAge || !Number.isInteger(age) || age < 1 || age > 25)
       e.artistAge = "Please add your child's age.";
@@ -169,8 +180,12 @@ export default function Submit() {
       body.append("form-name", FORM_NAME);
       // Subject line of the notification email Netlify sends for each submission.
       body.append("subject", "New artwork submission (%{submissionId})");
-      for (const [key, value] of Object.entries(fields))
-        body.append(key, value.trim());
+      for (const [key, value] of Object.entries(fields)) {
+        const anonName =
+          anonymous && (key === "childFirstName" || key === "childLastName");
+        body.append(key, anonName ? "" : value.trim());
+      }
+      body.append("anonymous", anonymous ? "yes" : "no");
       body.append("consent", "yes");
       body.append("diverseNeeds", hasDiverseNeeds ? "yes" : "no");
       if (image) body.append("photo", image, image.name);
@@ -191,6 +206,7 @@ export default function Submit() {
     setPhoto(null);
     setPreview(null);
     setConsent(false);
+    setAnonymous(false);
     setHasDiverseNeeds(false);
     setErrors({});
     setStatus("idle");
@@ -251,7 +267,7 @@ export default function Submit() {
                 <p className="mt-6 leading-relaxed text-foreground/80">
                   We've received "{fields.title.trim()}".{" "}
                   {fields.delivery === "mail"
-                    ? `We'll email ${fields.email} with the address to mail it to.`
+                    ? `We'll email ${fields.email} with the mailing address once it's set.`
                     : fields.delivery === "dropoff"
                       ? `We'll email ${fields.email} once the drop-off location is set.`
                       : `We'll write to ${fields.email} if we have any questions or would like to feature it.`}
@@ -372,6 +388,47 @@ export default function Submit() {
                       onChange={(e) => choosePhoto(e.target.files?.[0])}
                     />
                   </Field>
+
+                  <div>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field
+                        id="childFirstName"
+                        label="Your child's first name"
+                        error={anonymous ? undefined : errors.childFirstName}
+                      >
+                        <Input
+                          id="childFirstName"
+                          disabled={anonymous}
+                          value={anonymous ? "" : fields.childFirstName}
+                          onChange={(e) =>
+                            set("childFirstName", e.target.value)
+                          }
+                        />
+                      </Field>
+                      <Field
+                        id="childLastName"
+                        label="Your child's last name"
+                        error={anonymous ? undefined : errors.childLastName}
+                      >
+                        <Input
+                          id="childLastName"
+                          disabled={anonymous}
+                          value={anonymous ? "" : fields.childLastName}
+                          onChange={(e) => set("childLastName", e.target.value)}
+                        />
+                      </Field>
+                    </div>
+                    <div className="mt-3 text-sm text-muted-foreground">
+                      <Check
+                        id="anonymous"
+                        checked={anonymous}
+                        onChange={setAnonymous}
+                      >
+                        Keep my child anonymous. The card will just say "Student
+                        artwork".
+                      </Check>
+                    </div>
+                  </div>
 
                   <Field id="title" label="Title" error={errors.title}>
                     <Input
@@ -499,9 +556,10 @@ export default function Submit() {
                     )}
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    We never ask for or show your child's name: shared work is
-                    credited simply as student artwork. Your name and email stay
-                    private and are used only about this submission.
+                    Your child's name appears only on the card shown with the
+                    artwork, unless you choose to keep them anonymous. Your name
+                    and email stay private and are used only about this
+                    submission.
                   </p>
                 </Section>
 
@@ -557,7 +615,18 @@ export default function Submit() {
           <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
             {status === "sent" ? "Received" : "Live preview"}
           </p>
-          <PreviewFrame image={preview} title={fields.title.trim()} />
+          <PreviewFrame
+            image={preview}
+            title={fields.title.trim()}
+            artist={
+              anonymous
+                ? ""
+                : [fields.childFirstName, fields.childLastName]
+                    .map((n) => n.trim())
+                    .filter(Boolean)
+                    .join(" ")
+            }
+          />
         </aside>
       </div>
     </section>
@@ -568,9 +637,11 @@ export default function Submit() {
 function PreviewFrame({
   image,
   title,
+  artist,
 }: {
   image: string | null;
   title: string;
+  artist: string;
 }) {
   return (
     <figure className="relative mx-auto flex max-w-[16rem] flex-col items-center sm:max-w-xs">
@@ -606,7 +677,7 @@ function PreviewFrame({
           {title || "Title of the piece"}
         </span>
         <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a6a3a]">
-          Student artwork
+          {artist || "Student artwork"}
         </span>
       </figcaption>
     </figure>

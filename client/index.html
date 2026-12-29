@@ -92,6 +92,9 @@
          same reason. Keep field names in sync with submit.tsx. -->
     <form name="artwork" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
       <input type="hidden" name="subject" value="New artwork submission (%{submissionId})" />
+      <input type="text" name="childFirstName" />
+      <input type="text" name="childLastName" />
+      <input type="text" name="anonymous" />
       <input type="number" name="artistAge" />
       <input type="text" name="title" />
       <input type="text" name="medium" />
