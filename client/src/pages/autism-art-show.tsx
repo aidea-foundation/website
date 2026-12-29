@@ -215,7 +215,7 @@ export default function AutismArtShow() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <p className="text-muted-foreground">
-              Want to help fund the next show?{" "}
+              Want to help fund the next event?{" "}
               <Link href="/donate" className="font-semibold text-brass underline-offset-4 hover:underline">
                 Make a gift
               </Link>
