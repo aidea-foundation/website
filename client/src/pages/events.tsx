@@ -15,7 +15,10 @@ const currentEvents = [
     href: "/events/neurodivergent-art-show",
     kind: "Art show",
     title: "Neurodivergent Art Show",
-    text: "A show of work by neurodivergent artists, including people with autism, ADHD or Down syndrome, and people who have never made art before.",
+    text: [
+      "A show of work by neurodivergent artists, including people with autism, ADHD or Down syndrome, and people who have never made art before.",
+      "Families can send in their child's artwork online, by mail or by dropping it off. No art experience is needed to take part.",
+    ],
   },
 ];
 
@@ -31,7 +34,8 @@ export default function Events() {
     <>
       <PageHeader title="Events">
         The Foundation sponsors events where students learn, make things and show what they've
-        made to the public.
+        made to the public. Showing their work to a real audience is part of our mission, and
+        families, teachers and neighbours come to see it.
       </PageHeader>
 
       <section aria-labelledby="current-heading" className="py-20 md:py-28">
@@ -54,7 +58,11 @@ export default function Events() {
                     <h3 className="mt-4 font-serif text-4xl font-semibold leading-tight text-primary md:text-5xl">
                       {e.title}
                     </h3>
-                    <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">{e.text}</p>
+                    <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-foreground/80">
+                      {e.text.map((t) => (
+                        <p key={t}>{t}</p>
+                      ))}
+                    </div>
                   </div>
                   <div className="md:justify-self-end">
                     <Link
@@ -70,13 +78,31 @@ export default function Events() {
             ))}
           </div>
 
-          <Reveal className="mt-16 border-t border-foreground/10 pt-8">
-            <p className="text-lg text-muted-foreground">
-              Want to hear about future events?{" "}
-              <Link href="/contact" className="font-semibold text-brass underline-offset-4 hover:underline">
-                Get in touch
-              </Link>
-            </p>
+          {/* Daniel (Dec 2026): events won't all be art shows. No other event
+              has been confirmed, so none is named here. */}
+          <Reveal className="mt-20 grid gap-6 md:grid-cols-[2fr_3fr] md:gap-16">
+            <h2 className="text-3xl font-semibold md:text-4xl">More to come</h2>
+            <div className="space-y-4 text-lg leading-relaxed text-foreground/80">
+              <p>
+                Our events won't all be art shows. Future events will cover other parts of
+                science, technology, engineering, art and math too, and we'll list each one
+                here once it's confirmed.
+              </p>
+              <p>
+                Want to hear about them first?{" "}
+                <Link
+                  href="/stay-in-the-loop"
+                  className="font-semibold text-brass underline-offset-4 hover:underline"
+                >
+                  Join our mailing list
+                </Link>{" "}
+                or{" "}
+                <Link href="/contact" className="font-semibold text-brass underline-offset-4 hover:underline">
+                  get in touch
+                </Link>
+                .
+              </p>
+            </div>
           </Reveal>
         </div>
       </section>
