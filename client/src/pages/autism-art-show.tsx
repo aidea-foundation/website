@@ -82,7 +82,7 @@ export default function AutismArtShow() {
                 href="/submit"
                 className="inline-flex h-12 items-center border border-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                Submit artwork
+                Submit artwork for this show
               </Link>
             </div>
           </Reveal>
@@ -211,7 +211,7 @@ export default function AutismArtShow() {
               href="/submit"
               className="group inline-flex h-14 items-center gap-3 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
             >
-              Submit artwork
+              Submit artwork for this show
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <p className="text-muted-foreground">

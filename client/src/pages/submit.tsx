@@ -12,6 +12,14 @@ import { usePageMeta } from "@/lib/use-page-meta";
 // Netlify silently drops it.
 const FORM_NAME = "artwork";
 
+// Daniel (Dec 2026): submissions are for one event only, not open to anyone.
+// When the event changes, change it here; the name is also sent with each
+// submission (field "event") so the Foundation can tell entries apart.
+const EVENT = {
+  name: "Autism Art Show",
+  href: "/events/autism-art-show",
+};
+
 // Netlify rejects a submission request over 8 MB. Photos are shrunk in the
 // browser first, so this only bites for an image the browser can't resize.
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
@@ -95,7 +103,7 @@ export default function Submit() {
   // family ticks this; then the card just says "Student artwork".
   const [anonymous, setAnonymous] = useState(false);
   // Lets the Foundation sort entries for events just for students with
-  // diverse needs, such as the Autism Art Show. Private: never shown on the site.
+  // diverse needs. Private: never shown on the site.
   const [hasDiverseNeeds, setHasDiverseNeeds] = useState(false);
   const [errors, setErrors] = useState<
     Partial<Record<keyof Fields | "photo" | "consent", string>>
@@ -105,8 +113,7 @@ export default function Submit() {
 
   usePageMeta({
     title: "Submit Artwork | Aidea Foundation",
-    description:
-      "Parents and guardians: share your child's artwork or STEAM project with Aidea Foundation, a San Diego 501(c)(3) that celebrates what kids with diverse needs can do.",
+    description: `Parents and guardians of neurodivergent artists: submit your child's artwork for the ${EVENT.name}, sponsored by Aidea Foundation, a San Diego 501(c)(3).`,
     path: "/submit",
   });
 
@@ -180,6 +187,7 @@ export default function Submit() {
       body.append("form-name", FORM_NAME);
       // Subject line of the notification email Netlify sends for each submission.
       body.append("subject", "New artwork submission (%{submissionId})");
+      body.append("event", EVENT.name);
       for (const [key, value] of Object.entries(fields)) {
         const anonName =
           anonymous && (key === "childFirstName" || key === "childLastName");
@@ -230,11 +238,22 @@ export default function Submit() {
         className="relative mx-auto grid max-w-6xl scroll-mt-24 gap-12 px-6 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-16"
       >
         <div>
-          <p className="eyebrow">Submit artwork</p>
+          <p className="eyebrow">Submit artwork: {EVENT.name}</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.1] text-white md:text-5xl">
             Share your young artist's work
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
+            Entries are for the{" "}
+            <a
+              href={EVENT.href}
+              className="text-white underline underline-offset-4"
+            >
+              {EVENT.name}
+            </a>{" "}
+            only. It is for neurodivergent artists, including people with
+            autism, ADHD, Down syndrome or a learning difference.
+          </p>
+          <p className="mt-3 max-w-xl text-white/60">
             Add a photo and a few details, and watch the placard come together
             as you type.
           </p>
@@ -465,10 +484,10 @@ export default function Submit() {
                       ADHD, Down syndrome or a learning difference).
                     </Check>
                     <p className="mt-2 pl-7 text-muted-foreground">
-                      Optional. Some of our events, like the Autism Art Show,
-                      are just for these students, so this helps us match the
-                      work to the right event. Only the Aidea Foundation team
-                      sees it, and it is never shown publicly.
+                      Optional. Some of our events are just for these students,
+                      so this helps us match the work to the right event. Only
+                      the Aidea Foundation team sees it, and it is never shown
+                      publicly.
                     </p>
                   </div>
 
