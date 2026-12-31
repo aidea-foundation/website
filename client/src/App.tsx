@@ -9,7 +9,7 @@ import About from "@/pages/about";
 import StayInTheLoop from "@/pages/stay-in-the-loop";
 import OurWork from "@/pages/our-work";
 import Events from "@/pages/events";
-import AutismArtShow from "@/pages/autism-art-show";
+import NeurodivergentArtShow from "@/pages/neurodivergent-art-show";
 import Contact from "@/pages/contact";
 import Donate from "@/pages/donate";
 import Submit from "@/pages/submit";
@@ -44,10 +44,13 @@ function App() {
             <Route path="/stay-in-the-loop" component={StayInTheLoop} />
             <Route path="/our-work" component={OurWork} />
             <Route path="/events" component={Events} />
-            <Route path="/events/autism-art-show" component={AutismArtShow} />
-            {/* Old address of the art show page (netlify.toml also redirects it). */}
+            <Route path="/events/neurodivergent-art-show" component={NeurodivergentArtShow} />
+            {/* Old addresses of the art show page (netlify.toml also redirects it). */}
             <Route path="/art-show">
-              <Redirect to="/events/autism-art-show" replace />
+              <Redirect to="/events/neurodivergent-art-show" replace />
+            </Route>
+            <Route path="/events/autism-art-show">
+              <Redirect to="/events/neurodivergent-art-show" replace />
             </Route>
             <Route path="/contact" component={Contact} />
             <Route path="/donate" component={Donate} />

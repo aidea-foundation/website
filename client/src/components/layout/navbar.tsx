@@ -9,7 +9,7 @@ const navItems = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/our-work", label: "Our Work" },
-  { href: "/events", label: "Events", also: ["/events/autism-art-show", "/submit"] },
+  { href: "/events", label: "Events", also: ["/events/neurodivergent-art-show", "/submit"] },
 ];
 
 function isActive(location: string, item: (typeof navItems)[number]) {

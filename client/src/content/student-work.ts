@@ -1,4 +1,4 @@
-// Student artwork shown on the Autism Art Show event page (/events/autism-art-show).
+// Student artwork shown on the Neurodivergent Art Show event page (/events/neurodivergent-art-show).
 //
 // Photos supplied by the Foundation (Daniel, Dec 2026), each straightened and
 // cropped to just the artwork. To add a piece: put a straight-on JPG (around

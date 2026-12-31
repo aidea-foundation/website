@@ -12,7 +12,7 @@ kind that matter on a real charity's website.
 
 **A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
 `/` (home: hero, figures, mission), `/about`, `/our-work`, `/events` (with the current
-event, `/events/autism-art-show`), `/submit`, `/contact` and `/donate`, one file each in
+event, `/events/neurodivergent-art-show`), `/submit`, `/contact` and `/donate`, one file each in
 `client/src/pages/`. The old `/art-show` address redirects to the art show event. **A new route
 needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,

@@ -28,17 +28,17 @@ const steps = [
 
 // The current event, reached from Events (/events). It used to live at
 // /art-show; netlify.toml and App.tsx send that old address here.
-export default function AutismArtShow() {
+export default function NeurodivergentArtShow() {
   // The poster collage and the gallery wall only appear once artwork is listed
   // in content/student-work.ts (it is empty for now).
   const poster = artworks.slice(0, 3);
   const hasArt = artworks.length > 0;
 
   usePageMeta({
-    title: "Autism Art Show | Events | Aidea Foundation",
+    title: "Neurodivergent Art Show | Events | Aidea Foundation",
     description:
-      "The Autism Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to neurodivergent artists, including people with autism, ADHD or Down syndrome and people who have never made art before.",
-    path: "/events/autism-art-show",
+      "The Neurodivergent Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to neurodivergent artists, including people with autism, ADHD or Down syndrome and people who have never made art before.",
+    path: "/events/neurodivergent-art-show",
   });
 
   return (
@@ -55,8 +55,8 @@ export default function AutismArtShow() {
             >
               Events &middot; Current event
             </Link>
-            <h1 className="mt-6 font-serif text-5xl font-semibold leading-[0.95] text-primary md:text-7xl">
-              Autism
+            <h1 className="mt-6 font-serif text-[2.6rem] font-semibold leading-[0.95] text-primary sm:text-5xl md:text-7xl">
+              Neurodivergent
               <br />
               <em className="font-normal text-brass">Art Show</em>
             </h1>

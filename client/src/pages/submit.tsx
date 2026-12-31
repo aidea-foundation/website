@@ -16,8 +16,8 @@ const FORM_NAME = "artwork";
 // When the event changes, change it here; the name is also sent with each
 // submission (field "event") so the Foundation can tell entries apart.
 const EVENT = {
-  name: "Autism Art Show",
-  href: "/events/autism-art-show",
+  name: "Neurodivergent Art Show",
+  href: "/events/neurodivergent-art-show",
 };
 
 // Netlify rejects a submission request over 8 MB. Photos are shrunk in the

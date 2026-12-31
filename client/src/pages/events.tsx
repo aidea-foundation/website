@@ -12,9 +12,9 @@ import { usePageMeta } from "@/lib/use-page-meta";
 // none have been supplied; add them here when they are.
 const currentEvents = [
   {
-    href: "/events/autism-art-show",
+    href: "/events/neurodivergent-art-show",
     kind: "Art show",
-    title: "Autism Art Show",
+    title: "Neurodivergent Art Show",
     text: "A show of work by neurodivergent artists, including people with autism, ADHD or Down syndrome, and people who have never made art before.",
   },
 ];
@@ -23,7 +23,7 @@ export default function Events() {
   usePageMeta({
     title: "Events | Aidea Foundation",
     description:
-      "Events sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity, including the current Autism Art Show.",
+      "Events sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity, including the current Neurodivergent Art Show.",
     path: "/events",
   });
 

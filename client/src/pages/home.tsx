@@ -30,7 +30,7 @@ const explore = [
   {
     href: "/events",
     title: "Events",
-    text: "Our current event, the Autism Art Show, and how to take part.",
+    text: "Our current event, the Neurodivergent Art Show, and how to take part.",
   },
   {
     href: "/donate",
