@@ -226,8 +226,8 @@ export default function NeurodivergentArtShow() {
       </section>
 
       <DonateBand title="Help put on the Neurodivergent Art Show">
-        Gifts help pay for the show and for future events, so more neurodivergent students
-        can share their work with the public.
+        Your gift helps neurodivergent students show the public what they can do, at this show
+        and at the ones that follow.
       </DonateBand>
     </>
   );

@@ -17,8 +17,8 @@ const currentEvents = [
     kind: "Art show",
     title: "Neurodivergent Art Show",
     text: [
-      "A show of work by neurodivergent artists, including people with autism, ADHD or Down syndrome, and people who have never made art before.",
-      "Families can send in their child's artwork online, by mail or by dropping it off. No art experience is needed to take part.",
+      "An art show where neurodivergent artists, including people with autism, ADHD or Down syndrome, put their work in front of the public. First-timers are just as welcome as kids who draw every day.",
+      "Families can send in artwork online, by mail or by dropping it off. No art experience is needed: if your child has never tried, this is a good time to start.",
     ],
   },
 ];
@@ -34,9 +34,9 @@ export default function Events() {
   return (
     <>
       <PageHeader title="Events">
-        The Foundation sponsors events where students learn, make things and show what they've
-        made to the public. Showing their work to a real audience is part of our mission, and
-        families, teachers and neighbours come to see it.
+        Our events give students a real audience. They learn, build and create, then share what
+        they've made with families, teachers and neighbours. Showcasing student work is one of
+        the seven parts of our mission, and these events are where it happens.
       </PageHeader>
 
       <section aria-labelledby="current-heading" className="py-20 md:py-28">
@@ -91,12 +91,12 @@ export default function Events() {
             <h2 className="text-3xl font-semibold md:text-4xl">More to come</h2>
             <div className="space-y-4 text-lg leading-relaxed text-foreground/80">
               <p>
-                Our events won't all be art shows. Future events will cover other parts of
-                science, technology, engineering, art and math too, and we'll list each one
-                here once it's confirmed.
+                Art shows are only the start. Future events will reach into science,
+                technology, engineering and math too, and each one will appear here as soon as
+                it's confirmed.
               </p>
               <p>
-                Want to hear about them first?{" "}
+                Want to hear first?{" "}
                 <Link
                   href="/stay-in-the-loop"
                   className="font-semibold text-brass underline-offset-4 hover:underline"
@@ -114,8 +114,9 @@ export default function Events() {
         </div>
       </section>
 
-      <DonateBand title="Support our events">
-        Gifts help us put on events like the Neurodivergent Art Show, and add new ones.
+      <DonateBand title="Help us put on the next event">
+        Gifts help fund events like the Neurodivergent Art Show, where students share what
+        they've made, and the new events still to come.
       </DonateBand>
     </>
   );

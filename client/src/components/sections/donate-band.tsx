@@ -16,7 +16,7 @@ export default function DonateBand({
           <h2 className="text-2xl font-semibold md:text-3xl">{title}</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             {children ??
-              "Gifts help pay for our STEAM activities, educator training and art shows."}{" "}
+              "Gifts help pay for hands-on STEAM activities, training for the educators who lead them, and the events where students share their work."}{" "}
             Donations are tax-deductible to the extent allowed by law.
           </p>
         </div>
