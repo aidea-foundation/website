@@ -63,6 +63,12 @@ const chapters: Chapter[] = [
       "We want more kids from underrepresented and marginalized groups to try science, technology and the arts, and to keep going if they like it.",
     ],
     tone: "light",
+    // Free stock photo by Yan Krukau on Pexels (Pexels License;
+    // pexels.com/photo/8617845), 1600px, cropped to 4:3. Not the Foundation's own.
+    image: {
+      src: "/images/microscope-group.jpg",
+      alt: "A group of students taking turns at a microscope",
+    },
   },
   {
     id: "therapeutic",
@@ -83,6 +89,12 @@ const chapters: Chapter[] = [
       "Kids learn art skills and traditions from different cultures, and where those traditions come from. They use technology as well as paint and paper.",
     ],
     tone: "light",
+    // Free stock photo by Vanessa Loring on Pexels (Pexels License;
+    // pexels.com/photo/7869791), 1600px. Not the Foundation's own.
+    image: {
+      src: "/images/paper-craft-table.jpg",
+      alt: "Students cutting and gluing colourful paper shapes at a shared table",
+    },
   },
   {
     id: "educators",
@@ -104,6 +116,13 @@ const chapters: Chapter[] = [
       "We also work with The Artist Lab San Diego, a children's art studio and a valued part of our community.",
     ],
     tone: "light",
+    // Free stock photo by Monstera Production on Pexels (Pexels License;
+    // pexels.com/photo/5063475), 1600px. Stock models, not student artwork.
+    // Not the Foundation's own.
+    image: {
+      src: "/images/watercolor-table.jpg",
+      alt: "Three children painting with watercolours at a table",
+    },
   },
 ];
 
@@ -128,6 +147,15 @@ const toneClasses: Record<Tone, { band: string; number: string; body: string }> 
 function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
   const t = toneClasses[chapter.tone];
 
+  const showcaseLink = chapter.id === "showcase" && (
+    <Link
+      href="/events/autism-art-show"
+      className="group mt-8 inline-flex items-center gap-2 border-b border-brass pb-1 text-sm font-semibold uppercase tracking-[0.12em] text-primary hover:text-brass"
+    >
+      See the Autism Art Show
+      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+    </Link>
+  );
   const words = (
     <div className={cn("space-y-4 text-lg leading-relaxed md:text-xl", t.body)}>
       {chapter.text.map((p) => (
@@ -167,9 +195,14 @@ function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
             {chapter.area}
           </h2>
           {chapter.image && <div className="mt-6">{words}</div>}
+          {chapter.image && showcaseLink}
         </Reveal>
 
-        <Reveal delay={0.12}>
+        {/* Pictures alternate sides so the page doesn't read as one column. */}
+        <Reveal
+          delay={0.12}
+          className={cn(chapter.image && index % 4 === 2 && "md:order-first")}
+        >
           {chapter.image ? (
             <img
               src={chapter.image.src}
@@ -178,16 +211,10 @@ function ChapterBand({ chapter, index }: { chapter: Chapter; index: number }) {
               className="aspect-[4/3] w-full bg-paper object-cover shadow-lg"
             />
           ) : (
-            words
-          )}
-          {chapter.id === "showcase" && (
-            <Link
-              href="/events/autism-art-show"
-              className="group mt-8 inline-flex items-center gap-2 border-b border-brass pb-1 text-sm font-semibold uppercase tracking-[0.12em] text-primary hover:text-brass"
-            >
-              See the Autism Art Show
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-            </Link>
+            <>
+              {words}
+              {showcaseLink}
+            </>
           )}
         </Reveal>
       </div>
