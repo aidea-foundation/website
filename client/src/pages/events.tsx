@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import PageHeader from "@/components/layout/page-header";
 import Reveal from "@/components/layout/reveal";
+import DonateBand from "@/components/sections/donate-band";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // Events the Foundation runs or sponsors. Each one gets its own page under
@@ -64,13 +65,19 @@ export default function Events() {
                       ))}
                     </div>
                   </div>
-                  <div className="md:justify-self-end">
+                  <div className="flex flex-col items-start gap-4 md:items-end md:justify-self-end">
                     <Link
                       href={e.href}
                       className="group inline-flex h-14 items-center gap-3 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
                     >
                       Learn more
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </Link>
+                    <Link
+                      href="/donate"
+                      className="text-sm font-semibold text-brass underline-offset-4 hover:underline"
+                    >
+                      Support this event
                     </Link>
                   </div>
                 </article>
@@ -106,6 +113,10 @@ export default function Events() {
           </Reveal>
         </div>
       </section>
+
+      <DonateBand title="Support our events">
+        Gifts help us put on events like the Neurodivergent Art Show, and add new ones.
+      </DonateBand>
     </>
   );
 }

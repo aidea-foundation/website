@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
 import RecentPhotos from "@/components/sections/recent-photos";
+import DonateBand from "@/components/sections/donate-band";
 import { figures } from "@/content/site";
 
 // The home page used to hold every section, linked as /#about and so on.
@@ -114,6 +115,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <DonateBand />
     </div>
   );
 }

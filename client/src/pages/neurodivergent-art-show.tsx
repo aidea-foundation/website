@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
+import DonateBand from "@/components/sections/donate-band";
 import { artworks } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
@@ -224,6 +225,10 @@ export default function NeurodivergentArtShow() {
         </div>
       </section>
 
+      <DonateBand title="Help put on the Neurodivergent Art Show">
+        Gifts help pay for the show and for future events, so more neurodivergent students
+        can share their work with the public.
+      </DonateBand>
     </>
   );
 }
