@@ -35,7 +35,7 @@ export default function Events() {
     <>
       <PageHeader title="Events">
         Our events give students a real audience. They learn, build and create, then share what
-        they've made with families, teachers and neighbours. Showcasing student work is one of
+        they've made with families, teachers and neighbors. Showcasing student work is one of
         the seven parts of our mission, and these events are where it happens.
       </PageHeader>
 

@@ -93,7 +93,7 @@ const chapters: Chapter[] = [
     // pexels.com/photo/7869791), 1600px. Not the Foundation's own.
     image: {
       src: "/images/paper-craft-table.jpg",
-      alt: "Students cutting and gluing colourful paper shapes at a shared table",
+      alt: "Students cutting and gluing colorful paper shapes at a shared table",
     },
   },
   {
@@ -121,7 +121,7 @@ const chapters: Chapter[] = [
     // Not the Foundation's own.
     image: {
       src: "/images/watercolor-table.jpg",
-      alt: "Three children painting with watercolours at a table",
+      alt: "Three children painting with watercolors at a table",
     },
   },
 ];

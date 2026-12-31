@@ -67,7 +67,7 @@ export default function NeurodivergentArtShow() {
             </div>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
               An art show sponsored by Aidea Foundation, where neurodivergent artists present
-              their work to the public. Families, teachers and neighbours come
+              their work to the public. Families, teachers and neighbors come
               to see it.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
