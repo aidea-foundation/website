@@ -3,6 +3,7 @@ import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
 import DonateBand from "@/components/sections/donate-band";
+import GiftExamples from "@/components/sections/gift-examples";
 import { artworks } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
@@ -224,6 +225,11 @@ export default function NeurodivergentArtShow() {
           </Reveal>
         </div>
       </section>
+
+      <GiftExamples
+        title="Help a young artist get on the wall"
+        intro="From the brush in their hand to the frame on the wall, here is what a gift can do."
+      />
 
       <DonateBand title="Help put on the Neurodivergent Art Show">
         Your gift helps neurodivergent students show the public what they can do, at this show

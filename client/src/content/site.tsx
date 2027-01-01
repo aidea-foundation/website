@@ -8,6 +8,15 @@ export const figures = [
   { label: "Community partners", value: "40+" },
 ];
 
+// Examples of what a gift can pay for, from Daniel (Dec 31 2026). Worded as
+// "can" examples, not promises. Keep them in line with real costs; change them
+// only with figures the Foundation gives.
+export const giftExamples = [
+  { amount: 25, text: "can buy paintbrushes for a young artist" },
+  { amount: 50, text: "can frame a student's artwork for a show" },
+  { amount: 100, text: "can pay for a STEAM class" },
+];
+
 export const contactDetails = [
   {
     label: "Email",

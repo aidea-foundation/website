@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import PageHeader from "@/components/layout/page-header";
 import Reveal from "@/components/layout/reveal";
 import DonateBand from "@/components/sections/donate-band";
+import GiftExamples from "@/components/sections/gift-examples";
 import { usePageMeta } from "@/lib/use-page-meta";
 
 // Events the Foundation runs or sponsors. Each one gets its own page under
@@ -113,6 +114,11 @@ export default function Events() {
           </Reveal>
         </div>
       </section>
+
+      <GiftExamples
+        title="How your gift helps our events"
+        intro="Every event needs supplies, frames and teachers. Here is what a gift can cover."
+      />
 
       <DonateBand title="Help us put on the next event">
         Gifts help fund events like the Neurodivergent Art Show, where students share what

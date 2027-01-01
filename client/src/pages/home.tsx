@@ -5,6 +5,7 @@ import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
 import RecentPhotos from "@/components/sections/recent-photos";
 import DonateBand from "@/components/sections/donate-band";
+import GiftExamples from "@/components/sections/gift-examples";
 import { figures } from "@/content/site";
 
 // The home page used to hold every section, linked as /#about and so on.
@@ -115,6 +116,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <GiftExamples />
 
       <DonateBand />
     </div>
