@@ -48,7 +48,7 @@ export default function ContactForm() {
       toast({
         variant: "destructive",
         title: "Your message could not be sent",
-        description: "Please email us directly at connect@aideafoundation.org.",
+        description: "Please email us directly at nexus@aideafoundation.org.",
       });
     }
   }

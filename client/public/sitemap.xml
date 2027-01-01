@@ -8,6 +8,9 @@
     <loc>https://aideafoundation.org/about</loc>
   </url>
   <url>
+    <loc>https://aideafoundation.org/stay-in-the-loop</loc>
+  </url>
+  <url>
     <loc>https://aideafoundation.org/donate</loc>
   </url>
   <url>
@@ -17,9 +20,12 @@
     <loc>https://aideafoundation.org/events</loc>
   </url>
   <url>
-    <loc>https://aideafoundation.org/events/autism-art-show</loc>
+    <loc>https://aideafoundation.org/events/neurodivergent-art-show</loc>
   </url>
   <url>
     <loc>https://aideafoundation.org/contact</loc>
+  </url>
+  <url>
+    <loc>https://aideafoundation.org/submit</loc>
   </url>
 </urlset>

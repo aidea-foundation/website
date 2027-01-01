@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { ArrowRight, Camera, Mail, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import ArtworkFrame from "@/components/sections/artwork-frame";
+import DonateBand from "@/components/sections/donate-band";
+import GiftExamples from "@/components/sections/gift-examples";
 import { artworks } from "@/content/student-work";
 import { usePageMeta } from "@/lib/use-page-meta";
 
@@ -28,17 +30,17 @@ const steps = [
 
 // The current event, reached from Events (/events). It used to live at
 // /art-show; netlify.toml and App.tsx send that old address here.
-export default function AutismArtShow() {
+export default function NeurodivergentArtShow() {
   // The poster collage and the gallery wall only appear once artwork is listed
   // in content/student-work.ts (it is empty for now).
   const poster = artworks.slice(0, 3);
   const hasArt = artworks.length > 0;
 
   usePageMeta({
-    title: "Autism Art Show | Events | Aidea Foundation",
+    title: "Neurodivergent Art Show | Events | Aidea Foundation",
     description:
-      "The Autism Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to anyone with a disability, including people who have never made art before.",
-    path: "/events/autism-art-show",
+      "The Neurodivergent Art Show, sponsored by Aidea Foundation, a San Diego 501(c)(3) public charity. Open to neurodivergent artists, including people with autism, ADHD or Down syndrome and people who have never made art before.",
+    path: "/events/neurodivergent-art-show",
   });
 
   return (
@@ -55,8 +57,8 @@ export default function AutismArtShow() {
             >
               Events &middot; Current event
             </Link>
-            <h1 className="mt-6 font-serif text-5xl font-semibold leading-[0.95] text-primary md:text-7xl">
-              Autism
+            <h1 className="mt-6 font-serif text-[2.6rem] font-semibold leading-[0.95] text-primary sm:text-5xl md:text-7xl">
+              Neurodivergent
               <br />
               <em className="font-normal text-brass">Art Show</em>
             </h1>
@@ -65,8 +67,8 @@ export default function AutismArtShow() {
               Presented by Aidea Foundation
             </div>
             <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/80">
-              An art show sponsored by Aidea Foundation, where artists with autism and other
-              disabilities present their work to the public. Families, teachers and neighbours come
+              An art show sponsored by Aidea Foundation, where neurodivergent artists present
+              their work to the public. Families, teachers and neighbors come
               to see it.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
@@ -82,7 +84,7 @@ export default function AutismArtShow() {
                 href="/submit"
                 className="inline-flex h-12 items-center border border-primary px-7 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                Submit artwork
+                Submit artwork for this show
               </Link>
             </div>
           </Reveal>
@@ -122,8 +124,10 @@ export default function AutismArtShow() {
         </div>
       </section>
 
-      {/* Who can take part. Daniel (Dec 2026): open to anyone with a disability,
-          art experience or not. */}
+      {/* Who can take part. Daniel (Dec 2026): open to neurodivergent
+          artists (autism, ADHD, Down syndrome, learning differences), art
+          experience or not. Not physical disabilities on their own. Daniel
+          rejected the word "developmental" (reads as "still developing"). */}
       <section
         aria-labelledby="who-heading"
         className="border-y border-brass/25 bg-primary py-16 text-primary-foreground md:py-20"
@@ -133,10 +137,11 @@ export default function AutismArtShow() {
             Who can take part
           </p>
           <h2 id="who-heading" className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-4xl">
-            Anyone with a disability, whether or not they've made art before
+            For neurodivergent artists, whether or not they've made art before
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-primary-foreground/80">
-            You don't need to know how to draw or paint to be in the show. If you've never tried
+            That includes people with autism, ADHD, Down syndrome, dyslexia and other learning
+            differences. You don't need to know how to draw or paint to be in the show. If you've never tried
             making art, give it a shot. We'd love to see what you come up with.
           </p>
         </Reveal>
@@ -208,11 +213,11 @@ export default function AutismArtShow() {
               href="/submit"
               className="group inline-flex h-14 items-center gap-3 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.15em] text-primary-foreground transition-colors hover:bg-brass"
             >
-              Submit artwork
+              Submit artwork for this show
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <p className="text-muted-foreground">
-              Want to help fund the next show?{" "}
+              Want to help fund the next event?{" "}
               <Link href="/donate" className="font-semibold text-brass underline-offset-4 hover:underline">
                 Make a gift
               </Link>
@@ -221,6 +226,15 @@ export default function AutismArtShow() {
         </div>
       </section>
 
+      <GiftExamples
+        title="Picture their work on the wall"
+        intro="Somewhere, a kid is finishing a painting they're proud of. Your gift could be what gets it framed and in front of a crowd."
+      />
+
+      <DonateBand title="Be the reason their work gets seen">
+        Your gift helps neurodivergent students show the public what they can do, at this show
+        and at the ones that follow.
+      </DonateBand>
     </>
   );
 }

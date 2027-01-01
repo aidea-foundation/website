@@ -7,6 +7,8 @@ import { usePageMeta } from "@/lib/use-page-meta";
 // of the page (Daniel, Dec 2026). The mission's seven parts live on Our Work and
 // the impact figures on Home, so they are not repeated here.
 //
+// No "check us" copy: no IRS lookup link or offer of records (Daniel, Dec 2026).
+//
 // One heading per section: no small label above it and no slogan under it.
 //
 // Every fact on this page must be one the Foundation can stand behind. Do NOT
@@ -14,11 +16,6 @@ import { usePageMeta } from "@/lib/use-page-meta";
 // unless the Foundation supplies them.
 
 const EIN = "99-2695282";
-const IRS_SEARCH = "https://apps.irs.gov/app/eos/";
-// The two documents a 501(c)(3) must provide on request.
-const RECORDS_REQUEST = `mailto:connect@aideafoundation.org?subject=${encodeURIComponent(
-  "Request: IRS determination letter and annual returns",
-)}`;
 
 const link = "text-brass underline underline-offset-4 hover:text-primary";
 
@@ -54,10 +51,10 @@ const sections = [
     title: "Events",
     body: (
       <p>
-        We sponsor events where students show their work to the public, such as our Autism Art
-        Show.{" "}
-        <Link href="/events/autism-art-show" className={link}>
-          About the Autism Art Show
+        We sponsor events where students show their work to the public, such as our Neurodivergent
+        Art Show.{" "}
+        <Link href="/events/neurodivergent-art-show" className={link}>
+          About the Neurodivergent Art Show
         </Link>
       </p>
     ),
@@ -133,17 +130,6 @@ export default function About() {
                 Aidea Foundation is a 501(c)(3) public charity. Donations are tax-deductible to the
                 extent allowed by law.
               </p>
-              <p>
-                Our listing is on{" "}
-                <a href={IRS_SEARCH} target="_blank" rel="noopener noreferrer" className={link}>
-                  IRS.gov
-                </a>{" "}
-                under EIN {EIN}. For a copy of our IRS determination letter or annual returns,{" "}
-                <a href={RECORDS_REQUEST} className={link}>
-                  send us an email
-                </a>
-                .
-              </p>
             </div>
           </Reveal>
 
@@ -179,8 +165,8 @@ export default function About() {
             <h2 className="text-2xl font-semibold md:text-3xl">Questions?</h2>
             <p className="mt-3 leading-relaxed text-white/90">
               Email{" "}
-              <a href="mailto:connect@aideafoundation.org" className="underline underline-offset-4">
-                connect@aideafoundation.org
+              <a href="mailto:nexus@aideafoundation.org" className="underline underline-offset-4">
+                nexus@aideafoundation.org
               </a>{" "}
               or call{" "}
               <a href="tel:+18588332993" className="underline underline-offset-4">

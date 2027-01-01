@@ -12,7 +12,7 @@ kind that matter on a real charity's website.
 
 **A small multi-page static website.** `client/src/App.tsx` routes (wouter) to
 `/` (home: hero, figures, mission), `/about`, `/our-work`, `/events` (with the current
-event, `/events/autism-art-show`), `/submit`, `/contact` and `/donate`, one file each in
+event, `/events/neurodivergent-art-show`), `/submit`, `/contact` and `/donate`, one file each in
 `client/src/pages/`. The old `/art-show` address redirects to the art show event. **A new route
 needs three things:** a `<Route>` in `App.tsx`, a redirect in `netlify.toml` (or a refresh
 on that page 404s), and a line in `client/public/sitemap.xml`. Old `/#about`,
@@ -23,6 +23,13 @@ for now:** the Foundation took the artwork photos down in December 2026 over
 permission/copyright, and the art show event's gallery hides itself while
 it is empty. Only add a piece once the Foundation has permission to publish it. Every
 placard reads "Student artwork": the Foundation asked for no names, ages or titles.
+
+The mailing-list signup (`pages/stay-in-the-loop.tsx`, route `/stay-in-the-loop`) is a
+Netlify form named `stay-in-the-loop` (fields `name`, `email`), registered by a hidden copy
+in `client/index.html` like the contact form below. Signups are listed under Forms in
+Netlify and can be downloaded as CSV; the Foundation emails the list about weekly or for
+major news from its own mailbox, recipients in BCC. Signup alerts go to whichever address
+is set in that form's Netlify email notification; no address is in code.
 
 There is no backend. The Express server, Drizzle ORM, Postgres schema and Passport login
 code that came with the Replit template were never wired up and have been deleted. You do
@@ -73,13 +80,33 @@ foundation provides. **A 501(c)(3) must not publish impact claims that aren't tr
 **2. The contact form is wired to Netlify Forms.** (Resolved Dec 2026.)
 It used to show *"Message sent!"* and silently discard the message. It now POSTs to
 Netlify Forms and shows the success toast **only** when the request succeeds; on failure
-it tells the visitor to email `connect@aideafoundation.org` directly.
+it tells the visitor to email `nexus@aideafoundation.org` directly.
 
 This works because of a **hidden static copy of the form in `client/index.html`**.
 Netlify scans the built HTML at deploy time and cannot see a React-rendered form, so that
 copy is what registers the form. **If you change field names in `contact-form.tsx`,
 change them in the hidden form too — otherwise submissions stop arriving, with no error
 anywhere.**
+
+The artwork submission page (`pages/submit.tsx`, route `/submit`) works the same way,
+through a second hidden form named `artwork` in `client/index.html`. It uploads a photo,
+so that copy has `enctype="multipart/form-data"` and a file input named `photo`, and the
+page POSTs `FormData` without setting a `Content-Type`. Photos are shrunk in the browser
+first because Netlify rejects a submission over 8 MB. The parent picks how the piece is handed
+in (`delivery`: `online`, `mail` or `dropoff`); only `online` requires the photo. No mailing
+address or drop-off location is on the page: the Foundation emails those details. The
+parent's first and last name are collected, and the child's first and last name
+(`childFirstName`, `childLastName`) for the card shown with the artwork, unless the parent
+ticks `anonymous` (sent as yes/no; the names are then sent empty and the card says
+"Student artwork"). Submissions are for one event only (the `EVENT` constant in `submit.tsx`, sent as
+`event`). An optional `diverseNeeds` checkbox
+(sent as yes/no) lets the Foundation sort entries for events just for neurodivergent
+students (autism, ADHD, Down syndrome, learning differences; not the word "developmental"); it is private and
+never shown on the site. Submissions, with the photo, appear
+under Forms in the Netlify dashboard. To have them emailed, add an email notification for
+`artwork` under **Forms > Submission notifications**; the address must belong to a Netlify
+team member or confirm Netlify's confirmation email. The parent's `email` field becomes the
+Reply-To, so replying to a notification reaches the family.
 
 **3. SEO.** (Resolved Dec 2026.) `client/index.html` has the title, meta description,
 keywords, canonical URL, social-share (Open Graph / Twitter) tags and JSON-LD structured
@@ -105,7 +132,7 @@ refresh is a reasonable piece of work.
 - **`www` still points at Replit** (`34.111.179.208`), which answers *"This app isn't
   live yet"* — the old deployment is gone but the DNS was never changed
 - the domain carries **live Google Workspace email** (MX to `aspmx.l.google.com`, plus
-  an SPF record). `connect@aideafoundation.org` is a real mailbox.
+  an SPF record). `connect@aideafoundation.org` was the public address until Jan 2027; the site now uses `nexus@aideafoundation.org` everywhere.
 
 **That last point is the important one. Never touch the MX or TXT records.** Breaking
 them takes down the foundation's email, and it is not obvious from the website side that
@@ -141,7 +168,7 @@ changes.
   If you need a number and don't have one, ask rather than filling it in.
 - Don't hand-edit `client/src/components/ui/` — those are generated shadcn components.
 - Don't commit `node_modules/` or `dist/` (both already ignored).
-- The real contact details are `connect@aideafoundation.org`, 858-833-2993, and
+- The real contact details are `nexus@aideafoundation.org`, 858-833-2993, and
   5965 Village Way STE 204, San Diego CA 92130. They appear in several places.
 
 ## History

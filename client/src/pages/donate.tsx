@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { DONATIONS_ENABLED, startDonation, type Frequency } from "@/lib/donate";
 import { usePageMeta } from "@/lib/use-page-meta";
+import { giftExamples } from "@/content/site";
 
 const PRESET_AMOUNTS = [5, 10, 15, 25, 50, 100];
 const OTHER = "other" as const;
@@ -47,13 +48,25 @@ export default function Donate() {
         <div>
           <h1 className="text-4xl font-semibold text-primary md:text-5xl">Donate</h1>
           <span className="rule mt-6" />
-          {/* Keep this to things the Foundation actually does; don't add per-dollar
-              claims ("$25 buys...") unless the Foundation supplies them. */}
+          {/* Keep this to things the Foundation actually does. The per-dollar
+              examples below come from the Foundation (content/site.tsx). */}
           <p className="mt-6 text-lg leading-relaxed text-foreground/80">
             Gifts help pay for our STEAM activities, educator training and art shows. Our
             activities are for kids with autism, ADHD and other special needs, kids affected by
             domestic violence and kids from underrepresented groups.
           </p>
+
+          <p className="mt-6 text-lg leading-relaxed text-foreground/80">
+            Your gift could become something a child can hold: a brush, a frame, a seat in a
+            class.
+          </p>
+          <ul className="mt-6 space-y-3 border-l-2 border-brass pl-5">
+            {giftExamples.map((g) => (
+              <li key={g.amount} className="leading-relaxed text-foreground/80">
+                <span className="font-semibold text-primary">${g.amount}</span> {g.text}
+              </li>
+            ))}
+          </ul>
 
           <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
             Aidea Foundation is a 501(c)(3) public charity, EIN 99-2695282. Donations are
@@ -61,8 +74,8 @@ export default function Donate() {
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Questions about giving? Write to{" "}
-            <a href="mailto:connect@aideafoundation.org" className="text-primary hover:underline">
-              connect@aideafoundation.org
+            <a href="mailto:nexus@aideafoundation.org" className="text-primary hover:underline">
+              nexus@aideafoundation.org
             </a>{" "}
             or call{" "}
             <a href="tel:+18588332993" className="text-primary hover:underline">
@@ -159,6 +172,12 @@ export default function Donate() {
                 </div>
               </div>
             )}
+            {typeof choice === "number" &&
+              giftExamples.some((g) => g.amount === choice) && (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  ${choice} {giftExamples.find((g) => g.amount === choice)!.text}.
+                </p>
+              )}
             {error && (
               <p role="alert" className="mt-3 text-sm text-destructive">
                 {error}
@@ -186,8 +205,8 @@ export default function Donate() {
             <div role="status" className="mt-6 border-l-2 border-brass bg-paper p-4 text-sm leading-relaxed">
               Thank you for wanting to give. Online donations are not open yet, so no payment has
               been taken. To give now, please email{" "}
-              <a href="mailto:connect@aideafoundation.org" className="text-primary underline">
-                connect@aideafoundation.org
+              <a href="mailto:nexus@aideafoundation.org" className="text-primary underline">
+                nexus@aideafoundation.org
               </a>{" "}
               or call 858-833-2993.
             </div>

@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/layout/reveal";
 import Hero from "@/components/sections/hero";
 import RecentPhotos from "@/components/sections/recent-photos";
+import DonateBand from "@/components/sections/donate-band";
+import GiftExamples from "@/components/sections/gift-examples";
 import { figures } from "@/content/site";
 
 // The home page used to hold every section, linked as /#about and so on.
@@ -20,7 +22,7 @@ const explore = [
   {
     href: "/about",
     title: "About Us",
-    text: "Who we are, the kids we work with and our nonprofit records.",
+    text: "The kids we work with, what we do and our art shows.",
   },
   {
     href: "/our-work",
@@ -30,7 +32,7 @@ const explore = [
   {
     href: "/events",
     title: "Events",
-    text: "Our current event, the Autism Art Show, and how to take part.",
+    text: "Our current event, the Neurodivergent Art Show, and how to take part.",
   },
   {
     href: "/donate",
@@ -114,6 +116,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <GiftExamples intro="A paintbrush, a frame, a class. Small things, until a child is holding a finished piece they're proud of. How much of that happens is up to people like you." />
+
+      <DonateBand />
     </div>
   );
 }

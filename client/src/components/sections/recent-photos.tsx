@@ -94,14 +94,14 @@ export default function RecentPhotos() {
           {photos.length < 3 && (
             <li className="w-[75%] shrink-0 snap-start sm:w-[45%] md:w-[calc((100%-2.5rem)/3)]">
               <a
-                href="mailto:connect@aideafoundation.org?subject=A%20photo%20for%20the%20website"
+                href="mailto:nexus@aideafoundation.org?subject=A%20photo%20for%20the%20website"
                 className="group flex aspect-[4/5] w-full flex-col items-center justify-center border border-dashed border-brass/50 bg-paper p-8 text-center transition-colors hover:border-brass hover:bg-white"
               >
                 <Camera className="h-8 w-8 text-brass" aria-hidden />
                 <span className="mt-5 font-serif text-xl text-primary">More photos to come</span>
                 <span className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   Were you at one of our events? We'd be glad to see your photos at
-                  connect@aideafoundation.org.
+                  nexus@aideafoundation.org.
                 </span>
               </a>
             </li>
