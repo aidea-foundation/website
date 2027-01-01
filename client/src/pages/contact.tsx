@@ -8,7 +8,7 @@ export default function Contact() {
   usePageMeta({
     title: "Contact | Aidea Foundation",
     description:
-      "Contact Aidea Foundation, a San Diego 501(c)(3) public charity. Email connect@aideafoundation.org or call 858-833-2993.",
+      "Contact Aidea Foundation, a San Diego 501(c)(3) public charity. Email nexus@aideafoundation.org or call 858-833-2993.",
     path: "/contact",
   });
 

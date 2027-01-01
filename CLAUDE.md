@@ -80,7 +80,7 @@ foundation provides. **A 501(c)(3) must not publish impact claims that aren't tr
 **2. The contact form is wired to Netlify Forms.** (Resolved Dec 2026.)
 It used to show *"Message sent!"* and silently discard the message. It now POSTs to
 Netlify Forms and shows the success toast **only** when the request succeeds; on failure
-it tells the visitor to email `connect@aideafoundation.org` directly.
+it tells the visitor to email `nexus@aideafoundation.org` directly.
 
 This works because of a **hidden static copy of the form in `client/index.html`**.
 Netlify scans the built HTML at deploy time and cannot see a React-rendered form, so that
@@ -132,7 +132,7 @@ refresh is a reasonable piece of work.
 - **`www` still points at Replit** (`34.111.179.208`), which answers *"This app isn't
   live yet"* — the old deployment is gone but the DNS was never changed
 - the domain carries **live Google Workspace email** (MX to `aspmx.l.google.com`, plus
-  an SPF record). `connect@aideafoundation.org` is a real mailbox.
+  an SPF record). `connect@aideafoundation.org` was the public address until Jan 2027; the site now uses `nexus@aideafoundation.org` everywhere.
 
 **That last point is the important one. Never touch the MX or TXT records.** Breaking
 them takes down the foundation's email, and it is not obvious from the website side that
@@ -168,7 +168,7 @@ changes.
   If you need a number and don't have one, ask rather than filling it in.
 - Don't hand-edit `client/src/components/ui/` — those are generated shadcn components.
 - Don't commit `node_modules/` or `dist/` (both already ignored).
-- The real contact details are `connect@aideafoundation.org`, 858-833-2993, and
+- The real contact details are `nexus@aideafoundation.org`, 858-833-2993, and
   5965 Village Way STE 204, San Diego CA 92130. They appear in several places.
 
 ## History

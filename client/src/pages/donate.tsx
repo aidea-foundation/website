@@ -74,8 +74,8 @@ export default function Donate() {
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Questions about giving? Write to{" "}
-            <a href="mailto:connect@aideafoundation.org" className="text-primary hover:underline">
-              connect@aideafoundation.org
+            <a href="mailto:nexus@aideafoundation.org" className="text-primary hover:underline">
+              nexus@aideafoundation.org
             </a>{" "}
             or call{" "}
             <a href="tel:+18588332993" className="text-primary hover:underline">
@@ -205,8 +205,8 @@ export default function Donate() {
             <div role="status" className="mt-6 border-l-2 border-brass bg-paper p-4 text-sm leading-relaxed">
               Thank you for wanting to give. Online donations are not open yet, so no payment has
               been taken. To give now, please email{" "}
-              <a href="mailto:connect@aideafoundation.org" className="text-primary underline">
-                connect@aideafoundation.org
+              <a href="mailto:nexus@aideafoundation.org" className="text-primary underline">
+                nexus@aideafoundation.org
               </a>{" "}
               or call 858-833-2993.
             </div>

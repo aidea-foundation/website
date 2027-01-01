@@ -21,8 +21,8 @@ export const contactDetails = [
   {
     label: "Email",
     value: (
-      <a href="mailto:connect@aideafoundation.org" className="hover:text-primary hover:underline">
-        connect@aideafoundation.org
+      <a href="mailto:nexus@aideafoundation.org" className="hover:text-primary hover:underline">
+        nexus@aideafoundation.org
       </a>
     ),
   },

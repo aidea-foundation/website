@@ -44,8 +44,8 @@ export default function Footer() {
               Contact
             </h4>
             <address className="mt-4 space-y-1 text-sm not-italic leading-relaxed">
-              <a href="mailto:connect@aideafoundation.org" className="block hover:underline">
-                connect@aideafoundation.org
+              <a href="mailto:nexus@aideafoundation.org" className="block hover:underline">
+                nexus@aideafoundation.org
               </a>
               <a href="tel:+18588332993" className="block hover:underline">
                 858-833-2993

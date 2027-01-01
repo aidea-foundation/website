@@ -70,8 +70,8 @@ export default function StayInTheLoop() {
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             We use your email only to send these updates. To be taken off the list at any
             time, write to{" "}
-            <a href="mailto:connect@aideafoundation.org" className="text-primary hover:underline">
-              connect@aideafoundation.org
+            <a href="mailto:nexus@aideafoundation.org" className="text-primary hover:underline">
+              nexus@aideafoundation.org
             </a>
             .
           </p>
@@ -156,8 +156,8 @@ export default function StayInTheLoop() {
               {status === "failed" && (
                 <p role="alert" className="mt-4 text-sm text-destructive">
                   Sorry, we couldn&rsquo;t sign you up just now. Please email{" "}
-                  <a href="mailto:connect@aideafoundation.org" className="underline">
-                    connect@aideafoundation.org
+                  <a href="mailto:nexus@aideafoundation.org" className="underline">
+                    nexus@aideafoundation.org
                   </a>{" "}
                   and ask to join the list.
                 </p>

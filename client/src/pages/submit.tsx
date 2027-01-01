@@ -599,10 +599,10 @@ export default function Submit() {
                     Sorry, the artwork could not be sent. Please try again, or
                     email the photo and details to{" "}
                     <a
-                      href="mailto:connect@aideafoundation.org"
+                      href="mailto:nexus@aideafoundation.org"
                       className="text-primary underline"
                     >
-                      connect@aideafoundation.org
+                      nexus@aideafoundation.org
                     </a>
                     .
                   </div>
@@ -614,10 +614,10 @@ export default function Submit() {
           <p className="mt-8 text-sm leading-relaxed text-white/60">
             Questions? Write to{" "}
             <a
-              href="mailto:connect@aideafoundation.org"
+              href="mailto:nexus@aideafoundation.org"
               className="text-white underline-offset-4 hover:underline"
             >
-              connect@aideafoundation.org
+              nexus@aideafoundation.org
             </a>{" "}
             or call{" "}
             <a

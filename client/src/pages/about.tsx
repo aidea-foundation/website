@@ -165,8 +165,8 @@ export default function About() {
             <h2 className="text-2xl font-semibold md:text-3xl">Questions?</h2>
             <p className="mt-3 leading-relaxed text-white/90">
               Email{" "}
-              <a href="mailto:connect@aideafoundation.org" className="underline underline-offset-4">
-                connect@aideafoundation.org
+              <a href="mailto:nexus@aideafoundation.org" className="underline underline-offset-4">
+                nexus@aideafoundation.org
               </a>{" "}
               or call{" "}
               <a href="tel:+18588332993" className="underline underline-offset-4">
