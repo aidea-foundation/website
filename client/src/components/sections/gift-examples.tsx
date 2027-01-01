@@ -2,9 +2,9 @@ import { Link } from "wouter";
 import Reveal from "@/components/layout/reveal";
 import { giftExamples } from "@/content/site";
 
-/** "What your gift can do": the Foundation's example amounts, as three cards. */
+/** What a gift could make possible: the Foundation's example amounts, as three cards. */
 export default function GiftExamples({
-  title = "What your gift can do",
+  title = "What your gift could make possible",
   intro,
 }: {
   title?: string;

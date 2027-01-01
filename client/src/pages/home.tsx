@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      <GiftExamples />
+      <GiftExamples intro="A paintbrush, a frame, a class. Small things, until a child is holding a finished piece they're proud of. How much of that happens is up to people like you." />
 
       <DonateBand />
     </div>

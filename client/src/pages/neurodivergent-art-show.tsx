@@ -227,11 +227,11 @@ export default function NeurodivergentArtShow() {
       </section>
 
       <GiftExamples
-        title="Help a young artist get on the wall"
-        intro="From the brush in their hand to the frame on the wall, here is what a gift can do."
+        title="Picture their work on the wall"
+        intro="Somewhere, a kid is finishing a painting they're proud of. Your gift could be what gets it framed and in front of a crowd."
       />
 
-      <DonateBand title="Help put on the Neurodivergent Art Show">
+      <DonateBand title="Be the reason their work gets seen">
         Your gift helps neurodivergent students show the public what they can do, at this show
         and at the ones that follow.
       </DonateBand>

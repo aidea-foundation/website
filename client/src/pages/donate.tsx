@@ -56,7 +56,11 @@ export default function Donate() {
             domestic violence and kids from underrepresented groups.
           </p>
 
-          <ul className="mt-8 space-y-3 border-l-2 border-brass pl-5">
+          <p className="mt-6 text-lg leading-relaxed text-foreground/80">
+            Your gift could become something a child can hold: a brush, a frame, a seat in a
+            class.
+          </p>
+          <ul className="mt-6 space-y-3 border-l-2 border-brass pl-5">
             {giftExamples.map((g) => (
               <li key={g.amount} className="leading-relaxed text-foreground/80">
                 <span className="font-semibold text-primary">${g.amount}</span> {g.text}

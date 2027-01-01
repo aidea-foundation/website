@@ -116,11 +116,11 @@ export default function Events() {
       </section>
 
       <GiftExamples
-        title="How your gift helps our events"
-        intro="Every event needs supplies, frames and teachers. Here is what a gift can cover."
+        title="The next event starts with you"
+        intro="Without gifts, there are fewer events like this and fewer students standing next to their own work. Here is what yours could help pay for."
       />
 
-      <DonateBand title="Help us put on the next event">
+      <DonateBand title="Help make the next event happen">
         Gifts help fund events like the Neurodivergent Art Show, where students share what
         they've made, and the new events still to come.
       </DonateBand>
