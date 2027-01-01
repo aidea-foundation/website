@@ -17,7 +17,7 @@ export default function Contact() {
       <PageHeader eyebrow="Contact" title="We'd like to hear from you">
         Questions about our programs, partnerships or supporting the Foundation can be sent
         through the form or to the details below. Families, educators and community
-        organisations are all welcome to write.
+        organizations are all welcome to write.
       </PageHeader>
 
       <section className="py-20 md:py-24">
